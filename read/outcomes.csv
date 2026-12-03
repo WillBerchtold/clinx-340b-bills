@@ -1,2 +1,2 @@
-bill_id,outcome,day,official_words,source_url,read_on
-co-2025a-sb25124,Did not pass,2025-05-07,Status: Lost,https://leg.colorado.gov/bills/sb25-124,2026-11-16
+bill_id,outcome,day,official_words,reached,reached_words,source_url,read_on
+co-2025a-sb25124,Did not pass,2025-05-07,Status: Lost,Passed both chambers,Senate Third Reading Passed - No Amendments; House Third Reading Passed - No Amendments,https://leg.colorado.gov/bills/sb25-124,2026-11-16

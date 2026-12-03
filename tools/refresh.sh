@@ -33,6 +33,7 @@ python3 -I tools/state.py raw/openstates raw/state-texts state-bills.csv state-b
 
 echo "== One table"
 python3 -I tools/build.py
+python3 -I -m unittest discover -s tests
 
 echo "== Federal notices"
 python3 -I tools/fetch_notices.py raw/notices "$SINCE"

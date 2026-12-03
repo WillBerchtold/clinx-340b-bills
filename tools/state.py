@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import COLUMNS  # noqa: E402
-from fetch_state_texts import bill_id, bill_text, links_of, mentions_of, quote_of, web_address  # noqa: E402
+from fetch_state_texts import bill_id, bill_text, found_pages, links_of, mentions_of, quote_of, web_address  # noqa: E402
 
 RANK = ["introduced", "reported", "passed-one", "passed-both", "to-governor", "vetoed", "law"]
 
@@ -32,6 +32,7 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
     """Return (stage, the day it was reached, a failed vote if any) from the bill's recorded steps."""
     reached: dict[str, str] = {}
     passed: dict[str, tuple[str, str]] = {}  # chamber kind -> (day, chamber name)
+    overridden: dict[str, str] = {}  # chamber kind -> the day it voted to override a veto
     failed = ""
 
     def mark(step: str, day: str) -> None:
@@ -57,6 +58,12 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
             mark("vetoed", day)
         if kinds & {"executive-signature", "became-law"}:
             mark("law", day)
+        if "veto-override-passage" in kinds and chamber in ("lower", "upper", "legislature"):
+            overridden[chamber] = max(day, overridden.get(chamber, day))
+    # A veto overridden by both chambers (or by a one-chamber legislature) makes the bill law,
+    # on the day of the second vote. The record often has no step called "became law" for it.
+    if "legislature" in overridden or {"lower", "upper"} <= set(overridden):
+        mark("law", max(overridden.values()))
     if passed:
         reached["passed-one"] = min(day for day, _ in passed.values())
         if "legislature" in passed or {"lower", "upper"} <= set(passed):
@@ -87,6 +94,32 @@ def page_of(bill: dict, text_url: str) -> str:
     return text_url or bill["sources"][0]["url"]
 
 
+def carried_over(rows: list[dict[str, str]], steps: dict[str, list[str]]) -> tuple[list[dict[str, str]], dict[str, str]]:
+    """Keep one row for a bill carried over from one session of a legislature into the next.
+
+    In a legislature that sits for two years (Hawaii, Oklahoma), a bill that is not finished in the
+    first year is carried into the second, and the finder returns it once for each session. It is
+    the same bill when it has the same place, number and title and its record in the later session
+    holds the same first step. The row kept is the one whose record holds the most steps (the
+    fuller record of the bill); on a tie, the one from the session it was filed in. Returns the rows
+    kept, in their order, and for each row left out the name of the row kept.
+    """
+    groups: dict[tuple[str, str, str, str], list[dict[str, str]]] = {}
+    for row in rows:
+        first = min(steps.get(row["bill_id"]) or [""])
+        if first:
+            groups.setdefault((row["jurisdiction"], row["bill"], row["title"], first), []).append(row)
+    left_out: dict[str, str] = {}
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        keep = max(group, key=lambda row: (len(steps[row["bill_id"]]), -group.index(row)))
+        for row in group:
+            if row is not keep:
+                left_out[row["bill_id"]] = keep["bill_id"]
+    return [row for row in rows if row["bill_id"] not in left_out], left_out
+
+
 def main() -> None:
     found_dir, texts_dir, out, left_out = (Path(a) for a in sys.argv[1:5])
     index = json.loads((texts_dir / "index.json").read_text(encoding="utf-8"))
@@ -96,7 +129,7 @@ def main() -> None:
             for session in place["legislative_sessions"]:
                 sessions[(place["id"], session["identifier"])] = (session["name"], (session.get("end_date") or "")[:10])
     bills: dict[str, dict] = {}
-    for page in sorted(found_dir.glob("phrase*-page*.json")):
+    for page in found_pages(found_dir):
         for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
             if bill["jurisdiction"]["classification"] == "state":
                 bills[bill_id(bill)] = bill
@@ -179,6 +212,12 @@ def main() -> None:
                 "retrieved": today,
             }
         )
+    steps = {name: [a["date"][:10] for a in bill["actions"]] for name, bill in bills.items()}
+    rows, carried = carried_over(rows, steps)
+    for name, kept in carried.items():
+        bill = bills[name]
+        not_listed.append({"bill_id": name, "jurisdiction": bill["jurisdiction"]["id"].split("state:")[1][:2].upper(), "bill": bill["identifier"], "title": bill["title"], "reason": f"carried over between two sessions of one legislature; the bill is listed once, as {kept}", "finder_url": bill["openstates_url"]})
+    not_listed.sort(key=lambda row: row["bill_id"])
     with out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()

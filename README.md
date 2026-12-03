@@ -75,6 +75,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `committees` | The committees it was sent to |
 | `stage` | How far it has got (see below) |
 | `stage_date` | The day it reached that stage |
+| `stage_reached` | How far it got: the same as `stage`, except for a bill that died, where it is the stage it reached before it ended (see below) |
 | `failed_vote` | A vote on passage that failed, if there was one |
 | `latest_action_date`, `latest_action` | Its latest step, in the official wording |
 | `law` | The law it became, if it did |
@@ -90,12 +91,16 @@ both chambers, Sent to the President (or Governor), Vetoed, Did not pass, Became
 `Did not pass` means the bill is over: it died, and it did not become law. The official record of
 steps has no word for this, so Claude sets it after reading. `read/outcomes.csv` holds one row for each such
 bill: `bill_id`, `outcome`, `day`, `official_words`, `source_url` and `read_on`. The outcome is read on the
-legislature's own page, and the page's words go into the row. The build sets the bill's `stage` to the
-outcome and its `stage_date` to that day, and leaves the rest of the row, including the latest
-step, as the official record has it. The build stops, with a plain message, if a row names a bill
+legislature's own page, and the page's words go into the row. The row also says how far the bill
+got before it died (`reached`, one of the stages above), with the page's words for those steps
+(`reached_words`). The build sets the bill's `stage` to the outcome, its `stage_date` to that day
+and its `stage_reached` to `reached`, and leaves the rest of the row, including the latest
+step, as the official record has it. So a bill that passed a chamber and then died still counts
+as having passed one. The build stops, with a plain message, if a row names a bill
 that is not in the table, names a bill that became law, or leaves a field empty. The same file is
 applied again on every refresh. The first row is Colorado SB 25-124, which the legislature's page
 shows as lost: the two chambers passed different versions and the Senate adhered to its own.
+It reached `Passed both chambers`.
 
 ## What works today
 
@@ -123,7 +128,25 @@ program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
 3. `tools/state.py` writes `state-bills.csv`, and `state-bills-not-listed.csv` for the bills that
    were found but are not listed, each with the reason.
 
-On 15 November 2026 the finder returned 236 state bills; 220 are listed, in 43 states.
+On 15 November 2026 the finder returned 236 state bills; 220 are listed, in 43 states. On 3 December
+2026, with each carried-over bill listed once, resolutions, amendments and drafting requests left out,
+and four laws added from `known-bills.csv`, 209 state bills are listed, in 44 states.
+
+**Bills the search does not return.** The search misses a bill entered before its start day
+(Indiana enters bills in December for the next year's session) and a bill whose text it does not
+hold (Virginia's texts, some of Oregon's). Where a reader finds such a bill, for example in the
+ClinX laws table, it goes in `known-bills.csv` (`jurisdiction`, `session`, `bill`, `why`), and
+`tools/find_state.py` asks Open States for it by its number. It is then checked and listed like any other.
+
+**A bill carried over.** Hawaii's and Oklahoma's legislatures sit for two years, and a bill not
+finished in the first year is carried into the second. The finder returns it once for each year.
+Where two rows have the same place, number and title and their records start with the same step,
+`tools/state.py` lists the bill once: the row whose record holds the most steps, or on a tie
+the year it was filed in. The other row is written to `state-bills-not-listed.csv` with the name
+of the row kept.
+
+**A veto overridden.** When both chambers vote to override the governor's veto, the bill becomes
+law on the day of the second vote, even where the record has no step called "became law".
 
 **Which version is read.** A legislature links several papers for one bill: the bill as
 introduced, substitutes, engrossed and enrolled copies, the act or chapter it became, and
@@ -134,7 +157,8 @@ that it can open. Where only an older paper, or an amendment, names 340B and the
 does not, the table says `earlier text` and names the paper that was read.
 
 **Things that are not bills.** `not-bills.csv` lists what the finder returns that is not a
-bill, such as a committee report filed under a bill number, with the reason. They are left out.
+bill, with the reason: a committee report filed under a bill number, a resolution (which cannot
+become law), an amendment offered to another bill, a request for a bill to be drafted. They are left out.
 
     python3 -I tools/find_state.py raw/openstates 2025-01-01
     python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
@@ -152,6 +176,10 @@ drawn from an amendment says so.
 in the expected form.
 
     python3 -I tools/build.py
+
+The tests in `tests/` check these rules and the tables they build; the refresh runs them after the build.
+
+    python3 -I -m unittest discover -s tests
 
 ## Federal notices
 

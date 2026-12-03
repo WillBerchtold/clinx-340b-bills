@@ -10,7 +10,9 @@ A bill nobody has read yet is still listed, with those three columns left blank.
 
 One more hand-kept file, read/outcomes.csv, ends the story of a bill that died: it sets the
 stage to "Did not pass" and the stage date to the day given, and leaves the rest of the row as
-the official record has it. See apply_outcomes() below.
+the official record has it. It also says how far the bill got before it died, in the column
+stage_reached, so a bill that passed a chamber and then died is still counted as having passed
+one. Every other bill's stage_reached is its stage. See apply_outcomes() below.
 
 Run it:  python3 -I tools/build.py
 """
@@ -55,7 +57,9 @@ STAGES = [
 ]
 # The stages Claude can set in read/outcomes.csv after reading the record: the end of a bill that died.
 OUTCOMES = ["Did not pass"]
-OUTCOME_COLUMNS = ["bill_id", "outcome", "day", "official_words", "source_url", "read_on"]
+OUTCOME_COLUMNS = ["bill_id", "outcome", "day", "official_words", "reached", "reached_words", "source_url", "read_on"]
+# How far a bill that died had got: a stage it reached before it ended, read on the same page.
+REACHED = [s for s in STAGES if s not in ("Did not pass", "Became law", "Vetoed")]
 
 
 def rows_of(path: Path) -> list[dict[str, str]]:
@@ -99,18 +103,23 @@ def apply_outcomes(bills: list[dict[str, str]], outcomes: list[dict[str, str]]) 
         if bill["stage"] == "Became law" or bill["law"]:
             problems.append(f"read/outcomes.csv: {name} became law, so it cannot be marked as not passed")
             continue
+        if row.get("reached") and row["reached"] not in REACHED and not row["reached"].startswith("Passed the "):
+            problems.append(f"read/outcomes.csv: {name}: {row['reached']!r} is not a stage a bill reaches before it ends")
         if not problems:
-            bill["stage"], bill["stage_date"] = row["outcome"], row["day"]
+            bill["stage"], bill["stage_date"], bill["stage_reached"] = row["outcome"], row["day"], row["reached"]
     return problems
 
 
 def check_outcomes_code() -> None:
     """Prove, on a made-up table, that the outcomes step does what it says. Runs on every build."""
     table = lambda: [{"bill_id": "x-1", "stage": "Passed the legislature", "stage_date": "2025-05-06", "law": "", "latest_action": "Adhere"}, {"bill_id": "x-2", "stage": "Became law", "stage_date": "2025-05-06", "law": "", "latest_action": ""}]
-    good = {"bill_id": "x-1", "outcome": "Did not pass", "day": "2025-05-07", "official_words": "Status: Lost", "source_url": "https://example.org/x", "read_on": "2026-11-16"}
+    good = {"bill_id": "x-1", "outcome": "Did not pass", "day": "2025-05-07", "official_words": "Status: Lost", "reached": "Passed both chambers", "reached_words": "House Third Reading Passed", "source_url": "https://example.org/x", "read_on": "2026-11-16"}
     rows = table()
     assert apply_outcomes(rows, [good]) == [], "a good outcome was refused"
     assert (rows[0]["stage"], rows[0]["stage_date"], rows[0]["latest_action"]) == ("Did not pass", "2025-05-07", "Adhere"), "the outcome was not applied as written"
+    assert rows[0]["stage_reached"] == "Passed both chambers", "how far the bill got was not kept"
+    assert apply_outcomes(table(), [good | {"reached": "Became law"}]), "a bill that died was said to have become law"
+    assert apply_outcomes(table(), [good | {"reached_words": ""}]), "how far it got was accepted without the page's words"
     assert rows[1]["stage"] == "Became law", "another bill moved"
     assert apply_outcomes(table(), [good | {"bill_id": "x-9"}]), "a bill not in the table was accepted"
     assert apply_outcomes(table(), [good | {"bill_id": "x-2"}]), "a bill that became law was accepted"
@@ -131,6 +140,7 @@ def main() -> None:
     seen: set[str] = set()
     for bill in bills:
         name = bill["bill_id"]
+        bill["stage_reached"] = bill["stage"]
         if name in seen:
             problems.append(f"{name}: listed twice")
         seen.add(name)
@@ -171,6 +181,7 @@ def main() -> None:
 
     cut = COLUMNS.index("names_program_in")  # the read columns sit just before the automatic detail
     columns = COLUMNS[:cut] + READ_COLUMNS + COLUMNS[cut:]
+    columns.insert(columns.index("stage_date") + 1, "stage_reached")
     out = ROOT / "data"
     out.mkdir(exist_ok=True)
     with (out / "bills.csv").open("w", newline="", encoding="utf-8") as handle:

@@ -39,7 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import CONGRESS, CONGRESS_ENDS, STEPS as CONGRESS_CODES, plain, read_statuses  # noqa: E402
-from fetch_state_texts import bill_id, web_address  # noqa: E402
+from fetch_state_texts import bill_id, found_pages, web_address  # noqa: E402
 
 COLUMNS = ["event_id", "day", "time", "jurisdiction", "kind", "bill_id", "bill", "notice_id", "what", "body", "where", "link", "source", "retrieved"]
 # The place code of rows that come from federal agencies' notices (Congress is US).
@@ -154,7 +154,7 @@ def main() -> None:
 
     # 1. Steps of listed state bills.
     seen: set[str] = set()
-    for page in sorted(found_dir.glob("phrase*-page*.json")):
+    for page in found_pages(found_dir):
         for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
             if bill["jurisdiction"]["classification"] != "state":
                 continue
