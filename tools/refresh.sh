@@ -27,6 +27,8 @@ python3 -I tools/federal.py raw/govinfo federal-bills.csv
 
 echo "== States: find, fetch new texts, build rows"
 python3 -I tools/find_state.py raw/openstates "$SINCE"
+# Read the saved texts again first, so a change to how a page is read reaches texts fetched before it.
+python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts --reread
 python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
 cp raw/state-texts/index.json state-texts-index.json
 python3 -I tools/state.py raw/openstates raw/state-texts state-bills.csv state-bills-not-listed.csv
