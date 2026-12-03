@@ -3501,6 +3501,25 @@
   "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3226/Enrolled",
   "version": "Enrolled"
  },
+ "or-2025r1-hb3409": {
+  "asked_newest": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+  "date": "",
+  "mentions": 29,
+  "newest": true,
+  "quote": "\u2026 means a pharmacy capable of meeting the requirements applicable to specialty drugs. (15) \u201cThird party administrator\u201d means a person licensed under ORS 744.702. (16) \u201c340B drug\u201d means a covered drug that is subject to the cap on amounts required to be paid in 42 U.S.C. 256b(a)(1) and that is dispensed at a 340B pharmacy. [(16)] (17) \u201c340B \u2026",
+  "result": "named",
+  "sha256": "fd49ba27ca619832ac77216580936d4cbe68e50a799abc970689fbffc0289102",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 29,
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+    "words": 3230
+   }
+  ],
+  "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+  "version": "Enrolled"
+ },
  "or-2025r1-sb533": {
   "date": "",
   "mentions": 16,
@@ -3927,6 +3946,25 @@
   ],
   "url": "https://le.utah.gov/Session/2026/bills/introduced/SB0300S01.xml",
   "version": "Substitute #1"
+ },
+ "va-2026s1-hb30": {
+  "asked_newest": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+  "date": "",
+  "mentions": 8,
+  "newest": true,
+  "quote": "\u2026 any changes to the reimbursement system as currently defined; subsequent authority must be granted to implement any specific recommended modifications. UUUUU.1. Each 340B covered entity that dispenses a 340B drug to a Medicaid enrollee shall report such information to the Department of Medical Assistance Services (DMAS), on a quarterly \u2026",
+  "result": "named",
+  "sha256": "b170dc35367cd78925e7e3ad00f9a0096d06837b46bb62c20b11a17f92ba00d1",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 8,
+    "url": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+    "words": 579218
+   }
+  ],
+  "url": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+  "version": "Chaptered"
  },
  "vt-20252026-h202": {
   "date": "",

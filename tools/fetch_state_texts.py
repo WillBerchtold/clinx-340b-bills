@@ -43,6 +43,11 @@ def web_address(url: str) -> str:
     return urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")
 
 
+def found_pages(found_dir: Path) -> list[Path]:
+    """Return the finder's saved answers: the phrase search's pages, then the bills fetched by number (known-bills.csv)."""
+    return sorted(found_dir.glob("phrase*-page*.json")) + sorted(found_dir.glob("known-page*.json"))
+
+
 def bill_id(bill: dict) -> str:
     """Return the row's stable name, for example ri-2025-sb114."""
     state = bill["jurisdiction"]["id"].split("state:")[1][:2]
@@ -232,7 +237,7 @@ def main() -> None:
     index_file = out / "index.json"
     index: dict[str, dict] = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else {}
     bills: dict[str, dict] = {}
-    for page in sorted(found_dir.glob("phrase*-page*.json")):
+    for page in found_pages(found_dir):
         for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
             if bill["jurisdiction"]["classification"] == "state":
                 bills[bill_id(bill)] = bill
