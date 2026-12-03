@@ -128,7 +128,7 @@ program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
 
 On 15 November 2026 the finder returned 236 state bills; 220 are listed, in 43 states. On 3 December
 2026, with each carried-over bill listed once, resolutions, amendments and drafting requests left out,
-and four laws added from `known-bills.csv`, 209 state bills are listed, in 44 states.
+and two laws added from `known-bills.csv`, 207 state bills are listed, in 43 states.
 
 **Bills the search does not return.** The search misses a bill entered before its start day
 (Indiana enters bills in December for the next year's session) and a bill whose text it does not

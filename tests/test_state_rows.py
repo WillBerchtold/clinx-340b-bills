@@ -132,7 +132,7 @@ class TheTables(unittest.TestCase):
         for row in rows_of(ROOT / "known-bills.csv"):
             match = [b for b in self.state if b["jurisdiction"] == row["jurisdiction"] and b["bill"] == row["bill"] and b["session"]]
             self.assertTrue(match, f"{row['jurisdiction']} {row['bill']} is in known-bills.csv but not listed")
-        for name in ("in-2025-sb118", "or-2025r1-hb3409", "va-2026-sb278", "va-2026s1-hb30"):
+        for name in ("or-2025r1-hb3409", "va-2026s1-hb30"):
             self.assertEqual(self.bills[name]["stage"], "Became law", name)
 
 

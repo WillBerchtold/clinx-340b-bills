@@ -3308,43 +3308,6 @@
    "retrieved": "2026-12-02"
   },
   {
-   "bill_id": "in-2025-sb118",
-   "jurisdiction": "IN",
-   "session": "2025 Regular Session",
-   "session_end": "2025-04-29",
-   "bill": "SB 118",
-   "title": "340B drug program report.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "reporting"
-   ],
-   "summary": "Requires each 340B covered entity with an Indiana service address to report yearly to the state Department of Health on its 340B costs, payments, payments to contract pharmacies and use of 340B savings; the department publishes a combined report.",
-   "names_program_in": [
-    "title",
-    "summary"
-   ],
-   "text_mentions": null,
-   "quote": "340B drug program report.",
-   "introduced_date": "2025-01-08",
-   "sponsor": "Ed Charbonneau; Michael Crider; Tyler Johnson; Brad Barrett",
-   "cosponsors": 6,
-   "committees": "",
-   "stage": "Became law",
-   "stage_date": "2025-05-06",
-   "failed_vote": "2025-03-31 Amendment #2 (Campbell) failed; voice vote",
-   "latest_action_date": "2025-05-06",
-   "latest_action": "Signed by the Governor",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://iga.in.gov/legislative/2025/bills/senate/118",
-   "text_version": "",
-   "text_date": "",
-   "text_url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0118/SB0118.05.ENRH.pdf",
-   "status_updated": "2025-10-09",
-   "retrieved": "2026-12-03"
-  },
-  {
    "bill_id": "ks-20252026-hb2434",
    "jurisdiction": "KS",
    "session": "2025-2026 Regular Session",
@@ -8310,44 +8273,6 @@
    "text_url": "https://le.utah.gov/Session/2026/bills/introduced/SB0300S01.xml",
    "status_updated": "2026-10-27",
    "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "va-2026-sb278",
-   "jurisdiction": "VA",
-   "session": "2026 Regular Session",
-   "session_end": "2026-03-14",
-   "bill": "SB 278",
-   "title": "Federal 340-B Drug Pricing Program; impacts within the Commonwealth.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "study"
-   ],
-   "summary": "Directs the Secretary of Health and Human Resources to convene a stakeholder work group to evaluate the effects of the 340B program in Virginia and report by November 1, 2026.",
-   "names_program_in": [
-    "title",
-    "summary",
-    "text"
-   ],
-   "text_mentions": 11,
-   "quote": "… An Act to direct the Secretary of Health and Human Resources to convene a stakeholder work group to conduct a comprehensive evaluation of the impacts of the federal 340B Drug Pricing Program within the Commonwealth; report. [S 278] Approved Be it enacted by the General Assembly of Virginia: 1. § 1. That the Secretary of Health and Human …",
-   "introduced_date": "2026-01-13",
-   "sponsor": "Kannan Srinivasan",
-   "cosponsors": 5,
-   "committees": "",
-   "stage": "Became law",
-   "stage_date": "2026-04-13",
-   "failed_vote": "",
-   "latest_action_date": "2026-04-13",
-   "latest_action": "Approved by Governor-Chapter 887 (effective 7/1/2026)",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://lis.virginia.gov/bill-details/20261/SB278",
-   "text_version": "Enrolled",
-   "text_date": "",
-   "text_url": "https://lis.blob.core.windows.net/files/1201106.HTML",
-   "status_updated": "2026-04-14",
-   "retrieved": "2026-12-03"
   },
   {
    "bill_id": "va-2026s1-hb30",
