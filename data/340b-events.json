@@ -8341,22 +8341,6 @@
    "retrieved": "2026-12-02"
   },
   {
-   "event_id": "sc-20252026-s639-step-0",
-   "day": "2025-05-06",
-   "time": "",
-   "jurisdiction": "SC",
-   "kind": "vote on passage",
-   "bill_id": "sc-20252026-s639",
-   "bill": "S 639",
-   "notice_id": "",
-   "what": "Introduced and adopted",
-   "body": "Senate",
-   "where": "",
-   "link": "https://www.scstatehouse.gov/billsearch.php?billnumbers=639&session=126&summary=B",
-   "source": "the bill's record of steps",
-   "retrieved": "2026-12-02"
-  },
-  {
    "event_id": "us-119-hr3222-2025-05-06-introduced",
    "day": "2025-05-06",
    "time": "",
