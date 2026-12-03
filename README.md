@@ -344,13 +344,13 @@ A legislature's page is made for people, not for programs, so a few plain rules 
   chamber. These are blank.
 - For state bills: the stage and the session's end come from Open States' reading of the official
   record of steps. The latest step is in the legislature's own words.
-- Five state bills have not been read, so they carry no role, kinds or plain sentence: their
+- Four state bills have not been read, so they carry no role, kinds or plain sentence: their
   text could not be opened (California's site, a page drawn by a script) or does not show
   enough to say what the bill does about 340B.
 - Hearings in Congress are not on the calendar yet.
 - California's site does not allow the text check, so its bill is listed from its title and
   summary only.
-- Hawaii carries a bill over from one year to the next, so such a bill appears under both.
+- Hawaii and Oklahoma carry a bill over from one year to the next; such a bill is listed once (see "A bill carried over").
 - A few passages keep what the page prints between lines, such as a page footer.
 
 ## What is not built yet
