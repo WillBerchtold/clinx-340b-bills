@@ -75,7 +75,6 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `committees` | The committees it was sent to |
 | `stage` | How far it has got (see below) |
 | `stage_date` | The day it reached that stage |
-| `stage_reached` | How far it got: the same as `stage`, except for a bill that died, where it is the stage it reached before it ended (see below) |
 | `failed_vote` | A vote on passage that failed, if there was one |
 | `latest_action_date`, `latest_action` | Its latest step, in the official wording |
 | `law` | The law it became, if it did |
@@ -93,10 +92,9 @@ steps has no word for this, so Claude sets it after reading. `read/outcomes.csv`
 bill: `bill_id`, `outcome`, `day`, `official_words`, `source_url` and `read_on`. The outcome is read on the
 legislature's own page, and the page's words go into the row. The row also says how far the bill
 got before it died (`reached`, one of the stages above), with the page's words for those steps
-(`reached_words`). The build sets the bill's `stage` to the outcome, its `stage_date` to that day
-and its `stage_reached` to `reached`, and leaves the rest of the row, including the latest
-step, as the official record has it. So a bill that passed a chamber and then died still counts
-as having passed one. The build stops, with a plain message, if a row names a bill
+(`reached_words`), kept with the outcome; the tables do not carry it yet. The build sets the
+bill's `stage` to the outcome and its `stage_date` to that day, and leaves the rest of the row,
+including the latest step, as the official record has it. The build stops, with a plain message, if a row names a bill
 that is not in the table, names a bill that became law, or leaves a field empty. The same file is
 applied again on every refresh. The first row is Colorado SB 25-124, which the legislature's page
 shows as lost: the two chambers passed different versions and the Senate adhered to its own.

@@ -123,14 +123,10 @@ class TheTables(unittest.TestCase):
         self.assertNotIn("ok-2026-hb2048", self.bills)
 
     def test_colorado_sb25_124_passed_both_chambers_before_it_died(self) -> None:
-        bill = self.bills["co-2025a-sb25124"]
-        self.assertEqual((bill["stage"], bill["stage_reached"]), ("Did not pass", "Passed both chambers"))
-
-    def test_stage_reached_is_the_stage_unless_an_outcome_says_otherwise(self) -> None:
-        ended = {r["bill_id"] for r in rows_of(ROOT / "read" / "outcomes.csv")}
-        for name, bill in self.bills.items():
-            if name not in ended:
-                self.assertEqual(bill["stage_reached"], bill["stage"], name)
+        self.assertEqual(self.bills["co-2025a-sb25124"]["stage"], "Did not pass")
+        row = next(r for r in rows_of(ROOT / "read" / "outcomes.csv") if r["bill_id"] == "co-2025a-sb25124")
+        self.assertEqual(row["reached"], "Passed both chambers")
+        self.assertNotIn("stage_reached", self.bills["co-2025a-sb25124"], "the tables keep their columns")
 
     def test_known_bills_listed(self) -> None:
         for row in rows_of(ROOT / "known-bills.csv"):

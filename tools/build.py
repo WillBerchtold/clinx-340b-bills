@@ -10,9 +10,8 @@ A bill nobody has read yet is still listed, with those three columns left blank.
 
 One more hand-kept file, read/outcomes.csv, ends the story of a bill that died: it sets the
 stage to "Did not pass" and the stage date to the day given, and leaves the rest of the row as
-the official record has it. It also says how far the bill got before it died, in the column
-stage_reached, so a bill that passed a chamber and then died is still counted as having passed
-one. Every other bill's stage_reached is its stage. See apply_outcomes() below.
+the official record has it. It also says how far the bill got before it died (reached, with the
+page's words); the build checks it, and the tables do not carry it yet. See apply_outcomes() below.
 
 Run it:  python3 -I tools/build.py
 """
@@ -106,7 +105,7 @@ def apply_outcomes(bills: list[dict[str, str]], outcomes: list[dict[str, str]]) 
         if row.get("reached") and row["reached"] not in REACHED and not row["reached"].startswith("Passed the "):
             problems.append(f"read/outcomes.csv: {name}: {row['reached']!r} is not a stage a bill reaches before it ends")
         if not problems:
-            bill["stage"], bill["stage_date"], bill["stage_reached"] = row["outcome"], row["day"], row["reached"]
+            bill["stage"], bill["stage_date"] = row["outcome"], row["day"]
     return problems
 
 
@@ -117,7 +116,6 @@ def check_outcomes_code() -> None:
     rows = table()
     assert apply_outcomes(rows, [good]) == [], "a good outcome was refused"
     assert (rows[0]["stage"], rows[0]["stage_date"], rows[0]["latest_action"]) == ("Did not pass", "2025-05-07", "Adhere"), "the outcome was not applied as written"
-    assert rows[0]["stage_reached"] == "Passed both chambers", "how far the bill got was not kept"
     assert apply_outcomes(table(), [good | {"reached": "Became law"}]), "a bill that died was said to have become law"
     assert apply_outcomes(table(), [good | {"reached_words": ""}]), "how far it got was accepted without the page's words"
     assert rows[1]["stage"] == "Became law", "another bill moved"
@@ -140,7 +138,6 @@ def main() -> None:
     seen: set[str] = set()
     for bill in bills:
         name = bill["bill_id"]
-        bill["stage_reached"] = bill["stage"]
         if name in seen:
             problems.append(f"{name}: listed twice")
         seen.add(name)
@@ -181,7 +178,6 @@ def main() -> None:
 
     cut = COLUMNS.index("names_program_in")  # the read columns sit just before the automatic detail
     columns = COLUMNS[:cut] + READ_COLUMNS + COLUMNS[cut:]
-    columns.insert(columns.index("stage_date") + 1, "stage_reached")
     out = ROOT / "data"
     out.mkdir(exist_ok=True)
     with (out / "bills.csv").open("w", newline="", encoding="utf-8") as handle:
