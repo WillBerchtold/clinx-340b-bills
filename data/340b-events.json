@@ -597,22 +597,6 @@
    "retrieved": "2026-12-04"
   },
   {
-   "event_id": "tx-starts-89r",
-   "day": "2025-01-10",
-   "time": "",
-   "jurisdiction": "TX",
-   "kind": "session starts",
-   "bill_id": "",
-   "bill": "",
-   "notice_id": "",
-   "what": "89th Legislature (2025)",
-   "body": "",
-   "where": "",
-   "link": "https://capitol.texas.gov/",
-   "source": "Open States' list of sessions",
-   "retrieved": "2026-12-04"
-  },
-  {
    "event_id": "nc-starts-2025",
    "day": "2025-01-11",
    "time": "",
@@ -1073,6 +1057,22 @@
    "body": "",
    "where": "",
    "link": "http://www.capitol.tn.gov/",
+   "source": "Open States' list of sessions",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "event_id": "tx-starts-89r",
+   "day": "2025-01-14",
+   "time": "",
+   "jurisdiction": "TX",
+   "kind": "session starts",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "89th Legislature (2025)",
+   "body": "",
+   "where": "",
+   "link": "https://capitol.texas.gov/",
    "source": "Open States' list of sessions",
    "retrieved": "2026-12-04"
   },
@@ -10678,7 +10678,7 @@
   },
   {
    "event_id": "tx-starts-892",
-   "day": "2025-08-18",
+   "day": "2025-08-15",
    "time": "",
    "jurisdiction": "TX",
    "kind": "session starts",
@@ -10801,6 +10801,22 @@
    "body": "",
    "where": "",
    "link": "http://www.sdlegislature.gov/",
+   "source": "Open States' list of sessions",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "event_id": "tx-ends-892",
+   "day": "2025-09-04",
+   "time": "",
+   "jurisdiction": "TX",
+   "kind": "session ends",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "89th Legislature, 2nd Called Session (2025)",
+   "body": "",
+   "where": "",
+   "link": "https://capitol.texas.gov/",
    "source": "Open States' list of sessions",
    "retrieved": "2026-12-04"
   },
@@ -11042,22 +11058,6 @@
    "where": "",
    "link": "https://malegislature.gov/Bills/194/H785",
    "source": "the bill's record of steps",
-   "retrieved": "2026-12-04"
-  },
-  {
-   "event_id": "tx-ends-892",
-   "day": "2025-09-18",
-   "time": "",
-   "jurisdiction": "TX",
-   "kind": "session ends",
-   "bill_id": "",
-   "bill": "",
-   "notice_id": "",
-   "what": "89th Legislature, 2nd Called Session (2025)",
-   "body": "",
-   "where": "",
-   "link": "https://capitol.texas.gov/",
-   "source": "Open States' list of sessions",
    "retrieved": "2026-12-04"
   },
   {
@@ -21045,6 +21045,22 @@
    "retrieved": "2026-12-04"
   },
   {
+   "event_id": "hi-starts-2027",
+   "day": "2027-01-20",
+   "time": "",
+   "jurisdiction": "HI",
+   "kind": "session starts",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "2027 Regular Session",
+   "body": "",
+   "where": "",
+   "link": "http://capitol.hawaii.gov",
+   "source": "Open States' list of sessions",
+   "retrieved": "2026-12-04"
+  },
+  {
    "event_id": "vt-report-due-2027-01-31-hospitals",
    "day": "2027-01-31",
    "time": "",
@@ -21345,6 +21361,22 @@
    "body": "",
    "where": "",
    "link": "http://leg.mt.gov/",
+   "source": "Open States' list of sessions",
+   "retrieved": "2026-12-04"
+  },
+  {
+   "event_id": "hi-ends-2027",
+   "day": "2027-05-07",
+   "time": "",
+   "jurisdiction": "HI",
+   "kind": "session ends",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "2027 Regular Session",
+   "body": "",
+   "where": "",
+   "link": "http://capitol.hawaii.gov",
    "source": "Open States' list of sessions",
    "retrieved": "2026-12-04"
   },

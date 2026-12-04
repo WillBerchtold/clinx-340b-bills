@@ -35,7 +35,6 @@ in-starts-2025,2025-01-09,,IN,session starts,,,,2025 Regular Session,,,http://ww
 ky-2025rs-sb14-step-2,2025-01-09,,KY,sent to committee,ky-2025rs-sb14,SB 14,,to Health Services (S),Senate,,https://apps.legislature.ky.gov/record/25RS/sb14.html,the bill's record of steps,2026-12-04
 ny-20252026-a1466-step-0,2025-01-09,,NY,sent to committee,ny-20252026-a1466,A 1466,,REFERRED TO HEALTH,Assembly,,https://legislation.nysenate.gov/api/3/bills/2025-2026/A1466?summary=&detail=,the bill's record of steps,2026-12-04
 nm-2025-hb78-step-0,2025-01-10,,NM,sent to committee,nm-2025-hb78,HB 78,,Sent to House Pre-file,House,,http://www.nmlegis.gov/Legislation/Legislation?chamber=H&legType=B&legNo=78&year=25,the bill's record of steps,2026-12-04
-tx-starts-89r,2025-01-10,,TX,session starts,,,,89th Legislature (2025),,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
 nc-starts-2025,2025-01-11,,NC,session starts,,,,2025-2026 Session,,,http://www.ncleg.net/,Open States' list of sessions,2026-12-04
 ar-starts-2025,2025-01-13,,AR,session starts,,,,2025 Regular Session,,,http://www.arkleg.state.ar.us,Open States' list of sessions,2026-12-04
 az-starts-57th1stregular,2025-01-13,,AZ,session starts,,,,57th Legislature - First Regular Session,,,http://www.azleg.gov/,Open States' list of sessions,2026-12-04
@@ -65,6 +64,7 @@ ny-20252026-s1917-step-0,2025-01-14,,NY,sent to committee,ny-20252026-s1917,S 19
 sc-starts-20252026,2025-01-14,,SC,session starts,,,,2025-2026 Regular Session,,,http://www.scstatehouse.gov/,Open States' list of sessions,2026-12-04
 sd-starts-2025,2025-01-14,,SD,session starts,,,,2025 Regular Session,,,http://www.sdlegislature.gov/,Open States' list of sessions,2026-12-04
 tn-starts-114,2025-01-14,,TN,session starts,,,,114th Regular Session (2025-2026),,,http://www.capitol.tn.gov/,Open States' list of sessions,2026-12-04
+tx-starts-89r,2025-01-14,,TX,session starts,,,,89th Legislature (2025),,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
 wy-starts-2025,2025-01-14,,WY,session starts,,,,2025 Regular Session,,,http://legisweb.state.wy.us/,Open States' list of sessions,2026-12-04
 ar-2025-sb58-step-1,2025-01-15,,AR,sent to committee,ar-2025-sb58,SB 58,,"Read first time, rules suspended, read second time, referred to PUBLIC HEALTH, WELFARE AND LABOR COMMITTEE - SENATE",Senate,,https://www.arkleg.state.ar.us/Bills/FTPDocument/?path=%2fSessionInformation%2LegislativeMeasures.txt,the bill's record of steps,2026-12-04
 fr-2025-00831-published,2025-01-15,,FED,notice published,,,fr-2025-00831,Agency Information Collection Activities: Submission to OMB for Review and Approval; Public Comment Request; 340B Drug Pricing Program; Initiation of the Administrative Dispute Resolution Process,Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/01/15/2025-00831/agency-information-collection-activities-submission-to-omb-for-review-and-approval-public-comment,the Federal Register,2026-12-04
@@ -665,7 +665,7 @@ fr-2025-14619-published,2025-08-01,,FED,notice published,,,fr-2025-14619,340B Pr
 fr-2025-14955-published,2025-08-07,,FED,notice published,,,fr-2025-14955,"Agency Information Collection Activities: Proposed Collection: Public Comment Request; Information Collection Request Title: Enrollment and Re-Certification of Entities in the 340B Drug Pricing Program, OMB No. 0915-0327-Revision",Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/08/07/2025-14955/agency-information-collection-activities-proposed-collection-public-comment-request-information,the Federal Register,2026-12-04
 fr-2025-14998-published,2025-08-07,,FED,notice published,,,fr-2025-14998,340B Program Notice: Application Process for the 340B Rebate Model Pilot Program; Correction,Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/08/07/2025-14998/340b-program-notice-application-process-for-the-340b-rebate-model-pilot-program-correction,the Federal Register,2026-12-04
 tx-ends-891,2025-08-15,,TX,session ends,,,,"89th Legislature, 1st Called Session (2025)",,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
-tx-starts-892,2025-08-18,,TX,session starts,,,,"89th Legislature, 2nd Called Session (2025)",,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
+tx-starts-892,2025-08-15,,TX,session starts,,,,"89th Legislature, 2nd Called Session (2025)",,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
 wi-2025-sb203-step-12,2025-08-21,,WI,reported by committee,wi-2025-sb203,SB 203,,"Report passage as amended recommended by Committee on Health, Ayes 5, Noes 0",Senate,,https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb203,the bill's record of steps,2026-12-04
 co-starts-2025b,2025-08-26,,CO,session starts,,,,2025 First Extraordinary Session,,,http://leg.colorado.gov/,Open States' list of sessions,2026-12-04
 or-starts-2025s1,2025-08-29,,OR,session starts,,,,2025 Special Session,,,https://olis.leg.state.or.us,Open States' list of sessions,2026-12-04
@@ -673,6 +673,7 @@ co-ends-2025b,2025-08-30,,CO,session ends,,,,2025 First Extraordinary Session,,,
 fr-2025-14619-close,2025-09-02,,FED,comments close,,,fr-2025-14619,340B Program Notice: Application Process for the 340B Rebate Model Pilot Program,Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/08/01/2025-14619/340b-program-notice-application-process-for-the-340b-rebate-model-pilot-program,the Federal Register,2026-12-04
 mo-starts-2025s2,2025-09-03,,MO,session starts,,,,2025 2nd Extraordinary Session,,,http://www.moga.mo.gov/,Open States' list of sessions,2026-12-04
 sd-starts-2025s,2025-09-03,,SD,session starts,,,,2025 First Special Session,,,http://www.sdlegislature.gov/,Open States' list of sessions,2026-12-04
+tx-ends-892,2025-09-04,,TX,session ends,,,,"89th Legislature, 2nd Called Session (2025)",,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
 or-ends-2025s1,2025-09-05,,OR,session ends,,,,2025 Special Session,,,https://olis.leg.state.or.us,Open States' list of sessions,2026-12-04
 fr-2025-14998-close,2025-09-08,,FED,comments close,,,fr-2025-14998,340B Program Notice: Application Process for the 340B Rebate Model Pilot Program; Correction,Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/08/07/2025-14998/340b-program-notice-application-process-for-the-340b-rebate-model-pilot-program-correction,the Federal Register,2026-12-04
 sd-ends-2025s,2025-09-10,,SD,session ends,,,,2025 First Special Session,,,http://www.sdlegislature.gov/,Open States' list of sessions,2026-12-04
@@ -688,7 +689,6 @@ ma-194th-h4490-step-2,2025-09-18,,MA,reported by committee,ma-194th-h4490,H 4490
 ma-194th-h4494-step-2,2025-09-18,,MA,reported by committee,ma-194th-h4494,H 4494,,Reported favorably by committee and referred to the committee on Health Care Financing,House,,https://malegislature.gov/Bills/194/H4494,the bill's record of steps,2026-12-04
 ma-194th-h4495-step-2,2025-09-18,,MA,reported by committee,ma-194th-h4495,H 4495,,Reported favorably by committee and referred to the committee on Health Care Financing,House,,https://malegislature.gov/Bills/194/H4495,the bill's record of steps,2026-12-04
 ma-194th-h785-step-5,2025-09-18,,MA,reported by committee,ma-194th-h785,H 785,,Reported favorably by committee and referred to the committee on Health Care Financing,House,,https://malegislature.gov/Bills/194/H785,the bill's record of steps,2026-12-04
-tx-ends-892,2025-09-18,,TX,session ends,,,,"89th Legislature, 2nd Called Session (2025)",,,https://capitol.texas.gov/,Open States' list of sessions,2026-12-04
 nm-starts-2025s1,2025-10-01,,NM,session starts,,,,2025 First Special Session,,,https://www.nmlegis.gov,Open States' list of sessions,2026-12-04
 oh-136-hb96-step-18,2025-10-01,,OH,vote on passage,oh-136-hb96,HB 96,,Item passed notwithstanding objections of the Governor,Senate,,https://www.legislature.ohio.gov/legislation/136/hb96,the bill's record of steps,2026-12-04
 fr-2025-14955-close,2025-10-06,,FED,comments close,,,fr-2025-14955,"Agency Information Collection Activities: Proposed Collection: Public Comment Request; Information Collection Request Title: Enrollment and Re-Certification of Entities in the 340B Drug Pricing Program, OMB No. 0915-0327-Revision",Health Resources and Services Administration,,https://www.federalregister.gov/documents/2025/08/07/2025-14955/agency-information-collection-activities-proposed-collection-public-comment-request-information,the Federal Register,2026-12-04
@@ -1313,6 +1313,7 @@ wy-starts-2027,2027-01-12,,WY,session starts,,,,2027 Regular Session,,,http://le
 md-starts-2027,2027-01-13,,MD,session starts,,,,2027 Regular Session,,,http://mgaleg.maryland.gov/,Open States' list of sessions,2026-12-04
 va-starts-2027,2027-01-13,,VA,session starts,,,,2027 Regular Session,,,http://virginiageneralassembly.gov/,Open States' list of sessions,2026-12-04
 ut-starts-2027,2027-01-19,,UT,session starts,,,,2027 General Session,,,http://le.utah.gov/,Open States' list of sessions,2026-12-04
+hi-starts-2027,2027-01-20,,HI,session starts,,,,2027 Regular Session,,,http://capitol.hawaii.gov,Open States' list of sessions,2026-12-04
 vt-report-due-2027-01-31-hospitals,2027-01-31,,VT,report due,,,,"Each participating hospital's yearly report to the Green Mountain Care Board, under 18 V.S.A. 9406",Hospitals taking part in 340B,,https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT055/ACT055%20As%20Enacted.pdf,"the official source, read on 2026-11-16: ""Annually on or before January 31, each hospital participating in the federal 340B drug pricing program established by 42 U.S.C. § 256b shall submit to the Green Mountain Care Board""",2026-12-04
 nv-starts-84,2027-02-01,,NV,session starts,,,,2027 Regular Session,,,http://www.leg.state.nv.us/,Open States' list of sessions,2026-12-04
 ok-starts-2027,2027-02-01,,OK,session starts,,,,2027 Regular Session,,,http://www.oklegislature.gov/,Open States' list of sessions,2026-12-04
@@ -1332,6 +1333,7 @@ in-ends-2027,2027-04-29,,IN,session ends,,,,2027 Regular Session,,,http://www.in
 fl-ends-2027,2027-04-30,,FL,session ends,,,,2027 Regular Session,,,http://myflorida.com,Open States' list of sessions,2026-12-04
 ia-ends-20272028,2027-04-30,,IA,session ends,,,,2027-2028 Regular Session,,,https://www.legis.iowa.gov/,Open States' list of sessions,2026-12-04
 mt-ends-2027,2027-04-30,,MT,session ends,,,,2027 Regular Session,,,http://leg.mt.gov/,Open States' list of sessions,2026-12-04
+hi-ends-2027,2027-05-07,,HI,session ends,,,,2027 Regular Session,,,http://capitol.hawaii.gov,Open States' list of sessions,2026-12-04
 sc-ends-20272028,2027-05-13,,SC,session ends,,,,2027-2028 Regular Session,,,http://www.scstatehouse.gov/,Open States' list of sessions,2026-12-04
 mo-ends-2027,2027-05-14,,MO,session ends,,,,2027 Regular Session,,,http://www.moga.mo.gov/,Open States' list of sessions,2026-12-04
 az-ends-58th1stregular,2027-05-27,,AZ,session ends,,,,58th Legislature - First Regular Session,,,http://www.azleg.gov/,Open States' list of sessions,2026-12-04
