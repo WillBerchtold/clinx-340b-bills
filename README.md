@@ -165,9 +165,11 @@ become law), an amendment offered to another bill, a request for a bill to be dr
 **Read with Claude.** `read/federal.csv` and `read/state.csv` hold, for each bill that has been
 read, its role (`main`, `part` or `mention`), its kinds and one plain sentence on what it does
 about 340B. Each row was written with Claude. Each state bill was read from the passages that
-name 340B in the version the table names, and a second Claude reader checked every row against
-the same passages. A law is written in the present tense and a bill as what it would do. A row
-drawn from an amendment says so.
+name 340B in the version the table names. Each row's `text_read` and `stage_read` give the text
+and the stage it was read at. For each state bill that has been read, `state-texts-index.json`
+keeps a passage that names the program in the text last fetched, which may be newer than the
+one read. A law is written in the present tense and a bill as what it would do. A row drawn
+from an amendment says so.
 
 **One table.** `tools/build.py` joins Congress, the states and what has been read into
 `data/bills.csv` and `data/340b-bills.json`, and stops if a date, a link or a session's end is not
