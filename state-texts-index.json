@@ -2407,9 +2407,23 @@
   "version": "5573S.01I - Introduced"
  },
  "mo-2027-sb254": {
-  "asked_newest": "",
-  "result": "no text to read",
-  "tried": []
+  "asked_newest": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+  "date": "",
+  "mentions": 50,
+  "newest": true,
+  "quote": "\u2026 INTRODUCED BY SENATOR MOON. 0076S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections \u2026",
+  "result": "named",
+  "sha256": "4c0448456e6ba930d46b6bc7f7e42b877442e7686017c50e5edfac3492bba8cf",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 50,
+    "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+    "words": 2118
+   }
+  ],
+  "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+  "version": "0076S.02I - Introduced"
  },
  "mo-2027-sb480": {
   "asked_newest": "",
