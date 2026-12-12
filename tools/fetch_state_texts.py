@@ -141,14 +141,34 @@ def words_of(data: bytes, kind: str, scratch: Path) -> str:
 
 # Where a legislature's page prints other things above the bill (a menu, a summary), the bill starts
 # where the second phrase follows the first.
-TEXT_STARTS = {"assembly.state.ny.us": (" Text: ", "STATE OF NEW YORK ")}
+TEXT_STARTS = {
+    "assembly.state.ny.us": (" Text: ", "STATE OF NEW YORK "),
+    "www.revisor.mn.gov": ("", "A bill for an act "),
+}
+# Where it prints other things below the bill (the site's links and contact lines), the bill ends where
+# this phrase begins.
+TEXT_ENDS = {"www.revisor.mn.gov": " About the Legislature Historical Information "}
+# Labels a page prints inside the bill for screen readers, which are not the bill's words.
+NOT_WORDS = {"www.revisor.mn.gov": re.compile(r" ?\b(?:new|deleted) text (?:begin|end)\b")}
 
 
 def bill_text(url: str, words: str) -> str:
-    """Return the words of the bill itself, without what its page prints above it."""
-    before, start = TEXT_STARTS.get(urllib.parse.urlparse(url).netloc, ("", ""))
+    """Return the words of the bill itself, without what its page prints above, inside and below it.
+
+    Reading a text that is already the bill's own words gives it back unchanged.
+    """
+    host = urllib.parse.urlparse(url).netloc
+    before, start = TEXT_STARTS.get(host, ("", ""))
     at = words.find(before + start) if start else -1
-    return words[at + len(before):] if at >= 0 else words
+    if at >= 0:
+        words = words[at + len(before):]
+    end = TEXT_ENDS.get(host, "")
+    at = words.find(end) if end else -1
+    if at >= 0:
+        words = words[:at]
+    if host in NOT_WORDS:
+        words = SPACE.sub(" ", NOT_WORDS[host].sub("", words)).strip()
+    return words
 
 
 # Links the finder files under a bill's versions that lead to something other than the bill's text
@@ -245,10 +265,12 @@ def main() -> None:
         # Read every saved page again without fetching it, for example after a change to how a page is read.
         changed = 0
         for name in sorted(index):
-            source = out / f"{name}.src"
-            if index[name]["result"] not in ("named", "not named") or not source.exists():
+            source, saved = out / f"{name}.src", out / f"{name}.txt"
+            if index[name]["result"] not in ("named", "not named") or not (source.exists() or saved.exists()):
                 continue
-            text = bill_text(index[name]["url"], words_of(source.read_bytes(), "", out / "scratch.pdf"))
+            # A machine that keeps only the saved text (the daily job does not keep pages) reads that again.
+            words = words_of(source.read_bytes(), "", out / "scratch.pdf") if source.exists() else saved.read_text(encoding="utf-8").strip()
+            text = bill_text(index[name]["url"], words)
             mentions = len(mentions_of(text))
             before = (out / f"{name}.txt").read_text(encoding="utf-8")
             changed += before != text + "\n"
