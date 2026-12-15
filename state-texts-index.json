@@ -2646,6 +2646,25 @@
   "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=313861",
   "version": "HB0740_X.pdf"
  },
+ "mt-2027-hb124": {
+  "asked_newest": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+  "date": "",
+  "mentions": 1,
+  "newest": true,
+  "quote": "\u2026 but are not limited to payment of a lower dispensing fee or requiring an add-on payment. (2) A patient eligible to receive drugs under an agreement covered by 42 U.S.C. 256b may not be discriminated against through conditions imposed on a federally certified health entity or its contract pharmacy through which the patient is eligible to \u2026",
+  "result": "named",
+  "sha256": "b8077abc40c5edec25b7524c6bd8a685e15a979a5ebb5931f6b82be87036855b",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 1,
+    "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+    "words": 14161
+   }
+  ],
+  "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+  "version": "HB0124_1.pdf"
+ },
  "mt-2027-lc472": {
   "asked_newest": "",
   "result": "no text to read",
