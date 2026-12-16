@@ -17,15 +17,44 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import COLUMNS  # noqa: E402
-from fetch_state_texts import bill_id, bill_text, found_pages, links_of, mentions_of, quote_of, web_address  # noqa: E402
+from fetch_state_texts import bill_id, bill_text, links_of, mentions_of, quote_of, state_bills, web_address  # noqa: E402
 
-RANK = ["introduced", "reported", "passed-one", "passed-both", "to-governor", "vetoed", "law"]
+RANK = ["introduced", "reported", "passed-one", "passed-both", "to-governor", "vetoed", "died", "law"]
+# A step that ends the bill: one the record classifies as "failure" and nothing else (Kansas, Florida,
+# Wisconsin, New Hampshire), or one it does not classify whose words plainly end the bill: it failed a
+# vote to be introduced (Wyoming), died in a committee or in conference (Mississippi, Arkansas), or its
+# author withdrew it (Arkansas). It ends the bill only when no later step follows, other than the session's end.
+DIED = re.compile(r"\bfailed introduction\b|^\W*died in\b|^\W*withdrawn by author\b", re.I)
+SINE_DIE = re.compile(r"\bsine die\b", re.I)
+
+
+def ends_bill(action: dict) -> bool:
+    """Return whether this step, taken as the bill's last, ends it (see DIED above)."""
+    kinds = action["classification"]
+    return kinds == ["failure"] or (not kinds and bool(DIED.search(action["description"])))
+
+
+def introduced_on(bill: dict) -> str:
+    """Return the day the bill was filed or introduced in the chamber it started in.
+
+    Only that chamber's own steps count. Some legislatures record their drafting office's work on a
+    bill (a drafter assigned, a draft in review) months before the bill is filed, and Open States
+    marks a bill's passing to the second chamber as an introduction too. The day is the chamber's
+    first step marked as an introduction or a filing before the bill first passed a chamber; where it
+    has none so marked, the chamber's first step.
+    """
+    origin = (bill.get("from_organization") or {}).get("classification")
+    own = [a for a in bill["actions"] if a["organization"]["classification"] == origin] or bill["actions"]
+    passed = min((a["date"][:10] for a in bill["actions"] if "passage" in a["classification"]), default="9999")
+    filed = [a for a in own if set(a["classification"]) & {"introduction", "filing"} and a["date"][:10] < passed] or own
+    return min((a["date"][:10] for a in filed), default=(bill.get("first_action_date") or "")[:10])
 
 
 def stage_of(bill: dict) -> tuple[str, str, str]:
@@ -43,8 +72,6 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
         day = action["date"][:10]
         kinds = set(action["classification"])
         chamber = action["organization"]["classification"]
-        if kinds & {"introduction", "filing"}:
-            mark("introduced", day)
         if kinds & {"committee-passage", "committee-passage-favorable"}:
             mark("reported", day)
         if "passage" in kinds and chamber in ("lower", "upper", "legislature"):
@@ -60,6 +87,9 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
             mark("law", day)
         if "veto-override-passage" in kinds and chamber in ("lower", "upper", "legislature"):
             overridden[chamber] = max(day, overridden.get(chamber, day))
+    ended = [a["date"][:10] for a in bill["actions"] if ends_bill(a)]
+    if ended and not any(a["date"][:10] > max(ended) and not SINE_DIE.search(a["description"]) for a in bill["actions"]):
+        mark("died", max(ended))
     # A veto overridden by both chambers (or by a one-chamber legislature) makes the bill law,
     # on the day of the second vote. The record often has no step called "became law" for it.
     if "legislature" in overridden or {"lower", "upper"} <= set(overridden):
@@ -68,9 +98,8 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
         reached["passed-one"] = min(day for day, _ in passed.values())
         if "legislature" in passed or {"lower", "upper"} <= set(passed):
             reached["passed-both"] = max(day for day, _ in passed.values())
-    if not reached and bill["actions"]:
-        # Some legislatures record no step called "introduced"; a bill with any step has been introduced.
-        reached["introduced"] = min(a["date"][:10] for a in bill["actions"])
+    if bill["actions"]:
+        reached["introduced"] = introduced_on(bill)
     best = max(reached, key=RANK.index, default="")
     words = {
         "": "",
@@ -80,6 +109,7 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
         "passed-both": "Passed the legislature",
         "to-governor": "Sent to the governor",
         "vetoed": "Vetoed",
+        "died": "Did not pass",
         "law": "Became law",
     }
     return words[best], reached.get(best, ""), failed
@@ -129,10 +159,8 @@ def main() -> None:
             for session in place["legislative_sessions"]:
                 sessions[(place["id"], session["identifier"])] = (session["name"], (session.get("end_date") or "")[:10])
     bills: dict[str, dict] = {}
-    for page in found_pages(found_dir):
-        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
-            if bill["jurisdiction"]["classification"] == "state":
-                bills[bill_id(bill)] = bill
+    for bill in state_bills(found_dir):
+        bills[bill_id(bill)] = bill
     today = date.today().isoformat()
     # Massachusetts files a bill first as a docket (HD, SD) and then gives it a bill number (H, S).
     # Where both are found, only the numbered bill is listed.
@@ -193,7 +221,7 @@ def main() -> None:
                 "names_program_in": ";".join(where),
                 "text_mentions": str(text["mentions"]) if text["result"] in ("named", "not named") else "",
                 "quote": quote,
-                "introduced_date": (bill.get("first_action_date") or "")[:10],
+                "introduced_date": introduced_on(bill),
                 "sponsor": "; ".join(first),
                 "cosponsors": str(len(bill["sponsorships"]) - len(first)),
                 "committees": "",
