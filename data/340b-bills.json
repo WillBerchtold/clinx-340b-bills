@@ -4810,7 +4810,7 @@
    "official_title": "",
    "role": "mention",
    "kinds": [],
-   "summary": "A health and human services finance and policy bill; it names 340B only in insulin safety net text, in a list of help that navigators give, which includes finding providers who take part in drug discount programs such as 340B.",
+   "summary": "A health and human services finance and policy bill; it names 340B only in existing law on insulin safety net navigators, who help people find providers that take part in drug discount programs such as 340B. The House indefinitely postponed it and took up the Senate's version, SF 4612, which became law (2026 chapter 127) and does not name 340B.",
    "names_program_in": [
     "text"
    ],
@@ -4820,8 +4820,8 @@
    "sponsor": "Bierman",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Reported by committee",
-   "stage_date": "2026-04-20",
+   "stage": "Did not pass",
+   "stage_date": "2026-05-05",
    "failed_vote": "",
    "latest_action_date": "2026-05-05",
    "latest_action": "HF indefinitely postponed",
@@ -5094,7 +5094,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "In a wider commerce and consumer protection bill, would repeal the July 1, 2027 expiration of the state law on access to 340B drugs, so that law would stay in force.",
+   "summary": "In a wider commerce and consumer protection bill, would have made a breach of the state law on access to 340B drugs an unfair or deceptive trade practice that the attorney general can enforce, and repealed that law's July 1, 2027 expiration. The Senate indefinitely postponed it and took up the House's version, HF 4188, which became law (2026 chapter 124) without either change, so the 340B law still expires on July 1, 2027.",
    "names_program_in": [
     "text"
    ],
@@ -5104,8 +5104,8 @@
    "sponsor": "Klein",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Reported by committee",
-   "stage_date": "2026-04-20",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-28",
    "failed_vote": "",
    "latest_action_date": "2026-04-28",
    "latest_action": "Rule 45-amend, subst. General Orders HF4188, SF indefinitely postponed",
