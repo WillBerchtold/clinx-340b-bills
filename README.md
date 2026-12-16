@@ -87,10 +87,13 @@ it, it is added to the laws table, and the bill's row links to the law.
 Stages, in order: Introduced, Reported by committee, Passed the House / Passed the Senate, Passed
 both chambers, Sent to the President (or Governor), Vetoed, Did not pass, Became law.
 
-`Did not pass` means the bill is over: it died, and it did not become law. Where the last step's own
-words plainly end the bill (it failed a vote to be introduced, died in a committee or in conference,
-or its author withdrew it) and only the session's end follows, `tools/state.py` sets it from the
-record. Otherwise the official record of steps has no word for this, so Claude sets it after reading. `read/outcomes.csv` holds one row for each such
+`Did not pass` means the bill is over: it died, and it did not become law. `tools/state.py` sets it
+from the record, dated by the step that ended the bill, when that step is followed by nothing but the
+session's end and either the record classifies it as `failure` and nothing else, or the record does
+not classify it and its own words say the bill failed a vote to be introduced, died in a committee or
+in conference, or was withdrawn by its author. Other failed steps (a committee's vote, an amendment,
+an unfavorable report, or a failed step that later steps follow) do not end the bill.
+Where the record has no such step, Claude sets it after reading. `read/outcomes.csv` holds one row for each such
 bill: `bill_id`, `outcome`, `day`, `official_words`, `source_url` and `read_on`. The outcome is read on the
 legislature's own page, and the page's words go into the row. The row also says how far the bill
 got before it died (`reached`, one of the stages above), with the page's words for those steps

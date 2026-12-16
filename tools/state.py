@@ -27,11 +27,18 @@ from federal import COLUMNS  # noqa: E402
 from fetch_state_texts import bill_id, bill_text, links_of, mentions_of, quote_of, state_bills, web_address  # noqa: E402
 
 RANK = ["introduced", "reported", "passed-one", "passed-both", "to-governor", "vetoed", "died", "law"]
-# A step the record does not classify but whose words plainly end the bill: it failed a vote to be
-# introduced (Wyoming), died in a committee or in conference (Mississippi, Arkansas), or its author
-# withdrew it (Arkansas). It ends the bill only when no later step follows, other than the session's end.
+# A step that ends the bill: one the record classifies as "failure" and nothing else (Kansas, Florida,
+# Wisconsin, New Hampshire), or one it does not classify whose words plainly end the bill: it failed a
+# vote to be introduced (Wyoming), died in a committee or in conference (Mississippi, Arkansas), or its
+# author withdrew it (Arkansas). It ends the bill only when no later step follows, other than the session's end.
 DIED = re.compile(r"\bfailed introduction\b|^\W*died in\b|^\W*withdrawn by author\b", re.I)
 SINE_DIE = re.compile(r"\bsine die\b", re.I)
+
+
+def ends_bill(action: dict) -> bool:
+    """Return whether this step, taken as the bill's last, ends it (see DIED above)."""
+    kinds = action["classification"]
+    return kinds == ["failure"] or (not kinds and bool(DIED.search(action["description"])))
 
 
 def introduced_on(bill: dict) -> str:
@@ -80,7 +87,7 @@ def stage_of(bill: dict) -> tuple[str, str, str]:
             mark("law", day)
         if "veto-override-passage" in kinds and chamber in ("lower", "upper", "legislature"):
             overridden[chamber] = max(day, overridden.get(chamber, day))
-    ended = [a["date"][:10] for a in bill["actions"] if not a["classification"] and DIED.search(a["description"])]
+    ended = [a["date"][:10] for a in bill["actions"] if ends_bill(a)]
     if ended and not any(a["date"][:10] > max(ended) and not SINE_DIE.search(a["description"]) for a in bill["actions"]):
         mark("died", max(ended))
     # A veto overridden by both chambers (or by a one-chamber legislature) makes the bill law,

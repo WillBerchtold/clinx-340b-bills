@@ -83,6 +83,57 @@ class EndedByItsWords(unittest.TestCase):
         self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2025-01-30"))
 
 
+class EndedByAFailureStep(unittest.TestCase):
+    """A last step the record classifies as "failure" and nothing else ends the bill; other failure kinds do not."""
+
+    def test_kansas_died_in_committee(self) -> None:
+        bill = {"actions": [step("2026-04-10", ["failure"], "upper", "Died in Committee"), step("2025-02-06", ["referral-committee"], "upper"),
+                            step("2025-02-05", ["introduction"], "upper", "Introduced")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-04-10"))
+
+    def test_kansas_passed_one_chamber_then_died_in_the_other(self) -> None:
+        bill = {"actions": [step("2026-01-20", ["introduction"], "lower"), step("2026-02-25", ["passage"], "lower", "Final Action - Passed"),
+                            step("2026-02-27", ["referral-committee"], "upper"), step("2026-04-10", ["failure"], "upper", "Died in Senate Committee")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-04-10"))
+
+    def test_florida_died_in_subcommittee(self) -> None:
+        bill = {"actions": [step("2026-01-08", ["filing"], "lower", "Filed"), step("2026-01-15", ["referral-committee"], "lower"),
+                            step("2026-03-13", ["failure"], "lower", "Died in Health Care Facilities & Systems Subcommittee")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-03-13"))
+
+    def test_wisconsin_failed_to_pass_at_the_session_end(self) -> None:
+        bill = {"actions": [step("2025-02-24", ["introduction"], "lower"), step("2025-02-24", ["reading-1", "referral-committee"], "lower"),
+                            step("2026-03-23", ["failure"], "lower", "Failed to pass pursuant to Senate Joint Resolution 1")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-03-23"))
+
+    def test_new_hampshire_bill_killed_after_a_committee_failure(self) -> None:
+        bill = {"actions": [step("2025-01-23", ["introduction", "referral-committee"], "upper"),
+                            step("2025-02-20", ["committee-failure"], "upper", "Committee Report: Inexpedient to Legislate"),
+                            step("2025-03-06", ["failure"], "upper", "Inexpedient to Legislate, MA, VV === BILL KILLED ===")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2025-03-06"))
+
+    def test_rhode_island_held_for_further_study_is_not_an_end(self) -> None:
+        bill = {"actions": [step("2025-01-22", ["introduction", "referral-committee"], "lower"),
+                            step("2025-03-06", ["committee-failure"], "legislature", "Committee recommended measure be held for further study")]}
+        self.assertEqual(stage_of(bill)[0], "Introduced")
+
+    def test_hawaii_a_failed_amendment_vote_is_not_an_end(self) -> None:
+        bill = {"actions": [step("2025-01-23", ["introduction", "reading-1"], "upper"), step("2025-03-04", ["passage"], "upper"),
+                            step("2025-04-04", ["passage"], "lower"), step("2025-04-08", ["amendment-failure"], "upper", "Senate disagrees with House amendments.")]}
+        self.assertEqual(stage_of(bill)[0], "Passed the legislature")
+
+    def test_washington_an_unfavorable_minority_report_is_not_an_end(self) -> None:
+        bill = {"actions": [step("2026-01-12", ["introduction"], "lower"), step("2026-01-23", ["committee-passage-favorable"], "lower", "Majority; do pass."),
+                            step("2026-02-09", ["committee-passage-unfavorable"], "lower", "Minority; do not pass.")]}
+        self.assertEqual(stage_of(bill)[0], "Reported by committee")
+
+    def test_utah_a_failed_motion_that_later_steps_follow_is_not_an_end(self) -> None:
+        bill = {"actions": [step("2025-01-21", [], "upper", "Senate/ 1st reading (Introduced)"),
+                            step("2025-02-28", ["failure"], "upper", "Senate Comm - Motion to Recommend Failed"),
+                            step("2025-03-03", [], "upper", "Senate Comm - Returned to Rules")]}
+        self.assertEqual(stage_of(bill)[0], "Introduced")
+
+
 class IntroducedOn(unittest.TestCase):
     """The day a bill was filed or introduced, in the chamber it started in."""
 
