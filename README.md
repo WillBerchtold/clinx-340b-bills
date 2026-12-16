@@ -69,7 +69,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `names_program_in` | Where it names 340B: `title`, `summary`, `text`, or `earlier text` |
 | `text_mentions` | How many times the newest text names the program |
 | `quote` | The first passage of the text that names the program |
-| `introduced_date` | The day it was introduced |
+| `introduced_date` | The day it was introduced, in the state's own time. Where a legislature records a bill before its chamber introduces it (Hawaii's "Pending introduction", Montana's drafting steps, Utah's numbering), this is the day the chamber introduced it; where the record marks no introduction, it is the chamber's first step, which for a Missouri bill is the day it was prefiled |
 | `sponsor` | Who introduced it, as printed |
 | `cosponsors` | How many cosponsors |
 | `committees` | The committees it was sent to |
@@ -87,8 +87,10 @@ it, it is added to the laws table, and the bill's row links to the law.
 Stages, in order: Introduced, Reported by committee, Passed the House / Passed the Senate, Passed
 both chambers, Sent to the President (or Governor), Vetoed, Did not pass, Became law.
 
-`Did not pass` means the bill is over: it died, and it did not become law. The official record of
-steps has no word for this, so Claude sets it after reading. `read/outcomes.csv` holds one row for each such
+`Did not pass` means the bill is over: it died, and it did not become law. Where the last step's own
+words plainly end the bill (it failed a vote to be introduced, died in a committee or in conference,
+or its author withdrew it) and only the session's end follows, `tools/state.py` sets it from the
+record. Otherwise the official record of steps has no word for this, so Claude sets it after reading. `read/outcomes.csv` holds one row for each such
 bill: `bill_id`, `outcome`, `day`, `official_words`, `source_url` and `read_on`. The outcome is read on the
 legislature's own page, and the page's words go into the row. The row also says how far the bill
 got before it died (`reached`, one of the stages above), with the page's words for those steps

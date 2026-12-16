@@ -9,13 +9,15 @@ from __future__ import annotations
 import csv
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build import apply_outcomes, check_outcomes_code  # noqa: E402
-from state import carried_over, stage_of  # noqa: E402
+from fetch_state_texts import local_day, state_bills  # noqa: E402
+from state import carried_over, introduced_on, stage_of  # noqa: E402
 
 
 def rows_of(path: Path) -> list[dict[str, str]]:
@@ -25,6 +27,98 @@ def rows_of(path: Path) -> list[dict[str, str]]:
 
 def step(day: str, kinds: list[str], chamber: str, words: str = "") -> dict:
     return {"date": day, "classification": kinds, "organization": {"classification": chamber, "name": {"lower": "House", "upper": "Senate"}.get(chamber, "Legislature")}, "description": words}
+
+
+class LocalDays(unittest.TestCase):
+    """A step given as a moment in UTC is dated by the state's own clock; a step given as a day is kept."""
+
+    def saved(self, place: str, actions: list[dict], first: str, latest: str) -> list[dict]:
+        bill = {"jurisdiction": {"id": f"ocd-jurisdiction/country:us/state:{place}/government", "classification": "state"},
+                "first_action_date": first, "latest_action_date": latest, "actions": actions}
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "phrase1-page001.json").write_text(json.dumps({"results": [bill]}), encoding="utf-8")
+            return list(state_bills(Path(folder)))
+
+    def test_wyoming_hb179_evening_steps_keep_their_day(self) -> None:
+        # Wyoming HB 179 (2026): received for introduction 11 February at 17:49 Mountain time, which is
+        # 00:49 UTC on 12 February; it failed introduction on 13 February at 17:30, 00:30 UTC on 14 February.
+        actions = [
+            {"date": "2026-02-14T00:30:39+00:00", "classification": [], "organization": {"classification": "lower", "name": "House"}, "description": "H Failed Introduction 31-29-2-0-0"},
+            {"date": "2026-02-12T00:49:32+00:00", "classification": ["filing"], "organization": {"classification": "lower", "name": "House"}, "description": "H Received for Introduction"},
+            {"date": "2026-02-11T20:16:14+00:00", "classification": ["reading-1"], "organization": {"classification": "executive", "name": "Governor"}, "description": "Bill Number Assigned"},
+        ]
+        [bill] = self.saved("wy", actions, "2026-02-11T20:16:14+00:00", "2026-02-14T00:30:39+00:00")
+        bill["from_organization"] = {"classification": "lower"}
+        self.assertEqual([a["date"] for a in bill["actions"]], ["2026-02-13", "2026-02-11", "2026-02-11"])
+        self.assertEqual((bill["first_action_date"], bill["latest_action_date"]), ("2026-02-11", "2026-02-13"))
+        self.assertEqual(introduced_on(bill), "2026-02-11")
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-02-13"))
+
+    def test_a_state_that_gives_days_keeps_them(self) -> None:
+        # Hawaii gives each step as a day, with no time.
+        actions = [{"date": "2025-01-21", "classification": ["introduction", "reading-1"], "organization": {"classification": "lower", "name": "House"}, "description": "Introduced and Pass First Reading."}]
+        [bill] = self.saved("hi", actions, "2025-01-17", "2025-01-21")
+        self.assertEqual((bill["actions"][0]["date"], bill["first_action_date"]), ("2025-01-21", "2025-01-17"))
+        self.assertEqual(local_day("2025-01-17", "hi"), "2025-01-17")
+
+    def test_each_zone_turns_on_its_own_clock(self) -> None:
+        self.assertEqual(local_day("2026-02-12T04:30:00+00:00", "ny"), "2026-02-11")
+        self.assertEqual(local_day("2026-02-12T05:30:00+00:00", "ny"), "2026-02-12")
+        self.assertEqual(local_day("2026-07-12T06:30:00+00:00", "or"), "2026-07-11")
+
+
+class EndedByItsWords(unittest.TestCase):
+    def test_died_in_committee_with_nothing_after(self) -> None:
+        bill = {"actions": [step("2026-01-19", ["introduction"], "lower"), step("2026-02-03", [], "lower", "Died In Committee")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-02-03"))
+
+    def test_a_death_the_record_moves_past_does_not_count(self) -> None:
+        # New York: "DIED IN ASSEMBLY" at the end of the first year, then the bill is taken up again.
+        bill = {"actions": [step("2025-01-08", ["introduction"], "upper"), step("2025-06-01", ["passage"], "upper"),
+                            step("2026-01-07", [], "lower", "DIED IN ASSEMBLY"), step("2026-01-27", ["committee-passage"], "upper", "REPORTED AND COMMITTED TO RULES")]}
+        self.assertEqual(stage_of(bill)[0], "Passed the Senate")
+
+    def test_withdrawn_by_author_before_the_session_ends(self) -> None:
+        bill = {"actions": [step("2025-01-15", ["introduction"], "upper"), step("2025-01-30", [], "upper", "Withdrawn by author."), step("2025-05-05", [], "upper", "Sine Die adjournment")]}
+        self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2025-01-30"))
+
+
+class IntroducedOn(unittest.TestCase):
+    """The day a bill was filed or introduced, in the chamber it started in."""
+
+    def test_montana_drafting_steps_are_not_filing(self) -> None:
+        # Montana HB 740 (2025): its drafting office's steps start 8 December 2024; the House introduced it on 25 February 2025.
+        bill = {"from_organization": {"classification": "lower"}, "first_action_date": "2024-12-08T02:27:29+00:00", "actions": [
+            step("2024-12-08", [], "legislature", "(LC) Drafter Assigned"),
+            step("2025-02-24", [], "legislature", "(LC) Draft Ready for Delivery"),
+            step("2025-02-25", [], "lower", "(H) Introduced"),
+            step("2025-02-25", ["referral-committee"], "lower", "(H) Referred to Committee"),
+            step("2025-03-15", [], "upper", "(S) 1st Reading"),
+            step("2025-05-05", ["executive-signature"], "lower", "(H) Signed by Governor"),
+        ]}
+        self.assertEqual(introduced_on(bill), "2025-02-25")
+
+    def test_second_chamber_arrival_is_not_the_first_introduction(self) -> None:
+        # Mississippi HB 856 (2025): "Transmitted To Senate" is marked as an introduction; the bill started in the House on 16 January.
+        bill = {"from_organization": {"classification": "lower"}, "actions": [
+            step("2025-01-16", ["referral-committee"], "lower", "Referred To Public Health and Human Services"),
+            step("2025-02-06", ["passage"], "lower", "Passed As Amended"),
+            step("2025-02-10", ["introduction"], "lower", "Transmitted To Senate"),
+        ]}
+        self.assertEqual(introduced_on(bill), "2025-01-16")
+        self.assertEqual(stage_of({**bill, "actions": bill["actions"][:1]})[:2], ("Introduced", "2025-01-16"))
+
+    def test_marked_introduction_in_the_first_chamber_wins(self) -> None:
+        # Hawaii HB 712 (2025): "Pending introduction." on 17 January, "Introduced and Pass First Reading." on 21 January.
+        bill = {"from_organization": {"classification": "lower"}, "actions": [
+            step("2025-01-17", [], "lower", "Pending introduction."),
+            step("2025-01-21", ["introduction", "reading-1"], "lower", "Introduced and Pass First Reading."),
+            step("2025-03-06", ["introduction", "receipt"], "upper", "Received from House."),
+        ]}
+        self.assertEqual(introduced_on(bill), "2025-01-21")
+
+    def test_a_bill_with_no_steps_keeps_its_first_action_date(self) -> None:
+        self.assertEqual(introduced_on({"first_action_date": "2026-12-01T06:00:00+00:00", "actions": []}), "2026-12-01")
 
 
 class VetoOverridden(unittest.TestCase):

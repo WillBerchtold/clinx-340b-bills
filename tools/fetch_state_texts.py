@@ -26,7 +26,9 @@ import subprocess
 import sys
 import time
 import urllib.parse
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # The program by name ("340B", "340b") or by its section of federal law ("42 U.S.C. 256b", "U.S.C. § 256b").
 NAMES_PROGRAM = re.compile(r"(?<![0-9A-Za-z])340\s?-?[Bb](?![0-9A-Za-z])|U\.?\s?S\.?\s?C\.?\s?(?:§+\s?|[Ss]ec(?:tion|\.)\s?)?256b(?![0-9A-Za-z])")
@@ -46,6 +48,56 @@ def web_address(url: str) -> str:
 def found_pages(found_dir: Path) -> list[Path]:
     """Return the finder's saved answers: the phrase search's pages, then the bills fetched by number (known-bills.csv)."""
     return sorted(found_dir.glob("phrase*-page*.json")) + sorted(found_dir.glob("known-page*.json"))
+
+
+# Each state's time zone: the zone of its capital, where its legislature sits. Kentucky, Nevada, Oregon and
+# the other states with two zones take their capital's (Kentucky: Eastern, Nevada and Oregon: Pacific,
+# Idaho: Mountain, the Dakotas, Kansas, Nebraska and Tennessee: Central, Florida, Indiana and Michigan:
+# Eastern, Texas: Central).
+ZONES = {
+    "al": "America/Chicago", "ak": "America/Juneau", "az": "America/Phoenix", "ar": "America/Chicago",
+    "ca": "America/Los_Angeles", "co": "America/Denver", "ct": "America/New_York", "de": "America/New_York",
+    "fl": "America/New_York", "ga": "America/New_York", "hi": "Pacific/Honolulu", "id": "America/Boise",
+    "il": "America/Chicago", "in": "America/Indiana/Indianapolis", "ia": "America/Chicago", "ks": "America/Chicago",
+    "ky": "America/New_York", "la": "America/Chicago", "me": "America/New_York", "md": "America/New_York",
+    "ma": "America/New_York", "mi": "America/Detroit", "mn": "America/Chicago", "ms": "America/Chicago",
+    "mo": "America/Chicago", "mt": "America/Denver", "ne": "America/Chicago", "nv": "America/Los_Angeles",
+    "nh": "America/New_York", "nj": "America/New_York", "nm": "America/Denver", "ny": "America/New_York",
+    "nc": "America/New_York", "nd": "America/Chicago", "oh": "America/New_York", "ok": "America/Chicago",
+    "or": "America/Los_Angeles", "pa": "America/New_York", "ri": "America/New_York", "sc": "America/New_York",
+    "sd": "America/Chicago", "tn": "America/Chicago", "tx": "America/Chicago", "ut": "America/Denver",
+    "vt": "America/New_York", "va": "America/New_York", "wa": "America/Los_Angeles", "wv": "America/New_York",
+    "wi": "America/Chicago", "wy": "America/Denver",
+}
+
+
+def local_day(stamp: str, state: str) -> str:
+    """Return the day a step happened in the state's own time.
+
+    Open States gives some legislatures' steps as a moment in UTC ("2026-02-12T00:49:00+00:00"); cut to
+    its first ten characters, a step taken in the evening would land on the next day. A day given
+    without a time is the state's own day and is kept as it is.
+    """
+    moment = datetime.fromisoformat(stamp) if len(stamp) > 10 else None
+    if moment is None or moment.tzinfo is None:
+        return stamp[:10]
+    return moment.astimezone(ZoneInfo(ZONES[state])).date().isoformat()
+
+
+def state_bills(found_dir: Path):
+    """Yield each state bill the finder saved, with every step's date (and its first and latest step's) as a local day."""
+    for page in found_pages(found_dir):
+        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
+            if bill["jurisdiction"]["classification"] != "state":
+                continue
+            state = bill["jurisdiction"]["id"].split("state:")[1][:2]
+            for action in bill.get("actions") or []:
+                if action.get("date"):
+                    action["date"] = local_day(action["date"], state)
+            for key in ("first_action_date", "latest_action_date"):
+                if bill.get(key):
+                    bill[key] = local_day(bill[key], state)
+            yield bill
 
 
 def bill_id(bill: dict) -> str:
@@ -237,10 +289,8 @@ def main() -> None:
     index_file = out / "index.json"
     index: dict[str, dict] = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else {}
     bills: dict[str, dict] = {}
-    for page in found_pages(found_dir):
-        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
-            if bill["jurisdiction"]["classification"] == "state":
-                bills[bill_id(bill)] = bill
+    for bill in state_bills(found_dir):
+        bills[bill_id(bill)] = bill
     if "--reread" in sys.argv[3:]:
         # Read every saved page again without fetching it, for example after a change to how a page is read.
         changed = 0
