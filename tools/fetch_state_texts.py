@@ -10,8 +10,9 @@ again until the legislature posts a newer version of it.
 
 It is polite: one request at a time, a pause between requests to the same site, and if a site
 refuses (for example with a 403), the tool stops asking that site for the rest of the run and says
-so. It never tries another way in. A bill whose text a site refused is asked for again after
-ASK_AGAIN_AFTER days; a reading already made is never lost to a refusal.
+so. It never tries another way in. Illinois asks programs to read its public file repository in place
+of its site, so its texts are fetched there (see text_address). A bill whose text a site refused is
+asked for again after ASK_AGAIN_AFTER days; a reading already made is never lost to a refusal.
 
 Run it:  python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
 Add --again to fetch every bill again (a bill already checked is otherwise left alone).
@@ -47,6 +48,25 @@ ASK_AGAIN_AFTER = 14  # days before a bill whose text a site refused is asked fo
 def web_address(url: str) -> str:
     """Return a link as a web address. Some legislatures put spaces in their links; they are written %20."""
     return urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")
+
+
+REPOSITORY = "ftp.ilga.gov"
+PAUSES = {REPOSITORY: 10.0}  # seconds between requests where a site's robots.txt asks for more than PAUSE
+
+
+def text_address(url: str) -> str:
+    """Return where to fetch a text: the link itself, except for Illinois.
+
+    The Illinois legislature's site refuses programs and asks them to use its public file repository,
+    copied from the site every night. The document has the same name there. Only the fetching changes:
+    the link kept for people to open stays the one on the legislature's site.
+    """
+    parts = urllib.parse.urlparse(url)
+    name = urllib.parse.parse_qs(parts.query).get("DocName", [""])[0]
+    document = re.fullmatch(r"(\d{2,3})00([A-Z]+)\d{4}[a-z0-9]*", name)
+    if parts.netloc.removeprefix("www.") == "ilga.gov" and document:
+        return f"https://{REPOSITORY}/Legislation/{document[1]}/{document[2]}/{name}.htm"
+    return web_address(url)
 
 
 def found_pages(found_dir: Path) -> list[Path]:
@@ -329,17 +349,19 @@ def main() -> None:
         if name in index and (index[name]["result"] in ("named", "not named") or refused_lately(index[name], today)) and not garbled and not again and not moved(index[name], newest):
             continue
         tried = []
+        asked = newest
         entry: dict = {"result": "no text to read", "tried": tried}
         for note, day, url in links:
-            host = urllib.parse.urlparse(url).netloc
+            address = text_address(url)
+            host = urllib.parse.urlparse(address).netloc
             if host in refused:
                 entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
-            wait = PAUSE - (time.time() - last.get(host, 0.0))
+            wait = PAUSES.get(host, PAUSE) - (time.time() - last.get(host, 0.0))
             if wait > 0:
                 time.sleep(wait)
-            # The waits between tries inside web.get are longer than PAUSE, so the pause holds between tries too.
-            code, words = web.get(web_address(url), out / "scratch.bin", limit=60)
+            # The waits between tries inside web.get are no shorter than these, so the pause holds between tries too.
+            code, words = web.get(address, out / "scratch.bin", limit=60)
             last[host] = time.time()
             if code in web.REFUSED:
                 tried.append({"url": url, "answer": code})
@@ -348,6 +370,8 @@ def main() -> None:
                 break
             if code != 200:
                 tried.append({"url": url, "answer": code or words[:80]})
+                if host == REPOSITORY and url == newest:
+                    asked = ""  # perhaps not copied there yet, or no answer today: ask for it again tomorrow
                 entry = {"result": "could not fetch", "tried": tried}
                 continue
             data = (out / "scratch.bin").read_bytes()
@@ -375,10 +399,10 @@ def main() -> None:
                 break
         if name in index and index[name]["result"] in ("named", "not named") and entry["result"] not in ("named", "not named"):
             print(f"{name}: {entry['result']} this time; the earlier reading is kept", flush=True)
-            index[name]["asked_newest"] = newest  # so the same link is not asked for again every day
+            index[name]["asked_newest"] = asked  # so the same link is not asked for again every day
             index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
             continue
-        entry["asked_newest"] = newest
+        entry["asked_newest"] = asked
         index[name] = entry
         index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
         print(f"{name}: {entry['result']}", flush=True)

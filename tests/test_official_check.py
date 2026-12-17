@@ -143,6 +143,14 @@ class Reading(unittest.TestCase):
         self.assertEqual([url.rsplit("/", 1)[1] for url, _ in asked], ["robots.txt", "10400HB2371.html", "10400SB0066.html"])
         self.assertEqual([when for _, when in asked], [100.0, 110.0, 120.0])
 
+    def test_the_report_tells_a_refusal_from_no_answer(self) -> None:
+        for answer, words in (((403, "answered 403"), "refused this reader (403)"), ((0, "timed out"), "did not answer (timed out)")):
+            with tempfile.TemporaryDirectory() as scratch, mock.patch.object(check.web, "get", return_value=answer) as get:
+                site = check.Site(Path(scratch))
+                for _ in range(2):
+                    self.assertEqual(site.fetch(row("il-104th-hb2371")), (None, "ftp.ilga.gov " + words))
+                self.assertEqual(get.call_count, 1)  # the site's other bills are not asked for
+
     def test_a_page_for_another_bill_cannot_be_told(self) -> None:
         self.assertEqual(judge("fl-2025-hb1527", page("mn-20252026-hf4466")), ("could not tell", "the page does not show HB 1527"))
         self.assertEqual(judge("fl-2025-hb1527", "House Bill 1527 and nothing else")[0], "could not tell")

@@ -127,7 +127,8 @@ program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
    file outside this folder and is never written here.
 2. `tools/fetch_state_texts.py` then fetches each bill's newest text from the legislature's own
    site and checks that the text names the program. It keeps the page as it came (`.src`) and its
-   plain words (`.txt`). Run it again at any time: it skips what is settled. `--again` fetches
+   plain words (`.txt`). Illinois's site refuses programs and points them to its public file
+   repository (ftp.ilga.gov), so its texts are fetched there. Run it again at any time: it skips what is settled. `--again` fetches
    everything afresh; `--reread` reads the kept pages again without fetching.
 3. `tools/state.py` writes `state-bills.csv`, and `state-bills-not-listed.csv` for the bills that
    were found but are not listed, each with the reason.
