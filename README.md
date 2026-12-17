@@ -357,8 +357,9 @@ Each bill agrees, differs, or could not be told (with the reason, never counted 
 It reads 14 states' sites: Colorado, Florida, Illinois, Iowa, Kansas, Kentucky, Massachusetts,
 Michigan, Minnesota, New Hampshire, North Carolina, Pennsylvania, West Virginia and Wisconsin. Kansas
 shows its list of actions only in a browser, so there only the bill's status (died, law, or
-neither) is compared with the stage, and the dates are not checked. The others
-are not checked. Some refuse readers like this one or ask robots to stay away, some show their
+neither) is compared with the stage, and the dates are not checked. Illinois asks programs to use its
+public file repository (ftp.ilga.gov, copied from its site every night), so its bills are read there.
+The other states are not checked. Some refuse readers like this one or ask robots to stay away, some show their
 actions only in a browser or a PDF, and some print dates without the year. The list is at the
 top of the script and at the end of every report.
 

@@ -19,6 +19,7 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tests" / "pages"
@@ -26,7 +27,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import official_check as check  # noqa: E402
 
 TODAY = "2026-12-17"
-FIELDS = ["bill_id", "jurisdiction", "bill", "introduced_date", "stage", "stage_date", "latest_action_date", "latest_action", "bill_url", "retrieved"]
+FIELDS = ["bill_id", "jurisdiction", "bill", "introduced_date", "stage", "stage_date", "latest_action_date", "latest_action", "bill_url", "retrieved", "session"]
 # The rows as the table had them when the pages were saved.
 ROWS = {
     "fl-2025-hb1527": ["FL", "HB 1527", "2025-02-28", "Did not pass", "2025-06-16", "2025-06-16", "Died in Health Care Facilities & Systems Subcommittee",
@@ -39,11 +40,14 @@ ROWS = {
                            "https://www.kslegislature.gov/b2025_26/bills/HB2434/", "2026-12-16"],
     "ks-20252026-hb2513": ["KS", "HB 2513", "2026-01-22", "Became law", "2026-04-09", "2026-04-10", "Motion to override line item veto prevailed; Line item veto 88(k), 88(m) overridden; Yea 87, Nay 36, Absent 2",
                            "https://www.kslegislature.gov/b2025_26/bills/HB2513/", "2026-12-16"],
+    "il-104th-hb2371": ["IL", "HB 2371", "2025-01-31", "Became law", "2026-08-07", "2026-08-07", "Public Act . . . . . . . . . 104-0758",
+                        "https://ilga.gov/Legislation/BillStatus?DocNum=2371&GAID=18&DocTypeID=HB&LegId=160084&SessionID=114", "2026-12-16",
+                        "104th Regular Session"],
 }
 
 
 def row(bill_id: str, **change: str) -> dict:
-    return dict(zip(FIELDS, [bill_id, *ROWS[bill_id]])) | change
+    return dict.fromkeys(FIELDS, "") | dict(zip(FIELDS, [bill_id, *ROWS[bill_id]])) | change
 
 
 def page(bill_id: str) -> str:
@@ -105,6 +109,40 @@ class Reading(unittest.TestCase):
         self.assertIn("HF indefinitely postponed", said)
         self.assertEqual(judge("mn-20252026-hf4466", stage="Did not pass", stage_date="2026-05-05")[0], "agrees")
 
+    def test_illinois_is_read_from_its_public_file_repository(self) -> None:
+        law = row("il-104th-hb2371")
+        folder = "https://ftp.ilga.gov/Legislation/104/BillStatus/HTML/"
+        self.assertEqual(check.address(law), folder + "10400HB2371.html")
+        self.assertEqual(check.address(law | {"bill": "SB 66"}), folder + "10400SB0066.html")
+        self.assertEqual(check.host(law), "ftp.ilga.gov")
+        self.assertEqual(check.address(law | {"session": "104th Special Session"}), law["bill_url"])  # its file names are not known
+        other = row("fl-2025-hb1527")
+        self.assertEqual(check.address(other), other["bill_url"])
+        self.assertEqual(judge("il-104th-hb2371")[0], "agrees")
+        verdict, why = judge("il-104th-hb2371", stage="Introduced", stage_date="2025-01-31")
+        self.assertEqual(verdict, "differs")
+        self.assertIn("became law", why)
+        self.assertEqual(judge("il-104th-hb2371", introduced_date="2025-01-30")[0], "differs")
+
+    def test_a_site_that_asks_for_ten_seconds_gets_them_before_the_first_page_too(self) -> None:
+        asked, clock = [], [100.0]
+
+        def get(url: str, saved: Path, **_: object) -> tuple[int, str]:
+            asked.append((url, clock[0]))
+            saved.write_text("User-agent: *\nDisallow: /admin\n\nUser-agent: *\nCrawl-delay: 10\n" if url.endswith("robots.txt") else "a page", encoding="utf-8")
+            return 200, ""
+
+        def sleep(seconds: float) -> None:
+            clock[0] += seconds
+
+        with tempfile.TemporaryDirectory() as scratch, mock.patch.object(check.web, "get", get), \
+                mock.patch.object(check.time, "sleep", sleep), mock.patch.object(check.time, "monotonic", lambda: clock[0]):
+            site = check.Site(Path(scratch))
+            for bill in ("HB 2371", "SB 66"):
+                self.assertEqual(site.fetch(row("il-104th-hb2371", bill=bill)), ("a page", ""))
+        self.assertEqual([url.rsplit("/", 1)[1] for url, _ in asked], ["robots.txt", "10400HB2371.html", "10400SB0066.html"])
+        self.assertEqual([when for _, when in asked], [100.0, 110.0, 120.0])
+
     def test_a_page_for_another_bill_cannot_be_told(self) -> None:
         self.assertEqual(judge("fl-2025-hb1527", page("mn-20252026-hf4466")), ("could not tell", "the page does not show HB 1527"))
         self.assertEqual(judge("fl-2025-hb1527", "House Bill 1527 and nothing else")[0], "could not tell")
@@ -113,15 +151,16 @@ class Reading(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             robots = Path(scratch) / "robots.txt"
             robots.write_text("User-agent: gsa-crawler\nDisallow: /*.pdf$\n\nUser-agent: *\nDisallow: /*.axd$\nDisallow: /*?\n", encoding="utf-8")
-            rules = check.wildcards(robots)
+            rules, wait = check.for_every_robot(robots)
         import re
         self.assertTrue(any(re.match(w, "/BillContent.aspx?bill=HB781") for w in rules))
         self.assertFalse(any(re.match(w, "/BillContent.aspx") or re.match(w, "/a.pdf") for w in rules))
+        self.assertEqual(wait, 0)
 
     def test_every_bill_read_comes_round_within_the_stated_days(self) -> None:
         # Made-up rows, as many to a site as the table held in December 2026: the daily refresh runs these
         # tests, and a table that grows must not stop it.
-        many = {"www.revisor.mn.gov": 17, "ilga.gov": 16, "malegislature.gov": 15, "flsenate.gov": 9}
+        many = {"www.revisor.mn.gov": 17, "ftp.ilga.gov": 16, "malegislature.gov": 15, "flsenate.gov": 9}
         rows = [{"bill_id": f"{name}-{n}", "bill_url": f"https://{name}/{n}"} for name in check.HOSTS for n in range(many.get(name, 4))]
         every = {r["bill_id"] for r in rows}
         self.assertGreater(len(every), check.DAILY)
@@ -148,7 +187,7 @@ class Scratch(unittest.TestCase):
     def table(self, *rows: dict) -> Path:
         path = self.scratch / "bills.csv"
         with open(path, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, FIELDS + ["session"], extrasaction="ignore", restval="")
+            w = csv.DictWriter(f, FIELDS, extrasaction="ignore", restval="")
             w.writeheader()
             w.writerows(rows)
         return path
