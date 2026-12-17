@@ -1,0 +1,118 @@
+{
+ "id": "ocd-bill/538e7c27-4faa-4283-813c-b862851e435b",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ok/government",
+  "name": "Oklahoma",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 1063",
+ "title": "Prescriptions; creating the Oklahoma Health Care Safety Net and Affordable Prescriptions Accessibility Act; prohibiting certain actions; providing for enforcement by Attorney General and Insurance Commissioner. Effective date.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {},
+ "created_at": "2025-01-16T23:30:34.867857+00:00",
+ "updated_at": "2025-11-26T20:37:55.108813+00:00",
+ "openstates_url": "https://openstates.org/ok/bills/2025/SB1063/",
+ "first_action_date": "2025-02-03",
+ "latest_action_date": "2025-02-04",
+ "latest_action_description": "Second Reading referred to Health and Human Services",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "201440dc-870b-4558-923b-a5eb7d645ab6",
+   "name": "Rosino",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/0388a9a8-8de3-4620-8c44-e887e0f1cecd",
+    "name": "Paul Rosino",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "45",
+     "division_id": "ocd-division/country:us/state:ok/sldu:45"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "62a83d93-0ddd-4ccc-8cba-7b6eeaf6e72e",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "First Reading",
+   "date": "2025-02-03",
+   "classification": [
+    "introduction",
+    "reading-1"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "de9bc8d6-3a95-4164-bdf3-ecf20fbae2d6",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Authored by Senator Rosino",
+   "date": "2025-02-03",
+   "classification": [],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "1085f98d-8c7a-4ad9-ab74-f4a1b1628aeb",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Second Reading referred to Health and Human Services",
+   "date": "2025-02-04",
+   "classification": [
+    "reading-2",
+    "referral-committee"
+   ],
+   "order": 2,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "http://www.oklegislature.gov/BillInfo.aspx?Bill=SB1063&session=2500",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "60ad6059-7aae-4ef0-8b27-7c931c2fc151",
+   "note": "Introduced",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 INT/SB/SB1063 INT.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

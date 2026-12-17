@@ -1,0 +1,128 @@
+# Daily check against the states' own pages. tools/official_check.py reads about 12
+# state bills' pages (different ones each day) and compares them with data/bills.csv.
+# Bills listed in the open alert are read again every day, so the alert closes only
+# when the page and the table agree.
+#
+# 1. check: reads the open alert's latest list, runs the check, shows its report on
+#    the run's page and keeps it. A difference, or a check that could not be done,
+#    leaves this job failed, so the run is not green while the table is wrong.
+# 2. alert: keeps one issue, "Official records differ from the table": opened or added
+#    to with the report when there is a difference or the check did not run, closed
+#    when every bill checked agrees. It runs whatever the check's result.
+name: official-check
+
+on:
+  schedule:
+    - cron: "41 14 * * *" # 14:41 UTC every day, apart from the refresh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-check
+  cancel-in-progress: false
+
+env:
+  TITLE: Official records differ from the table
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      code: ${{ steps.compare.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the open alert's list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # The open issue opened by the Actions bot with this title, the newest if there are more.
+          OURS: >-
+            [.[] | select(.author.login == "app/github-actions" and (.title | startswith($ENV.TITLE))) | .number] | max // empty
+          # Its latest post holding "- <bill_id>:" lines, read only from what the bot wrote:
+          # the repository is public, so anybody may comment.
+          LATEST: >-
+            [(if (.author.login | test("^(app/)?github-actions$")) then .body else empty end),
+            (.comments[] | select(.author.login | test("^(app/)?github-actions$")) | .body)]
+            | map(select(test("(^|\n)- [a-z0-9-]+:"))) | last // ""
+        run: |
+          mkdir -p raw
+          number="$(gh issue list --state open --limit 200 --json number,title,author --jq "$OURS")"
+          if [ -n "$number" ]; then
+            gh issue view "$number" --json author,body,comments --jq "$LATEST" > raw/alert.md
+          else
+            : > raw/alert.md
+          fi
+          echo "Bills listed in the open alert: $(grep -c '^- [a-z0-9-]*:' raw/alert.md || true)"
+      - name: Compare with the states' pages
+        id: compare
+        run: |
+          set +e
+          python3 -I tools/official_check.py --also raw/alert.md --report raw/official-check.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Show the report on the run's page
+        if: always()
+        run: |
+          if [ -f raw/official-check.md ]; then cat raw/official-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: official-check
+          path: raw/official-check.md
+          if-no-files-found: ignore
+      - name: Fail when a difference stands or the check could not be done
+        env:
+          CODE: ${{ steps.compare.outputs.code }}
+        run: |
+          case "$CODE" in
+            0) echo "Every bill read agrees with its state's page." ;;
+            1) echo "A difference stands: see the report."; exit 1 ;;
+            2) echo "Too few pages could be read to check."; exit 1 ;;
+            *) echo "The check stopped with an error (exit $CODE): see the step above."; exit 1 ;;
+          esac
+
+  alert:
+    needs: check
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: official-check
+          path: raw
+      - name: Open, add to, or close the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ needs.check.outputs.code }}
+          CHECK: ${{ needs.check.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          report=raw/official-check.md
+          day="$(TZ=America/New_York date +%F)"
+          if [ -f "$report" ] && [ "$CODE" = 0 ]; then
+            sh tools/alert.sh close "$TITLE" "On $day every bill checked, including each one listed here, agrees with its state's page. Run: $RUN_URL"
+          elif [ -f "$report" ] && { [ "$CODE" = 1 ] || [ "$CODE" = 2 ]; }; then
+            { cat "$report"; printf '\nRun: %s\n' "$RUN_URL"; } > "$RUNNER_TEMP/alert.md"
+            sh tools/alert.sh open "$TITLE" "$RUNNER_TEMP/alert.md"
+          else
+            printf 'The check against the states'"'"' pages did not run to the end on %s (check: %s), so nothing was compared. Any bill listed earlier is still open.\n\nRun: %s\n' \
+              "$day" "${CHECK:-unknown}" "$RUN_URL" > "$RUNNER_TEMP/alert.md"
+            sh tools/alert.sh open "$TITLE" "$RUNNER_TEMP/alert.md"
+          fi

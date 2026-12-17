@@ -90,6 +90,8 @@
   "version": "Introduced Version"
  },
  "ca-20252026-ab1460": {
+  "asked_newest": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD",
+  "refused_on": "2026-12-17",
   "result": "site refused",
   "tried": [
    {
@@ -2426,9 +2428,23 @@
   "version": "0076S.02I - Introduced"
  },
  "mo-2027-sb480": {
-  "asked_newest": "",
-  "result": "no text to read",
-  "tried": []
+  "asked_newest": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+  "date": "",
+  "mentions": 50,
+  "newest": true,
+  "quote": "\u2026 INTRODUCED BY SENATOR NICOLA. 0667S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections \u2026",
+  "result": "named",
+  "sha256": "da959bcd84567eb255e5a0938c479841a5985bb179daa6f2eaebf6ea558f4540",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 50,
+    "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+    "words": 2119
+   }
+  ],
+  "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+  "version": "0667S.02I - Introduced"
  },
  "ms-2025-hb1455": {
   "date": "",
@@ -2664,6 +2680,25 @@
   ],
   "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
   "version": "HB0124_1.pdf"
+ },
+ "mt-2027-hb177": {
+  "asked_newest": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+  "date": "",
+  "mentions": 2,
+  "newest": true,
+  "quote": "\u2026 subscriber, covered person, beneficiary, dependent, or other individual participating in a health benefit plan. (3) \"Federally certified health entity\" means a 340B covered entity as described in 42 U.S.C. 256b(a)(4). (4) \"Health benefit plan\" means a policy, contract, certificate, or agreement entered into, offered, or issued by a \u2026",
+  "result": "named",
+  "sha256": "44d8b92626c554c66a9ff6188ac5fbe942e412ce50fdda1006fc0e62379a6e72",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 2,
+    "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+    "words": 13196
+   }
+  ],
+  "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+  "version": "HB0177_1.pdf"
  },
  "mt-2027-lc472": {
   "asked_newest": "",
