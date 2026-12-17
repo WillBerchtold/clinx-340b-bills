@@ -1496,7 +1496,7 @@
   "result": "could not fetch",
   "tried": [
    {
-    "answer": 404,
+    "answer": "curl: (28) Connection timed out after 60002 milliseconds",
     "url": "https://malegislature.gov/Bills/194/HD1139.pdf"
    }
   ]
