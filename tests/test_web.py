@@ -277,8 +277,9 @@ class IllinoisTexts(unittest.TestCase):
         old = {"il-104th-hb1443": {"result": "named", "url": self.LINK.format("10400HB1443"), "asked_newest": self.LINK.format("10400HB1443"), "tried": []}}
         for answer in (404, 0):
             with self.subTest(answer), tempfile.TemporaryDirectory() as scratch:
-                first, _ = self.run_texts(Path(scratch), {"10400HB1443eng.htm": answer}, old, "10400HB1443", "10400HB1443eng")
-                self.assertEqual(first["version"], "Introduced")
+                first, asked = self.run_texts(Path(scratch), {"10400HB1443eng.htm": answer}, old, "10400HB1443", "10400HB1443eng")
+                self.assertEqual(first, old["il-104th-hb1443"] | {"asked_newest": ""})  # the reading held is kept as it was
+                self.assertEqual(asked, ["https://ftp.ilga.gov/Legislation/104/HB/10400HB1443eng.htm"])
                 second, asked = self.run_texts(Path(scratch), {}, {"il-104th-hb1443": first}, "10400HB1443", "10400HB1443eng")
                 self.assertEqual((second["version"], len(asked)), ("Engrossed", 1))
                 _, asked = self.run_texts(Path(scratch), {}, {"il-104th-hb1443": second}, "10400HB1443", "10400HB1443eng")

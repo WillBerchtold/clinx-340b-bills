@@ -298,7 +298,8 @@ def moved(entry: dict, newest: str) -> bool:
     """Has the legislature posted a newer version than the one last asked for?
 
     Only for a bill whose text was read: a site that refused is not asked again because a link changed.
-    The link last asked for is kept even when it could not be fetched, so it is asked for once, not daily.
+    The link last asked for is kept even when it could not be fetched, so it is asked for once, not daily
+    (except a newest version Illinois's repository did not give: that is asked for daily until it does).
     """
     if entry["result"] not in ("named", "not named") or not newest:
         return False
@@ -373,6 +374,8 @@ def main() -> None:
                 if host == REPOSITORY and url == newest:
                     asked = ""  # perhaps not copied there yet, or no answer today: ask for it again tomorrow
                 entry = {"result": "could not fetch", "tried": tried}
+                if not asked and name in index and index[name]["result"] in ("named", "not named"):
+                    break  # the reading already held stands until then; an older version never takes its place
                 continue
             data = (out / "scratch.bin").read_bytes()
             (out / "scratch.bin").unlink()
