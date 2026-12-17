@@ -7,7 +7,7 @@ that every bill from a site this reads comes round within ROUND days.
 Bills listed in the open alert (--also, lines "- <bill_id>: ...") are checked every day until the
 page and the table agree. --bills checks the bills named instead of the day's.
 
-For each bill the page at bill_url is read on its own terms, with no rule from tools/state.py:
+For each bill its state's page (see address) is read on its own terms, with no rule from tools/state.py:
   a. the newest action on the page, dated today or earlier, against the table's latest_action_date
      (a newer action on the page is normal for a few days after the table was made);
   b. whether the words of that newest action say the bill ended or became law, against the stage;
@@ -46,7 +46,7 @@ HOSTS = {
     "leg.colorado.gov": ("CO", r"Bill history \(\d+\)", r"Prime Sponsor|Session laws \(|Quick Links", "after", "all"),
     "flsenate.gov": ("FL", r"Bill History Date Chamber Action", r"Related Bills", "after", "all"),
     "www.legis.iowa.gov": ("IA", r"Bill History for", r"Bill History for|© Iowa", "after", "all"),
-    "ilga.gov": ("IL", r"Actions Date Chamber Action", r"Footer Disclaimer|Back To Top|ILGA\.GOV", "after", "all"),
+    "ftp.ilga.gov": ("IL", r"Actions Date Chamber Action", r"Footer Disclaimer|Back To Top|ILGA\.GOV", "after", "all"),
     "apps.legislature.ky.gov": ("KY", r"Actions Top", r"Last updated", "after", "all"),
     "malegislature.gov": ("MA", r"Bill History Date Branch Action", r"The information contained", "after", "all"),
     "legislature.mi.gov": ("MI", r"History \(House actions", r"Acceptable Use Policy", "after", "all"),
@@ -182,14 +182,26 @@ def sample(rows: list[dict], today: dt.date) -> list[dict]:
         days += 1
 
 
+def address(row: dict) -> str:
+    """The page to read: bill_url, or for an Illinois bill of a regular session the same record in the
+    public file repository, where the legislature asks programs to read (copied from its site nightly)."""
+    if urlsplit(row["bill_url"]).netloc.removeprefix("www.") == "ilga.gov":
+        session = re.match(r"(\d+)(st|nd|rd|th) Regular Session$", row["session"])
+        bill = re.match(r"([A-Z]+) (\d+)$", row["bill"])
+        if session and bill:
+            return f"https://ftp.ilga.gov/Legislation/{session[1]}/BillStatus/HTML/{session[1]}00{bill[1]}{int(bill[2]):04d}.html"
+    return row["bill_url"]
+
+
 def host(row: dict) -> str:
-    return urlsplit(row["bill_url"]).netloc
+    return urlsplit(address(row)).netloc
 
 
-def wildcards(saved: Path | None) -> list[str]:
-    """The standard robots reader does not understand "*" or "$" in a rule; those rules for every
-    robot are turned into patterns here, and a page matching one is not read."""
-    out, agents, after_agent = [], set(), False
+def for_every_robot(saved: Path | None) -> tuple[list[str], float]:
+    """What the standard robots reader can miss in the rules for every robot: rules with "*" or "$",
+    turned into patterns (a page matching one is not read), and the seconds to wait between pages,
+    which older Pythons do not see in a second "User-agent: *" part (Illinois)."""
+    out, wait, agents, after_agent = [], 0.0, set(), False
     for line in saved.read_text(errors="replace").splitlines() if saved else []:
         key, _, value = line.split("#")[0].partition(":")
         key, value = key.strip().lower(), value.strip()
@@ -197,8 +209,10 @@ def wildcards(saved: Path | None) -> list[str]:
             agents = (agents if after_agent else set()) | {value.lower()}
         elif key == "disallow" and "*" in agents and re.search(r"[*$]", value):
             out.append(re.escape(value).replace(r"\*", ".*").replace(r"\$", "$"))
+        elif key == "crawl-delay" and "*" in agents and re.fullmatch(r"\d+(\.\d+)?", value):
+            wait = max(wait, float(value))
         after_agent = key == "user-agent"
-    return out
+    return out, wait
 
 
 class Site:
@@ -208,7 +222,7 @@ class Site:
         self.pages, self.robots, self.next, self.refused = pages, {}, {}, {}
 
     def fetch(self, row: dict) -> tuple[str | None, str]:
-        url, name = row["bill_url"], host(row)
+        url, name = address(row), host(row)
         if name in self.refused:
             return None, self.refused[name]
         if name not in self.robots:
@@ -220,16 +234,17 @@ class Site:
                 rules.parse((self.pages / f"robots-{name}.txt").read_text(errors="replace").splitlines())
             else:
                 rules.allow_all = True  # no robots.txt (404): no rules
-            self.robots[name] = rules, wildcards(self.pages / f"robots-{name}.txt" if status == 200 else None)
-            self.next[name] = time.monotonic() + PAUSE
-        (rules, wild), path = self.robots[name], urlsplit(url).path or "/"
+            wild, wait = for_every_robot(self.pages / f"robots-{name}.txt" if status == 200 else None)
+            self.robots[name] = rules, wild, max(PAUSE, wait, float(rules.crawl_delay(web.AGENT) or 0))
+            self.next[name] = time.monotonic() + self.robots[name][2]
+        (rules, wild, pause), path = self.robots[name], urlsplit(url).path or "/"
         if not rules.can_fetch(web.AGENT, url) or any(re.match(w, path) for w in wild):
             self.refused[name] = f"{name}/robots.txt asks robots not to read this page"
             return None, self.refused[name]
         time.sleep(max(0.0, self.next[name] - time.monotonic()))
         saved = self.pages / f"{row['bill_id']}.html"
         status, said = web.get(url, saved, limit=60)
-        self.next[name] = time.monotonic() + max(PAUSE, float(rules.crawl_delay(web.AGENT) or 0))
+        self.next[name] = time.monotonic() + pause
         if status in web.REFUSED:
             self.refused[name] = f"{name} refused this reader ({status})"
         if status != 200:
