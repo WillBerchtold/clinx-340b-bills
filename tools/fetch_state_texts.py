@@ -9,8 +9,9 @@ and what it found, is written to raw/state-texts/index.json; a bill already chec
 again until the legislature posts a newer version of it.
 
 It is polite: one request at a time, a pause between requests to the same site, and if a site
-refuses (for example with a 403), the tool stops asking that site and says so. It never tries
-another way in.
+refuses (for example with a 403), the tool stops asking that site for the rest of the run and says
+so. It never tries another way in. A bill whose text a site refused is asked for again after
+ASK_AGAIN_AFTER days; a reading already made is never lost to a refusal.
 
 Run it:  python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
 Add --again to fetch every bill again (a bill already checked is otherwise left alone).
@@ -26,9 +27,13 @@ import subprocess
 import sys
 import time
 import urllib.parse
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).parent))
+import web  # noqa: E402
+from federal import eastern_today  # noqa: E402
 
 # The program by name ("340B", "340b") or by its section of federal law ("42 U.S.C. 256b", "U.S.C. § 256b").
 NAMES_PROGRAM = re.compile(r"(?<![0-9A-Za-z])340\s?-?[Bb](?![0-9A-Za-z])|U\.?\s?S\.?\s?C\.?\s?(?:§+\s?|[Ss]ec(?:tion|\.)\s?)?256b(?![0-9A-Za-z])")
@@ -36,8 +41,7 @@ TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S | re.I)
 SPACE = re.compile(r"\s+")
 WEB = {"text/html", "text/xml"}
 PAUSE = 2.5
-# The name every fetch tool here gives: who is asking, and where to read about it.
-AGENT = "ClinX Open Data Reader (+https://clinx.org/methods/)"
+ASK_AGAIN_AFTER = 14  # days before a bill whose text a site refused is asked for again
 
 
 def web_address(url: str) -> str:
@@ -282,6 +286,13 @@ def moved(entry: dict, newest: str) -> bool:
     return entry.get("asked_newest", tried[0].get("url")) != newest
 
 
+def refused_lately(entry: dict, today: str) -> bool:
+    """Did a site refuse this bill's text less than ASK_AGAIN_AFTER days ago? A refusal with no day is not recent."""
+    if entry["result"] != "site refused" or not entry.get("refused_on"):
+        return False
+    return (date.fromisoformat(today) - date.fromisoformat(entry["refused_on"])).days < ASK_AGAIN_AFTER
+
+
 def main() -> None:
     found_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
     again = "--again" in sys.argv[3:]  # fetch every bill again, for example after a change to how a page is read
@@ -307,6 +318,7 @@ def main() -> None:
         index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
         print(f"{changed} saved texts read differently")
         return
+    today = eastern_today()
     last: dict[str, float] = {}
     refused: dict[str, str] = {}
     for name in sorted(bills):
@@ -314,33 +326,28 @@ def main() -> None:
         garbled = saved.exists() and "\ufffd" in saved.read_text(encoding="utf-8")  # read in the wrong alphabet: fetch again
         links = links_of(bills[name])
         newest = links[0][2] if links else ""
-        if name in index and index[name]["result"] in ("named", "not named", "site refused") and not garbled and not again and not moved(index[name], newest):
+        if name in index and (index[name]["result"] in ("named", "not named") or refused_lately(index[name], today)) and not garbled and not again and not moved(index[name], newest):
             continue
         tried = []
         entry: dict = {"result": "no text to read", "tried": tried}
         for note, day, url in links:
             host = urllib.parse.urlparse(url).netloc
             if host in refused:
-                entry = {"result": "site refused", "tried": tried, "why": refused[host]}
+                entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
             wait = PAUSE - (time.time() - last.get(host, 0.0))
             if wait > 0:
                 time.sleep(wait)
+            # The waits between tries inside web.get are longer than PAUSE, so the pause holds between tries too.
+            code, words = web.get(web_address(url), out / "scratch.bin", limit=60)
             last[host] = time.time()
-            address = web_address(url)
-            # curl uses this Mac's own list of trusted certificates, which Python's does not always match.
-            got = subprocess.run(
-                ["curl", "-sS", "-L", "--max-time", "60", "-A", AGENT, "-o", str(out / "scratch.bin"), "-w", "%{http_code}", address],
-                capture_output=True, text=True, check=False,
-            )
-            code = int(got.stdout.strip() or 0) if got.stdout.strip().isdigit() else 0
-            if code in (401, 403, 429):
+            if code in web.REFUSED:
                 tried.append({"url": url, "answer": code})
                 refused[host] = f"answered {code}"
-                entry = {"result": "site refused", "tried": tried, "why": refused[host]}
+                entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
-            if got.returncode != 0 or code != 200:
-                tried.append({"url": url, "answer": code or got.stderr.strip()[:80]})
+            if code != 200:
+                tried.append({"url": url, "answer": code or words[:80]})
                 entry = {"result": "could not fetch", "tried": tried}
                 continue
             data = (out / "scratch.bin").read_bytes()

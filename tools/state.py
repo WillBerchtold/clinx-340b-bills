@@ -19,11 +19,10 @@ import csv
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from federal import COLUMNS  # noqa: E402
+from federal import COLUMNS, eastern_today  # noqa: E402
 from fetch_state_texts import bill_id, bill_text, links_of, mentions_of, quote_of, state_bills, web_address  # noqa: E402
 
 RANK = ["introduced", "reported", "passed-one", "passed-both", "to-governor", "vetoed", "died", "law"]
@@ -161,7 +160,7 @@ def main() -> None:
     bills: dict[str, dict] = {}
     for bill in state_bills(found_dir):
         bills[bill_id(bill)] = bill
-    today = date.today().isoformat()
+    today = eastern_today()
     # Massachusetts files a bill first as a docket (HD, SD) and then gives it a bill number (H, S).
     # Where both are found, only the numbered bill is listed.
     numbered: dict[tuple[str, str], list[str]] = {}

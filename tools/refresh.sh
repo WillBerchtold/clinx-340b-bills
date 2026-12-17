@@ -22,7 +22,7 @@ cp data/bills.csv data/events.csv data/notices.csv raw/before/
 if [ ! -f raw/state-texts/index.json ]; then cp state-texts-index.json raw/state-texts/index.json; fi
 
 echo "== Congress"
-sh tools/fetch_federal.sh
+python3 -I tools/fetch_federal.py raw/govinfo
 python3 -I tools/federal.py raw/govinfo federal-bills.csv
 
 echo "== States: find, fetch new texts, build rows"

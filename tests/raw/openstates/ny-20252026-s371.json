@@ -1,0 +1,381 @@
+{
+ "id": "ocd-bill/0806858f-503f-44db-a976-1c44029baee4",
+ "session": "2025-2026",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ny/government",
+  "name": "New York",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "S 371",
+ "title": "Relates to creating a wholesale prescription drug importation program",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {},
+ "created_at": "2025-01-01T19:29:08.004127+00:00",
+ "updated_at": "2026-03-18T10:54:31.897192+00:00",
+ "openstates_url": "https://openstates.org/ny/bills/2025-2026/S371/",
+ "first_action_date": "2025-01-08",
+ "latest_action_date": "2026-02-24",
+ "latest_action_description": "REFERRED TO HIGHER EDUCATION",
+ "latest_passage_date": "2026-02-24",
+ "abstracts": [
+  {
+   "abstract": "Creates a wholesale prescription drug importation program which complies with federal standards and regulations for the purpose of generating substantial savings for consumers.",
+   "note": ""
+  }
+ ],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "961db83d-713f-4464-8611-5ef69fd7de79",
+   "name": "James Skoufis",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/c1f048f2-6e1d-4e1b-b161-d97e2f16c1f8",
+    "name": "James Skoufis",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "42",
+     "division_id": "ocd-division/country:us/state:ny/sldu:42"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "9f06c7bc-5d43-4495-a4bd-a1a74e58b8b8",
+   "name": "Robert Jackson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/3da548b5-8a96-4dbf-9bf8-da3755d6caa3",
+    "name": "Robert Jackson",
+    "party": "Democratic/Working Families",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "31",
+     "division_id": "ocd-division/country:us/state:ny/sldu:31"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "57225959-1d9b-4b26-9473-0cab29ce09f1",
+   "name": "John Liu",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/eee14916-d196-4857-a64a-b6e952db7a53",
+    "name": "John Liu",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "16",
+     "division_id": "ocd-division/country:us/state:ny/sldu:16"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  }
+ ],
+ "actions": [
+  {
+   "id": "ec9c4af7-77b6-4827-bf8a-f6a56406d096",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "REFERRED TO HEALTH",
+   "date": "2025-01-08",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 0,
+   "related_entities": [
+    {
+     "name": "HEALTH",
+     "entity_type": "organization"
+    }
+   ]
+  },
+  {
+   "id": "10018377-044b-464a-9521-c6b71fa77eae",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "REPORTED AND COMMITTED TO FINANCE",
+   "date": "2025-01-21",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "6b7b02a7-773b-430e-9df3-3d5606b07644",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "1ST REPORT CAL.523",
+   "date": "2025-03-11",
+   "classification": [],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "4b1acaaa-26d6-4ef5-8f81-e4ba08406c74",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "2ND REPORT CAL.",
+   "date": "2025-03-12",
+   "classification": [],
+   "order": 3,
+   "related_entities": []
+  },
+  {
+   "id": "044291bd-e6b0-4962-8b17-7fc414f9d9cc",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "ADVANCED TO THIRD READING",
+   "date": "2025-03-13",
+   "classification": [],
+   "order": 4,
+   "related_entities": []
+  },
+  {
+   "id": "3fe9e1c3-984d-46f8-8115-de15b32b5bfd",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "PASSED SENATE",
+   "date": "2025-05-20",
+   "classification": [
+    "passage"
+   ],
+   "order": 5,
+   "related_entities": []
+  },
+  {
+   "id": "ef5a1418-f400-4b8d-b687-98a5c8684ee0",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "DELIVERED TO ASSEMBLY",
+   "date": "2025-05-20",
+   "classification": [],
+   "order": 6,
+   "related_entities": []
+  },
+  {
+   "id": "3719c7ab-9ba5-4117-acc1-c1a7630b7cae",
+   "organization": {
+    "id": "ocd-organization/26bb6306-85f0-4d10-bff7-d1cd5bdc0865",
+    "name": "Assembly",
+    "classification": "lower"
+   },
+   "description": "REFERRED TO HIGHER EDUCATION",
+   "date": "2025-05-20",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 7,
+   "related_entities": [
+    {
+     "name": "HIGHER EDUCATION",
+     "entity_type": "organization"
+    }
+   ]
+  },
+  {
+   "id": "da9e987e-f377-432b-910a-9b2a003ca2cb",
+   "organization": {
+    "id": "ocd-organization/26bb6306-85f0-4d10-bff7-d1cd5bdc0865",
+    "name": "Assembly",
+    "classification": "lower"
+   },
+   "description": "DIED IN ASSEMBLY",
+   "date": "2026-01-07",
+   "classification": [],
+   "order": 8,
+   "related_entities": []
+  },
+  {
+   "id": "c72ae197-aa27-4fe5-b1ea-9369da9d44df",
+   "organization": {
+    "id": "ocd-organization/26bb6306-85f0-4d10-bff7-d1cd5bdc0865",
+    "name": "Assembly",
+    "classification": "lower"
+   },
+   "description": "RETURNED TO SENATE",
+   "date": "2026-01-07",
+   "classification": [],
+   "order": 9,
+   "related_entities": []
+  },
+  {
+   "id": "2f0d20cf-3be6-40b3-8f65-3ff00a0d0c33",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "REFERRED TO HEALTH",
+   "date": "2026-01-07",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 10,
+   "related_entities": [
+    {
+     "name": "HEALTH",
+     "entity_type": "organization"
+    }
+   ]
+  },
+  {
+   "id": "b24dd545-1987-4941-a176-fce29f3cf142",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "1ST REPORT CAL.302",
+   "date": "2026-02-09",
+   "classification": [],
+   "order": 11,
+   "related_entities": []
+  },
+  {
+   "id": "ce1f4b9e-f96a-41f4-8714-759eadecf56f",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "2ND REPORT CAL.",
+   "date": "2026-02-10",
+   "classification": [],
+   "order": 12,
+   "related_entities": []
+  },
+  {
+   "id": "56cf501f-35a3-44c8-9dc8-38eff16ae492",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "ADVANCED TO THIRD READING",
+   "date": "2026-02-11",
+   "classification": [],
+   "order": 13,
+   "related_entities": []
+  },
+  {
+   "id": "7152dd78-6a8d-4ad0-a0c4-6e31505d3ab7",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "PASSED SENATE",
+   "date": "2026-02-24",
+   "classification": [
+    "passage"
+   ],
+   "order": 14,
+   "related_entities": []
+  },
+  {
+   "id": "831dc604-5668-4f84-901c-8fc99c8bdd26",
+   "organization": {
+    "id": "ocd-organization/8291a233-623d-40e8-882d-21ec2d382c87",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "DELIVERED TO ASSEMBLY",
+   "date": "2026-02-24",
+   "classification": [],
+   "order": 15,
+   "related_entities": []
+  },
+  {
+   "id": "07020d5b-271f-4fa3-bb85-2a8c53ad2b0e",
+   "organization": {
+    "id": "ocd-organization/26bb6306-85f0-4d10-bff7-d1cd5bdc0865",
+    "name": "Assembly",
+    "classification": "lower"
+   },
+   "description": "REFERRED TO HIGHER EDUCATION",
+   "date": "2026-02-24",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 16,
+   "related_entities": [
+    {
+     "name": "HIGHER EDUCATION",
+     "entity_type": "organization"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://legislation.nysenate.gov/api/3/bills/2025-2026/S371?summary=&detail=",
+   "note": ""
+  },
+  {
+   "url": "http://www.nysenate.gov/legislation/bills/2025/S371",
+   "note": ""
+  },
+  {
+   "url": "https://nyassembly.gov/leg/?bn=S00371&term=2025",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "3cec01c7-6cae-4603-ac0c-99644a055a7d",
+   "note": "S371",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S371&term=2025&Text=Y",
+     "media_type": "text/html"
+    },
+    {
+     "url": "http://legislation.nysenate.gov/pdf/bills/2025/S371",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

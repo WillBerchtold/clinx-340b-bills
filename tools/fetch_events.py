@@ -13,12 +13,16 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
 import time
 from datetime import date, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import web  # noqa: E402
+from federal import eastern_today  # noqa: E402
+
+API = "https://v3.openstates.org/events"
 KEY_FILE = Path.home() / ".config" / "clinx" / "openstates.key"
 
 
@@ -34,7 +38,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     table = json.loads((Path(__file__).parent.parent / "data" / "340b-bills.json").read_text(encoding="utf-8"))
     states = sorted({bill["jurisdiction"].lower() for bill in table["bills"]} - {"us"})
-    after = (date.today() - timedelta(days=days)).isoformat()
+    after = (date.fromisoformat(eastern_today()) - timedelta(days=days)).isoformat()
     key = read_key()
     for old in out.glob("*-page*.json"):
         old.unlink()
@@ -43,21 +47,14 @@ def main() -> None:
         page, pages = 1, 1
         while page <= min(pages, MOST_PAGES):
             saved = out / f"{state}-page{page}.json"
-            got = subprocess.run(
-                ["curl", "-sS", "--max-time", "60", "-A", "ClinX Open Data Reader (+https://clinx.org/methods/)", "-G", "https://v3.openstates.org/events", "-H", "@-",
-                 "--data-urlencode", f"jurisdiction={state}", "--data-urlencode", f"after={after}",
-                 "--data-urlencode", "include=agenda", "--data-urlencode", "include=sources",
-                 "--data-urlencode", "per_page=20", "--data-urlencode", f"page={page}",
-                 "-o", str(saved), "-w", "%{http_code}"],
-                input=f"X-API-KEY: {key}\n", capture_output=True, text=True, check=False,
-            )
+            params = [("jurisdiction", state), ("after", after), ("include", "agenda"), ("include", "sources"), ("per_page", "20"), ("page", str(page))]
+            status, words = web.get(API, saved, params=params, header=f"X-API-KEY: {key}", limit=60)
             time.sleep(PAUSE)
-            if got.stdout.strip() in ("401", "403", "429"):
+            if status in web.REFUSED:
+                raise SystemExit(f"Open States answered {status} at {state} page {page}: stopped")
+            if status != 200:
                 saved.unlink(missing_ok=True)
-                raise SystemExit(f"Open States answered {got.stdout.strip()} at {state} page {page}: stopped")
-            if got.stdout.strip() != "200":
-                saved.unlink(missing_ok=True)
-                print(f"{state}: page {page} answered {got.stdout.strip() or got.stderr.strip()[:60]}; skipped", flush=True)
+                print(f"{state}: page {page} answered {status or words[:60]}; skipped", flush=True)
                 break
             answer = json.loads(saved.read_text(encoding="utf-8"))
             pages = answer.get("pagination", {}).get("max_page", 1)

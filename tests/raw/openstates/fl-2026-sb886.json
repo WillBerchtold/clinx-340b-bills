@@ -1,0 +1,144 @@
+{
+ "id": "ocd-bill/bb08f916-24ed-4102-836c-9b19491bb088",
+ "session": "2026",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:fl/government",
+  "name": "Florida",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/c540c1bb-d614-4174-86db-a146526169f8",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 886",
+ "title": "Discounted Drug Pricing Study",
+ "classification": [
+  "bill"
+ ],
+ "subject": [
+  "t"
+ ],
+ "extras": {},
+ "created_at": "2025-12-12T14:05:06.473776+00:00",
+ "updated_at": "2026-04-08T22:23:50.904394+00:00",
+ "openstates_url": "https://openstates.org/fl/bills/2026/SB886/",
+ "first_action_date": "2025-12-12",
+ "latest_action_date": "2026-03-13",
+ "latest_action_description": "Died in Health Policy",
+ "latest_passage_date": "",
+ "abstracts": [
+  {
+   "abstract": "Discounted Drug Pricing Study;  Requiring the Agency for Health Care Administration to conduct or contract for a specified study; requiring the agency to provide the results to the Governor and the Legislature by a specified date, etc.",
+   "note": "summary"
+  }
+ ],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "ceec9e97-5097-4409-9dae-949f233f72f8",
+   "name": "Rodriguez",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/afd55a58-b8f6-4dd7-9d93-a2207b65e425",
+    "name": "Ana Maria Rodriguez",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "40",
+     "division_id": "ocd-division/country:us/state:fl/sldu:40"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "6b5e9514-fc5d-4d94-bac5-9893b5f3218c",
+   "organization": {
+    "id": "ocd-organization/c540c1bb-d614-4174-86db-a146526169f8",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Filed",
+   "date": "2025-12-12",
+   "classification": [
+    "filing"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "b2df9f59-f3c7-4c31-85f3-27238c664248",
+   "organization": {
+    "id": "ocd-organization/c540c1bb-d614-4174-86db-a146526169f8",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Referred to Health Policy; Appropriations Committee on Health and Human Services; Appropriations",
+   "date": "2025-12-16",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "698d7510-d508-4960-8c24-fa1f04cc8cf4",
+   "organization": {
+    "id": "ocd-organization/c540c1bb-d614-4174-86db-a146526169f8",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Introduced",
+   "date": "2026-01-13",
+   "classification": [
+    "introduction"
+   ],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "1d6eb3af-aa2c-4005-922f-b25a73ff6afc",
+   "organization": {
+    "id": "ocd-organization/c540c1bb-d614-4174-86db-a146526169f8",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Died in Health Policy",
+   "date": "2026-03-13",
+   "classification": [
+    "failure"
+   ],
+   "order": 3,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://flsenate.gov/Session/Bill/2026/886/ByCategory",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "04bf284b-ca3b-4106-8786-13921e3ac194",
+   "note": "S 886 Filed",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://flsenate.gov/Session/Bill/2026/886/BillText/Filed/HTML",
+     "media_type": "text/html"
+    },
+    {
+     "url": "https://flsenate.gov/Session/Bill/2026/886/BillText/Filed/PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

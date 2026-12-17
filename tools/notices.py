@@ -33,12 +33,11 @@ import html
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from build import ROLES, rows_of  # noqa: E402
-from federal import NAMES_PROGRAM, quote_of  # noqa: E402
+from federal import NAMES_PROGRAM, eastern_today, quote_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 COLUMNS = [
@@ -73,7 +72,7 @@ def squash(words: str) -> str:
 
 def main() -> None:
     raw, out = Path(sys.argv[1]), Path(sys.argv[2])
-    today = date.today().isoformat()
+    today = eastern_today()
     found: dict[str, dict] = {}
     for page in sorted(raw.glob("list*-page*.json")):
         for document in json.loads(page.read_text(encoding="utf-8"))["results"]:
