@@ -1,0 +1,143 @@
+{
+ "id": "ocd-bill/42329e13-ea76-40ab-8bfe-6d419d5c5fac",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:nh/government",
+  "name": "New Hampshire",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/c95932a0-2ac1-4f14-a0c4-ade8568daac6",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 253",
+ "title": "relative to participation in the federal 340B Drug Pricing Program.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {
+  "_code": ""
+ },
+ "created_at": "2025-01-24T03:08:42.462406+00:00",
+ "updated_at": "2025-11-29T10:07:53.185414+00:00",
+ "openstates_url": "https://openstates.org/nh/bills/2025/SB253/",
+ "first_action_date": "2025-01-23",
+ "latest_action_date": "2025-03-06",
+ "latest_action_description": "Inexpedient to Legislate, MA, VV === BILL KILLED ===; 03/06/2025;  SJ 6",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "06ac584d-ad2f-4d81-ba25-ed6287a50966",
+   "name": "Bill M. Gannon",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/d3c437bd-532d-458b-961f-4f6dccec1e4b",
+    "name": "Bill Gannon",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "23",
+     "division_id": "ocd-division/country:us/state:nh/sldu:23"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "df7090b1-e316-4815-a14f-c56fc30afbb7",
+   "name": "Tara Reardon",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/db4dc6cd-8c68-487f-a1e3-dd80995ba786",
+    "name": "Tara Reardon",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "15",
+     "division_id": "ocd-division/country:us/state:nh/sldu:15"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "9a73764e-fdc2-42d5-a10d-ade6d646c331",
+   "organization": {
+    "id": "ocd-organization/c95932a0-2ac1-4f14-a0c4-ade8568daac6",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Introduced 01/09/2025 and Referred to Health and Human Services;  SJ 3",
+   "date": "2025-01-23",
+   "classification": [
+    "introduction",
+    "referral-committee"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "fe5681e3-6d35-4710-a8a8-dbb33147eb6b",
+   "organization": {
+    "id": "ocd-organization/c95932a0-2ac1-4f14-a0c4-ade8568daac6",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Hearing: 02/19/2025, Room 100, SH, 09:45 am;  SC 10",
+   "date": "2025-02-12",
+   "classification": [],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "5a9832c0-d1ee-4da2-be14-5edbec7b0e3c",
+   "organization": {
+    "id": "ocd-organization/c95932a0-2ac1-4f14-a0c4-ade8568daac6",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Committee Report: Inexpedient to Legislate, 03/06/2025, Vote 3-2;  SC 11",
+   "date": "2025-02-20",
+   "classification": [
+    "committee-failure"
+   ],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "a0416a23-d323-48d2-bf8e-2602f155d514",
+   "organization": {
+    "id": "ocd-organization/c95932a0-2ac1-4f14-a0c4-ade8568daac6",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Inexpedient to Legislate, MA, VV === BILL KILLED ===; 03/06/2025;  SJ 6",
+   "date": "2025-03-06",
+   "classification": [
+    "failure"
+   ],
+   "order": 3,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.gencourt.state.nh.us/bill_status/legacy/bs2016/bill_docket.aspx?lsr=1102&sy=2025&sortoption=&txtsessionyear=2025",
+   "note": ""
+  },
+  {
+   "url": "https://www.gencourt.state.nh.us/bill_status/legacy/bs2016/bill_status.aspx?lsr=1102&sy=2025&sortoption=&txtsessionyear=2025",
+   "note": ""
+  }
+ ],
+ "versions": [],
+ "documents": []
+}

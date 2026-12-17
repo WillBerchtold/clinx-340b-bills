@@ -48,9 +48,10 @@ it, it is added to the laws table, and the bill's row links to the law.
    sentence about what it would do are added once it has been read. Claude, Anthropic's AI model,
    does the reading, and what it adds is kept apart from what the record holds, in `read/`.
 6. **A site that refuses is left alone.** The tools ask each legislature's site slowly, one page
-   at a time. If a site answers that it does not allow this, the tools stop asking it and do not
-   look for a way round. Its bills are then listed only where the title or summary names the
-   program.
+   at a time. If a site answers that it does not allow this, the tools stop asking it for the
+   rest of the run and do not look for a way round; a bill text it refused is asked for again
+   after 14 days. Its bills are listed meanwhile only where the title or summary names the
+   program. A request that gets no answer, or a server error, is tried up to three times.
 
 ## The columns
 
@@ -82,7 +83,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `bill_url` | The legislature's own page for the bill |
 | `text_version`, `text_date`, `text_url` | The newest text read, and where it is |
 | `status_updated` | When the official record last changed |
-| `retrieved` | The day the files were fetched |
+| `retrieved` | The day the files were fetched, in US Eastern time |
 
 Stages, in order: Introduced, Reported by committee, Passed the House / Passed the Senate, Passed
 both chambers, Sent to the President (or Governor), Vetoed, Did not pass, Became law.
@@ -109,14 +110,14 @@ It reached `Passed both chambers`.
 
 Every tool is run from this folder. `raw/` holds what was fetched and is not part of the table.
 
-**Congress.** `tools/fetch_federal.sh` fetches the official bulk files from GovInfo (the
+**Congress.** `tools/fetch_federal.py` fetches the official bulk files from GovInfo (the
 Government Publishing Office; no key needed): a status file for every bill and the text of every
 version. `tools/federal.py` reads them and writes `federal-bills.csv`.
 
 On 15 November 2026 it read 19,962 bills of the 119th Congress and listed 42 that name the
 program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
 
-    sh tools/fetch_federal.sh
+    python3 -I tools/fetch_federal.py raw/govinfo
     python3 -I tools/federal.py raw/govinfo federal-bills.csv
 
 **The states.** Three steps.
@@ -182,7 +183,8 @@ in the expected form.
 
     python3 -I tools/build.py
 
-The tests in `tests/` check these rules and the tables they build; the refresh runs them after the build.
+The tests in `tests/` check these rules and the tables they build, some of them on real answers
+kept in `tests/raw/` (its README says what each is); the refresh runs them after the build.
 
     python3 -I -m unittest discover -s tests
 
@@ -291,7 +293,8 @@ It is built to be run every day without leaning on anyone's site:
   legislature has posted a newer version. On a quiet day no legislature's site is asked at all.
   The Federal Register is asked for its list once a day, and for a document's text only the
   first time the document appears.
-- **A site that refused the text check is not asked again** because a link changed.
+- **A site that refused the text check is not asked again** because a link changed, only after
+  14 days.
 - **A hearing stays on the calendar after its day.** Open States is asked for the last thirty
   days of hearings; an older one is carried over from the table, unless it was called off or
   its bill is no longer listed.
@@ -321,13 +324,52 @@ the text and the stage a bill had on the day Claude read it.
 has three parts, each with only the permission it needs. The first fetches and checks, and can
 read this repository but not change it. The second commits the new tables, and runs only when the
 repository variable `RECORD_ENABLED` is set to `true`; until then a run changes nothing, and its
-report and tables can be read on the run's own page. The third opens an issue when a run fails.
+report and tables can be read on the run's own page. The third keeps one issue, "Daily refresh
+failed": a run that fails or is stopped opens it, or adds to it if it is open, and the next run
+that passes closes it (`tools/alert.sh`).
 The Open States key is a repository secret named `OPENSTATES_KEY`. It is handed to the step that
 asks Open States, and to a small first step that only looks whether it is set, and is never
 printed. A run without the key says so and stops, fetching nothing and reporting no failure.
 
+**Checks.** `.github/workflows/checks.yml` runs on every pull request, with no key and no outside
+site: every Python file compiles, `tools/build.py` makes exactly the tables committed in `data/`,
+the tests pass, and `tools/changes.py` finds nothing lost against the base branch's tables.
+
 The first whole run on one machine, on 15 November 2026, took eleven minutes and found nothing
 changed since that morning.
+
+## Checked against the states' own pages
+
+The tests above compare the tables with themselves. `tools/official_check.py` compares them with
+the legislatures' own pages. Each day it reads up to twelve state bills' pages, at most two from one
+site, so that every bill it can read comes round within two weeks. On each page it finds the list
+of actions with its own reading, without the rules in `tools/state.py`, and asks: is
+the newest action the table's latest action? Do its words say the bill ended (died, indefinitely
+postponed, vetoed...) or became law, and does the table's stage say the same? Are the table's
+introduced date and stage date among the page's actions, and if the table says the bill became law
+or was vetoed, does an action say so? A newer action posted in the last few days is not held
+against the table.
+
+    python3 -I tools/official_check.py                        # today's bills
+    python3 -I tools/official_check.py --bills mn-20252026-hf4466
+
+Each bill agrees, differs, or could not be told (with the reason, never counted as agreeing).
+It reads 14 states' sites: Colorado, Florida, Illinois, Iowa, Kansas, Kentucky, Massachusetts,
+Michigan, Minnesota, New Hampshire, North Carolina, Pennsylvania, West Virginia and Wisconsin. Kansas
+shows its list of actions only in a browser, so there only the bill's status (died, law, or
+neither) is compared with the stage, and the dates are not checked. The others
+are not checked. Some refuse readers like this one or ask robots to stay away, some show their
+actions only in a browser or a PDF, and some print dates without the year. The list is at the
+top of the script and at the end of every report.
+
+Two kinds of error it cannot see: a bill that ended only because its session closed, where the page
+names no end, and wording it does not know (Massachusetts sends a bill to a study order).
+
+`.github/workflows/official-check.yml` runs it every day and keeps one issue, "Official records
+differ from the table". A difference opens it, or adds the day's report to it. The bills it lists
+are read again every day, so it closes only when the page and the table agree. A day when fewer
+than half the pages could be read, or the check did not run, is added to it as well. While a
+difference stands, the run ends failed.
 
 ## How a bill's text is read
 

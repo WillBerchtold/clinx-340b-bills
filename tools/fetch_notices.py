@@ -18,14 +18,14 @@ round. `notices.py` then reads what was saved.
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import web  # noqa: E402
+
 API = "https://www.federalregister.gov/api/v1/documents.json"
-# The name every fetch tool here gives: who is asking, and where to read about it.
-AGENT = "ClinX Open Data Reader (+https://clinx.org/methods/)"
 PAUSE = 2.0
 PHRASES = ['"340B"', '"256b"']
 # What is asked for about each document. Every value shown in the table comes from these.
@@ -38,21 +38,12 @@ MOST_PAGES = 20
 
 
 def ask(address: str, saved: Path, params: list[tuple[str, str]] | None = None) -> str:
-    """Fetch one address into a file and return the answer's status code."""
-    command = ["curl", "-sS", "-L", "--max-time", "120", "-A", AGENT, "-o", str(saved), "-w", "%{http_code}"]
-    if params:
-        command.append("-G")
-        for name, value in params:
-            command += ["--data-urlencode", f"{name}={value}"]
-    got = subprocess.run(command + [address], capture_output=True, text=True, check=False)
+    """Fetch one address into a file and return the answer's status code, or what went wrong."""
+    status, words = web.get(address, saved, params=params or ())
     time.sleep(PAUSE)
-    status = got.stdout.strip()
-    if status in ("403", "429"):
-        saved.unlink(missing_ok=True)
+    if status in (403, 429):
         raise SystemExit(f"the Federal Register answered {status} for {address}: stopped")
-    if status != "200":
-        saved.unlink(missing_ok=True)
-    return status or got.stderr.strip()[:80]
+    return str(status) if status else words
 
 
 def main() -> None:

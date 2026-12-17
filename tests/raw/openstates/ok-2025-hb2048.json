@@ -1,0 +1,829 @@
+{
+ "id": "ocd-bill/17fa36da-7e9d-4c11-978a-469bce251cc0",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ok/government",
+  "name": "Oklahoma",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+  "name": "House",
+  "classification": "lower"
+ },
+ "identifier": "HB 2048",
+ "title": "Prescriptions; 340B Nondiscrimination Act; definitions; discriminatory actions; reimbursement; manufacturer; distributor; enforcement; Attorney General; Insurance Commissioner; violations; federal preemption; effective date.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {},
+ "created_at": "2025-01-17T00:36:46.530673+00:00",
+ "updated_at": "2025-05-30T11:05:32.015493+00:00",
+ "openstates_url": "https://openstates.org/ok/bills/2025/HB2048/",
+ "first_action_date": "2025-02-03",
+ "latest_action_date": "2025-05-29",
+ "latest_action_description": "Filed with Secretary of State",
+ "latest_passage_date": "2025-05-08",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "4c00d31e-521e-4002-8672-925c4559d8de",
+   "name": "Stinson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/016593c8-d702-434a-ba7c-aee48b14b6b3",
+    "name": "Preston Stinson",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "96",
+     "division_id": "ocd-division/country:us/state:ok/sldl:96"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "3d06f040-3dc3-41f1-984b-e55483e27e3e",
+   "name": "Howard",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/bc85e399-f4bc-4690-b34b-685e15242904",
+    "name": "Brent Howard",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "38",
+     "division_id": "ocd-division/country:us/state:ok/sldu:38"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "e764e118-d829-49d7-b053-646791c3bb99",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "First Reading",
+   "date": "2025-02-03",
+   "classification": [
+    "introduction",
+    "reading-1"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "063d6115-e5e0-436d-9552-eab17f13109d",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Authored by Representative Stinson",
+   "date": "2025-02-03",
+   "classification": [],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "8a22d921-5a22-43dd-9e6f-32516dc611a3",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Second Reading referred to Judiciary and Public Safety Oversight",
+   "date": "2025-02-04",
+   "classification": [
+    "reading-2",
+    "referral-committee"
+   ],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "6b3eaa05-7771-438b-b2f6-11b0f977f0cb",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Referred to Civil Judiciary",
+   "date": "2025-02-04",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 3,
+   "related_entities": []
+  },
+  {
+   "id": "d769f694-708b-49a0-8679-62415c3605e0",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Policy recommendation to the Judiciary and Public Safety Oversight committee; Do Pass Civil Judiciary",
+   "date": "2025-02-20",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 4,
+   "related_entities": []
+  },
+  {
+   "id": "f6c74acf-612f-43ba-8836-50241d436a6c",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Coauthored by Representative(s) Deck",
+   "date": "2025-02-20",
+   "classification": [],
+   "order": 5,
+   "related_entities": []
+  },
+  {
+   "id": "3ed0e1bc-3b4f-4186-a637-55ec946721d9",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "CR; Do Pass Judiciary and Public Safety Oversight Committee",
+   "date": "2025-03-06",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 6,
+   "related_entities": []
+  },
+  {
+   "id": "f55d8f38-6460-43ff-a0b9-456997781ca6",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Coauthored by Representative(s) Moore",
+   "date": "2025-03-06",
+   "classification": [],
+   "order": 7,
+   "related_entities": []
+  },
+  {
+   "id": "cc39630f-4eb3-4886-9d50-10875eb4df9c",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "General Order",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 8,
+   "related_entities": []
+  },
+  {
+   "id": "2fa0f3d1-0f88-415e-87ed-880724f732eb",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Coauthored by Representative(s) Archer, Hefner",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 9,
+   "related_entities": []
+  },
+  {
+   "id": "24d57d55-c244-4dcb-8311-b12fc120b859",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Authored by Senator Howard (principal Senate author)",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 10,
+   "related_entities": []
+  },
+  {
+   "id": "5c65f26d-c313-4add-bfd9-94f085faec95",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Third Reading, Measure passed:  Ayes: 82 Nays: 8",
+   "date": "2025-03-26",
+   "classification": [
+    "passage",
+    "reading-3"
+   ],
+   "order": 11,
+   "related_entities": []
+  },
+  {
+   "id": "bdc107bf-9d3e-4357-b58a-c64ca7885f89",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Referred for engrossment",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 12,
+   "related_entities": []
+  },
+  {
+   "id": "ebf4ed5d-8ec4-4812-b8b5-69578c08193e",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Recalled from engrossment",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 13,
+   "related_entities": []
+  },
+  {
+   "id": "d40d3537-a462-4bc2-bd97-71f858322d9a",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Third Reading, advancement rescinded, returned to General Order",
+   "date": "2025-03-26",
+   "classification": [
+    "reading-3"
+   ],
+   "order": 14,
+   "related_entities": []
+  },
+  {
+   "id": "e6bfa468-1614-4ed7-9520-0e9618ce6ecd",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Amended by floor substitute",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 15,
+   "related_entities": []
+  },
+  {
+   "id": "4d61c9aa-0bf8-455f-8867-d9bd9e5e9963",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Third Reading, Measure passed:  Ayes: 83 Nays: 8",
+   "date": "2025-03-26",
+   "classification": [
+    "passage",
+    "reading-3"
+   ],
+   "order": 16,
+   "related_entities": []
+  },
+  {
+   "id": "64a0f4dc-7cd8-445c-93d1-6d6aee1be91d",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Referred for engrossment",
+   "date": "2025-03-26",
+   "classification": [],
+   "order": 17,
+   "related_entities": []
+  },
+  {
+   "id": "65c3cfcb-8354-4215-ba1c-966058bf3c3a",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Engrossed, signed, to Senate",
+   "date": "2025-03-27",
+   "classification": [
+    "passage"
+   ],
+   "order": 18,
+   "related_entities": []
+  },
+  {
+   "id": "1c17f056-4af5-4776-9155-37a4829fcf79",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "First Reading",
+   "date": "2025-03-27",
+   "classification": [
+    "introduction",
+    "reading-1"
+   ],
+   "order": 19,
+   "related_entities": []
+  },
+  {
+   "id": "a24f08af-6d2d-4804-baf3-602dc2ebe55d",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Second Reading referred to Health and Human Services Committee then to Appropriations Committee",
+   "date": "2025-04-01",
+   "classification": [
+    "reading-2",
+    "referral-committee"
+   ],
+   "order": 20,
+   "related_entities": []
+  },
+  {
+   "id": "8d7a162f-a743-47d2-8e69-2b55b9fd9f4d",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Reported Do Pass as amended Health and Human Services committee; CR filed",
+   "date": "2025-04-14",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 21,
+   "related_entities": []
+  },
+  {
+   "id": "4a60b2d2-15c1-4fb7-964f-8988d5d6b0f7",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Title stricken",
+   "date": "2025-04-14",
+   "classification": [],
+   "order": 22,
+   "related_entities": []
+  },
+  {
+   "id": "eafdf14f-2b72-4862-a2b9-6292ca617380",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Referred to Appropriations",
+   "date": "2025-04-14",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 23,
+   "related_entities": []
+  },
+  {
+   "id": "a7445234-6e74-4f6c-b13e-3e44f60ae7bb",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Reported Do Pass Appropriations committee; CR filed",
+   "date": "2025-04-23",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 24,
+   "related_entities": []
+  },
+  {
+   "id": "b94ff4f0-2ce8-4ae5-b22d-089073803064",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Placed on General Order",
+   "date": "2025-04-28",
+   "classification": [],
+   "order": 25,
+   "related_entities": []
+  },
+  {
+   "id": "d8e3b9e8-8669-422c-8cee-4ff6c198b13e",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "General Order, Amended",
+   "date": "2025-05-08",
+   "classification": [],
+   "order": 26,
+   "related_entities": []
+  },
+  {
+   "id": "71c73a68-8b3d-41bf-8b37-8e540976aefd",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Title restored",
+   "date": "2025-05-08",
+   "classification": [],
+   "order": 27,
+   "related_entities": []
+  },
+  {
+   "id": "318c1134-9833-4b46-9fd4-7df33d1bd8e4",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Amendment restored bill to engrossed version",
+   "date": "2025-05-08",
+   "classification": [
+    "amendment-passage"
+   ],
+   "order": 28,
+   "related_entities": []
+  },
+  {
+   "id": "262fdade-7956-444d-ae63-7b3c7c661c7d",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Measure passed:  Ayes: 40  Nays: 5",
+   "date": "2025-05-08",
+   "classification": [
+    "passage"
+   ],
+   "order": 29,
+   "related_entities": []
+  },
+  {
+   "id": "16268c3f-07d0-4a7d-aa42-f3d6674166c1",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Engrossed measure signed, returned to House",
+   "date": "2025-05-08",
+   "classification": [
+    "passage"
+   ],
+   "order": 30,
+   "related_entities": []
+  },
+  {
+   "id": "da532a37-4e9b-42f5-a9a3-9411e477d178",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Referred for enrollment",
+   "date": "2025-05-08",
+   "classification": [],
+   "order": 31,
+   "related_entities": []
+  },
+  {
+   "id": "e65a598d-54c7-4fb8-b9c7-4f18dca45573",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Enrolled, signed, to Senate",
+   "date": "2025-05-12",
+   "classification": [],
+   "order": 32,
+   "related_entities": []
+  },
+  {
+   "id": "367ab2b8-0854-46ef-89c5-4b691686a210",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Enrolled measure signed, returned to House",
+   "date": "2025-05-12",
+   "classification": [],
+   "order": 33,
+   "related_entities": []
+  },
+  {
+   "id": "6cd687f7-2b56-441c-9fbb-725ebcff77b7",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Sent to Governor",
+   "date": "2025-05-12",
+   "classification": [
+    "executive-receipt"
+   ],
+   "order": 34,
+   "related_entities": []
+  },
+  {
+   "id": "2d781c22-5076-4de6-836d-a41e4f94350c",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Vetoed 05/17/2025",
+   "date": "2025-05-19",
+   "classification": [
+    "executive-veto"
+   ],
+   "order": 35,
+   "related_entities": []
+  },
+  {
+   "id": "5000946b-e3a6-4569-aab3-04b3fdc31faa",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Veto overridden:  Ayes: 79  Nays: 9",
+   "date": "2025-05-29",
+   "classification": [
+    "veto-override-passage"
+   ],
+   "order": 36,
+   "related_entities": []
+  },
+  {
+   "id": "056bcf1d-5169-4ed4-bb10-58330f41e084",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "To Senate",
+   "date": "2025-05-29",
+   "classification": [],
+   "order": 37,
+   "related_entities": []
+  },
+  {
+   "id": "b39d4966-a2e0-4cd6-9b46-7424839f35f6",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Veto overridden:  Ayes: 42  Nays: 3",
+   "date": "2025-05-29",
+   "classification": [
+    "veto-override-passage"
+   ],
+   "order": 38,
+   "related_entities": []
+  },
+  {
+   "id": "671d2d58-02d8-45ad-904b-c27e7d61f227",
+   "organization": {
+    "id": "ocd-organization/5c78775c-6ff3-4cf8-a5f2-4e5e550861f3",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Measure returned to House",
+   "date": "2025-05-29",
+   "classification": [],
+   "order": 39,
+   "related_entities": []
+  },
+  {
+   "id": "beb79b56-8360-44e3-bc6f-75692f1d9571",
+   "organization": {
+    "id": "ocd-organization/cba1f18c-65a2-4eb0-886d-eada16da3d8a",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Filed with Secretary of State",
+   "date": "2025-05-29",
+   "classification": [],
+   "order": 40,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "http://www.oklegislature.gov/BillInfo.aspx?Bill=HB2048&session=2500",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "31e605f6-04d6-4c99-a77f-1d3287d33cb9",
+   "note": "Introduced",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 INT/hB/HB2048 INT.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "212a39ae-3edf-413d-8ae6-e279ddeda9f8",
+   "note": "Floor (House)",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 FLR/HFLR/HB2048 HFLR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "2c72549d-d39a-40c9-bae5-60b9419275e5",
+   "note": "Floor (Senate)",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 FLR/SFLR/HB2048 SFLR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "6066f17e-0137-4a86-801a-a633d6b01f1a",
+   "note": "Engrossed",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 ENGR/hB/HB2048 ENGR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "cb8d6941-3dcf-44cf-8898-55e43e3294cd",
+   "note": "Enrolled (final version)",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 ENR/hB/HB2048 ENR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "d6bb0dca-e835-40f5-aa5a-5a1fda28149e",
+   "note": "HB2048 (5-01-25) (HOWARD) RT FA1.PDF",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 FLOOR AMENDMENTS/Senate/HB2048 (5-01-25) (HOWARD) RT FA1.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "13e88fd9-7397-42a3-941e-0ff14f854289",
+   "note": "1 Floor Amendment by STINSON",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 FLOOR AMENDMENTS/House/HB2048 FA1 STINSONPR-TJ.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "b8f7b11a-bd3b-4c9a-ad7e-a17111c8fb16",
+   "note": "2 Floor Amendment by STINSON (UNTIMELY FILED)",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 FLOOR AMENDMENTS/House/HB2048 FA2 STINSONPR-TJ(UNTIMELY FILED).PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "dc4100ae-288b-4d0d-9f34-347bda896501",
+   "note": "Proposed Committee Substitute (full committee) 1",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE AMENDMENTS/House/HB2048 FULLPCS1 TJ MARTI-TJ.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "14a6537c-9642-4d65-bbe1-8b3f267222dc",
+   "note": "Amendment to Proposed Committee Substitute (full committee) 1",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE AMENDMENTS/House/HB2048 FULLPCS1-AMD1 TJ MARTI-TJ.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "742fc343-093f-477b-9212-ef375ed44884",
+   "note": "House Policy Committee Report",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE REPORTS/HOUSE/HB2048 POLHCR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "3cbe844e-9913-420f-b063-4b3e5d818317",
+   "note": "House Committee Report",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE REPORTS/HOUSE/HB2048 HCR.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "f4782d9c-16d9-4da0-b7b2-d5984a49095f",
+   "note": "Senate Committee Report 1",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE REPORTS/SENATE/HB2048 SCRDR1.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "52275595-96bb-47c7-8193-073a41b312db",
+   "note": "Senate Committee Report 2",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.oklegislature.gov/cf_pdf/2025-26 COMMITTEE REPORTS/SENATE/HB2048 SCRDR2.PDF",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ]
+}

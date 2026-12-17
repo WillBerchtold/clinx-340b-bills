@@ -1,0 +1,46 @@
+# Checks on every pull request, and on every change to main. No key, and no
+# site outside GitHub is asked for anything.
+#
+# 1. Every Python file compiles.
+# 2. tools/build.py, run again, writes exactly the tables that are committed in data/.
+# 3. Every test passes.
+# 4. tools/changes.py compares the new tables with the base branch's: the same guard
+#    the daily refresh runs, which stops a change that loses many bills, notices or
+#    dates, or every bill of a place. Its report is shown on the run's page.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every Python file compiles
+        run: python3 -I -m compileall -q tools tests
+      - name: The tables in data/ are what tools/build.py makes
+        run: |
+          python3 -I tools/build.py
+          git diff --exit-code -- data
+      - name: Tests
+        run: python3 -I -m unittest discover -s tests
+      - name: Nothing lost against the base branch
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          mkdir -p "$RUNNER_TEMP/before"
+          for name in bills events notices; do
+            git show "$BASE:data/$name.csv" > "$RUNNER_TEMP/before/$name.csv"
+          done
+          python3 -I tools/changes.py "$RUNNER_TEMP/before" "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"

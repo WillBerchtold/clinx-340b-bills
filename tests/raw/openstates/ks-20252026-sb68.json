@@ -1,0 +1,113 @@
+{
+ "id": "ocd-bill/7dc6285d-b647-48f9-8c2c-3e029da470fc",
+ "session": "2025-2026",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ks/government",
+  "name": "Kansas",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/c1d465f9-fab5-4cc0-aded-270423bf31ba",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 68",
+ "title": "Making and concerning certain supplemental appropriations for fiscal year 2025 and appropriations for fiscal years 2026 and 2027 for various state agencies.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [
+  "Appropriations"
+ ],
+ "extras": {},
+ "created_at": "2025-01-24T01:17:09.390339+00:00",
+ "updated_at": "2026-07-08T22:47:43.262907+00:00",
+ "openstates_url": "https://openstates.org/ks/bills/2025-2026/SB68/",
+ "first_action_date": "2025-01-23",
+ "latest_action_date": "2026-04-10",
+ "latest_action_description": "Died in Committee",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "a5b1f671-06dd-43c3-93c0-bb95086a9a10",
+   "name": "Committee on Ways and Means",
+   "entity_type": "organization",
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "57e97924-3239-4228-89b6-2e66eff686a5",
+   "organization": {
+    "id": "ocd-organization/c1d465f9-fab5-4cc0-aded-270423bf31ba",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Died in Committee",
+   "date": "2026-04-10",
+   "classification": [
+    "failure"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "e12b9fff-4898-4b05-8284-0e94c12a81d4",
+   "organization": {
+    "id": "ocd-organization/c1d465f9-fab5-4cc0-aded-270423bf31ba",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Referred to Senate Committee on Ways and Means",
+   "date": "2025-01-24",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "30888e0c-2ee9-4246-9848-49dcb4db777e",
+   "organization": {
+    "id": "ocd-organization/c1d465f9-fab5-4cc0-aded-270423bf31ba",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Introduced",
+   "date": "2025-01-23",
+   "classification": [
+    "introduction"
+   ],
+   "order": 2,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.kslegislature.gov/b2025_26/bills/SB68/",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "3e23f209-4bfa-4fe2-b294-31617f0451ef",
+   "note": "As Introduced",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_68/sb68_00_0000.pdf",
+     "media_type": "application/pdf"
+    },
+    {
+     "url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_68/sb68_00_0000.pdf",
+     "media_type": "text/html"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

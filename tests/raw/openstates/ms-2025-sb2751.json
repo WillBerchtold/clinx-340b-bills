@@ -1,0 +1,117 @@
+{
+ "id": "ocd-bill/3a104297-e77d-4011-8122-79290f369cc9",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ms/government",
+  "name": "Mississippi",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/7e3c07c9-91ff-4445-8cef-57f85ab6ae9f",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 2751",
+ "title": "340B drug discount program entities; remove distributor from prohibition of certain discriminating actions related to.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [
+  "Public Health and Welfare"
+ ],
+ "extras": {
+  "summary": "AN ACT TO AMEND SECTION 41-149-7, MISSISSIPPI CODE OF 1972, TO REMOVE DISTRIBUTOR FROM PROHIBITION OF CERTAIN DISCRIMINATORY ACTIONS RELATED TO ENTITIES THAT ARE PARTICIPATING OR AUTHORIZED TO PARTICIPATE IN THE FEDERAL 340B DRUG DISCOUNT PROGRAM; AND FOR RELATED PURPOSES."
+ },
+ "created_at": "2025-01-24T01:41:22.941015+00:00",
+ "updated_at": "2025-02-05T02:03:58.267441+00:00",
+ "openstates_url": "https://openstates.org/ms/bills/2025/SB2751/",
+ "first_action_date": "2025-01-20T06:00:00+00:00",
+ "latest_action_date": "2025-02-04T06:00:00+00:00",
+ "latest_action_description": "Died In Committee",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "dde63b08-e4e1-455e-abe3-4f053100ce45",
+   "name": "Hopson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/f275881b-1096-4a6a-a607-b417eae41f2e",
+    "name": "Briggs Hopson",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "23",
+     "division_id": "ocd-division/country:us/state:ms/sldu:23"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "382656da-8301-4948-92cc-35d2668e7d2d",
+   "organization": {
+    "id": "ocd-organization/7e3c07c9-91ff-4445-8cef-57f85ab6ae9f",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Referred To Public Health and Welfare",
+   "date": "2025-01-20T06:00:00+00:00",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "a099294e-58a0-4a95-8cb8-df799009ca4d",
+   "organization": {
+    "id": "ocd-organization/7e3c07c9-91ff-4445-8cef-57f85ab6ae9f",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Died In Committee",
+   "date": "2025-02-04T06:00:00+00:00",
+   "classification": [],
+   "order": 1,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "http://billstatus.ls.state.ms.us/documents/2025/pdf/SB/2700-2799/SB2751IN.pdf",
+   "note": ""
+  },
+  {
+   "url": "http://billstatus.ls.state.ms.us/2025/pdf/Senate_authors/Hopson.xml",
+   "note": ""
+  },
+  {
+   "url": "http://billstatus.ls.state.ms.us/2025/pdf/history/SB/SB2751.xml",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "1c5adf8b-b48b-4679-a508-fc59b33f466d",
+   "note": "Current version",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "http://billstatus.ls.state.ms.us/documents/2025/html/SB/2700-2799/SB2751IN.htm",
+     "media_type": "text/html"
+    },
+    {
+     "url": "http://billstatus.ls.state.ms.us/documents/2025/pdf/SB/2700-2799/SB2751IN.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

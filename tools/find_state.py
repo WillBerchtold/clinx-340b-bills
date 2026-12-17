@@ -27,10 +27,10 @@ import json
 import os
 import sys
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import web  # noqa: E402
 
 API = "https://v3.openstates.org/bills"
 JURISDICTIONS = "https://v3.openstates.org/jurisdictions"
@@ -58,14 +58,16 @@ def known_bills() -> list[dict[str, str]]:
     return rows
 
 
-def ask(key: str, params: list[tuple[str, str]], api: str = "") -> dict:
-    """Return one page of answers. Stops the run on any refusal rather than pressing on."""
-    request = urllib.request.Request(f"{api or API}?{urllib.parse.urlencode(params)}", headers={"X-API-KEY": key, "User-Agent": "ClinX Open Data Reader (+https://clinx.org/methods/)"})
+def ask(key: str, params: list[tuple[str, str]], saved: Path, api: str = "") -> dict:
+    """Return one page of answers (fetched into `saved`, then removed). Stops the run on any answer but a full one."""
+    status, words = web.get(api or API, saved, params=params, header=f"X-API-KEY: {key}", limit=60)
+    if status != 200:
+        saved.unlink(missing_ok=True)
+        raise SystemExit(f"Open States answered {status or words}. Stopping; run again later.")
     try:
-        with urllib.request.urlopen(request, timeout=60) as answer:
-            return json.load(answer)
-    except urllib.error.HTTPError as error:
-        raise SystemExit(f"Open States answered {error.code} ({error.reason}). Stopping; run again later.") from None
+        return json.loads(saved.read_text(encoding="utf-8"))
+    finally:
+        saved.unlink()
 
 
 def main() -> None:
@@ -83,7 +85,7 @@ def main() -> None:
     while True:
         if calls:
             time.sleep(PAUSE)
-        found = ask(key, [("classification", "state"), ("include", "legislative_sessions"), ("per_page", "52"), ("page", str(page))], JURISDICTIONS)
+        found = ask(key, [("classification", "state"), ("include", "legislative_sessions"), ("per_page", "52"), ("page", str(page))], out / "answer.txt", JURISDICTIONS)
         calls += 1
         (out / ("jurisdictions.json" if page == 1 else f"jurisdictions-{page}.json")).write_text(json.dumps(found, indent=1), encoding="utf-8")
         if page >= found["pagination"]["max_page"]:
@@ -96,7 +98,7 @@ def main() -> None:
             params += [("include", name) for name in INCLUDE]
             if calls:
                 time.sleep(PAUSE)
-            found = ask(key, params)
+            found = ask(key, params, out / "answer.txt")
             calls += 1
             (out / f"phrase{number}-page{page:03d}.json").write_text(json.dumps({"phrase": phrase, "since": since, **found}, indent=1), encoding="utf-8")
             pages = found["pagination"]["max_page"]
@@ -108,7 +110,7 @@ def main() -> None:
     for number, row in enumerate(known_bills(), start=1):
         time.sleep(PAUSE)
         params = [("jurisdiction", row["jurisdiction"].lower()), ("session", row["session"]), ("identifier", row["bill"])]
-        found = ask(key, params + [("include", name) for name in INCLUDE])
+        found = ask(key, params + [("include", name) for name in INCLUDE], out / "answer.txt")
         calls += 1
         if len(found["results"]) != 1:
             raise SystemExit(f"known-bills.csv: Open States has {len(found['results'])} bills for {row['jurisdiction']} {row['session']} {row['bill']}, not one")
