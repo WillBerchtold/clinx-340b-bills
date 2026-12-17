@@ -168,6 +168,24 @@ class Header(LocalServer):
         self.assertEqual(self.server.asked[0][1].get("User-Agent"), web.AGENT)
 
 
+class Certificates(unittest.TestCase):
+    def test_the_missing_certificate_is_given_for_its_own_site_and_checking_is_never_off(self) -> None:
+        seen = []
+
+        def spy(command, **_):
+            seen.append(command)
+            return subprocess.CompletedProcess(command, 60, "000", "curl: (60) SSL certificate problem\nMore details here: ...")
+
+        with tempfile.TemporaryDirectory() as scratch, mock.patch.object(web.subprocess, "run", spy), mock.patch.object(web.time, "sleep"):
+            for site in ("ftp.ilga.gov", "www.congress.gov"):
+                self.assertEqual(web.get(f"https://{site}/a", Path(scratch) / "a"), (0, "curl: (60) SSL certificate problem"))
+        given = {command[-1]: command for command in seen}
+        illinois, other = given["https://ftp.ilga.gov/a"], given["https://www.congress.gov/a"]
+        self.assertIn("BEGIN CERTIFICATE", Path(illinois[illinois.index("--cacert") + 1]).read_text())
+        self.assertNotIn("--cacert", other)
+        self.assertFalse({"-k", "--insecure"} & set(illinois + other))
+
+
 class RefusedTexts(LocalServer):
     """A bill text a site refused is asked for again after ASK_AGAIN_AFTER days, never sooner within a run."""
 
