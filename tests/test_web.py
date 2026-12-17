@@ -19,6 +19,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -167,6 +168,24 @@ class Header(LocalServer):
         self.assertEqual(self.server.asked[0][1].get("User-Agent"), web.AGENT)
 
 
+class Certificates(unittest.TestCase):
+    def test_the_missing_certificate_is_given_for_its_own_site_and_checking_is_never_off(self) -> None:
+        seen = []
+
+        def spy(command, **_):
+            seen.append(command)
+            return subprocess.CompletedProcess(command, 60, "000", "curl: (60) SSL certificate problem\nMore details here: ...")
+
+        with tempfile.TemporaryDirectory() as scratch, mock.patch.object(web.subprocess, "run", spy), mock.patch.object(web.time, "sleep"):
+            for site in ("ftp.ilga.gov", "www.congress.gov"):
+                self.assertEqual(web.get(f"https://{site}/a", Path(scratch) / "a"), (0, "curl: (60) SSL certificate problem"))
+        given = {command[-1]: command for command in seen}
+        illinois, other = given["https://ftp.ilga.gov/a"], given["https://www.congress.gov/a"]
+        self.assertIn("BEGIN CERTIFICATE", Path(illinois[illinois.index("--cacert") + 1]).read_text())
+        self.assertNotIn("--cacert", other)
+        self.assertFalse({"-k", "--insecure"} & set(illinois + other))
+
+
 class RefusedTexts(LocalServer):
     """A bill text a site refused is asked for again after ASK_AGAIN_AFTER days, never sooner within a run."""
 
@@ -214,6 +233,57 @@ class RefusedTexts(LocalServer):
         after = self.run_texts({"ri-2026-h1": dict(reading)}, [self.bill(1, "new")])
         self.assertEqual(len(self.server.asked), 1)
         self.assertEqual(after["ri-2026-h1"], reading | {"asked_newest": f"{self.base}/new"})
+
+
+class IllinoisTexts(unittest.TestCase):
+    """Illinois's texts are fetched from its public file repository; the link kept is the site's own."""
+
+    LINK = "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=1&DocName={}&DocNum=1443&GAID=18&Print=1"
+
+    def run_texts(self, scratch: Path, answers: dict, index: dict, *names: str) -> tuple[dict, list[str]]:
+        bill = {"jurisdiction": {"id": "ocd-jurisdiction/country:us/state:il/government", "classification": "state"}, "session": "104th",
+                "identifier": "HB 1443", "actions": [],
+                "versions": [{"note": note, "links": [{"url": self.LINK.format(name), "media_type": "text/html"}]} for note, name in zip(("Introduced", "Engrossed"), names)]}
+        (scratch / "phrase1-page001.json").write_text(json.dumps({"results": [bill]}))
+        (scratch / "index.json").write_text(json.dumps(index))
+        asked = []
+
+        def get(url: str, saved: Path, **_: object) -> tuple[int, str]:
+            asked.append(url)
+            code = answers.get(url.rsplit("/", 1)[1], 200)
+            if code == 200:
+                saved.write_text("<p>covered entity under the 340B program " * 20)
+            return code, ""
+
+        with mock.patch.object(fetch_state_texts.web, "get", get), mock.patch.object(sys, "argv", ["", str(scratch), str(scratch)]), \
+                mock.patch.object(fetch_state_texts.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            fetch_state_texts.main()
+        return json.loads((scratch / "index.json").read_text())["il-104th-hb1443"], asked
+
+    def test_addresses(self) -> None:
+        folder = "https://ftp.ilga.gov/Legislation/104/"
+        for name, path in (("10400HB1443eng", "HB/10400HB1443eng.htm"), ("10400SB1390sam001", "SB/10400SB1390sam001.htm"), ("10400HR0158", "HR/10400HR0158.htm")):
+            self.assertEqual(fetch_state_texts.text_address(self.LINK.format(name)), folder + path)
+        for other in ("https://example.gov/a%20b?DocName=10400HB1443", self.LINK.format("../../admin"), "https://ilga.gov/other"):
+            self.assertEqual(fetch_state_texts.text_address(other), fetch_state_texts.web_address(other))
+
+    def test_the_link_kept_is_the_site_s_own(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            entry, asked = self.run_texts(Path(scratch), {}, {}, "10400HB1443", "10400HB1443eng")
+        self.assertEqual(asked, ["https://ftp.ilga.gov/Legislation/104/HB/10400HB1443eng.htm"])
+        self.assertEqual((entry["result"], entry["url"]), ("named", self.LINK.format("10400HB1443eng")))
+
+    def test_a_new_version_not_there_yet_is_asked_for_again(self) -> None:
+        old = {"il-104th-hb1443": {"result": "named", "url": self.LINK.format("10400HB1443"), "asked_newest": self.LINK.format("10400HB1443"), "tried": []}}
+        for answer in (404, 0):
+            with self.subTest(answer), tempfile.TemporaryDirectory() as scratch:
+                first, asked = self.run_texts(Path(scratch), {"10400HB1443eng.htm": answer}, old, "10400HB1443", "10400HB1443eng")
+                self.assertEqual(first, old["il-104th-hb1443"] | {"asked_newest": ""})  # the reading held is kept as it was
+                self.assertEqual(asked, ["https://ftp.ilga.gov/Legislation/104/HB/10400HB1443eng.htm"])
+                second, asked = self.run_texts(Path(scratch), {}, {"il-104th-hb1443": first}, "10400HB1443", "10400HB1443eng")
+                self.assertEqual((second["version"], len(asked)), ("Engrossed", 1))
+                _, asked = self.run_texts(Path(scratch), {}, {"il-104th-hb1443": second}, "10400HB1443", "10400HB1443eng")
+                self.assertEqual(asked, [])
 
 
 if __name__ == "__main__":

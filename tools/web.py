@@ -25,11 +25,15 @@ from __future__ import annotations
 import subprocess
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 # The name every fetch tool here gives: who is asking, and where to read about it.
 AGENT = "ClinX Open Data Reader (+https://clinx.org/methods/)"
 WAITS = (10.0, 30.0)  # seconds before the second and the third try
 REFUSED = (401, 403, 429)
+# A server that leaves the certificate between its own and the trusted root out of its answer, which a
+# Mac finds by itself and Linux does not. It is handed to curl here; every certificate is still checked.
+CERTIFICATES = {"ftp.ilga.gov": Path(__file__).resolve().parent / "certs" / "sectigo-ov-r40.pem"}
 
 
 def get(url: str, saved: Path, *, params=(), header: str = "", since: Path | None = None, limit: int = 120) -> tuple[int, str]:
@@ -37,6 +41,8 @@ def get(url: str, saved: Path, *, params=(), header: str = "", since: Path | Non
     saved = Path(saved)
     part = saved.with_name(saved.name + ".part")
     command = ["curl", "-sS", "-L", "--max-time", str(limit), "-A", AGENT, "-o", str(part), "-w", "%{http_code}"]
+    if urlsplit(url).netloc in CERTIFICATES:
+        command += ["--cacert", str(CERTIFICATES[urlsplit(url).netloc])]
     if header:
         command += ["-H", "@-"]
     if since is not None:
@@ -55,7 +61,7 @@ def get(url: str, saved: Path, *, params=(), header: str = "", since: Path | Non
         got = subprocess.run(command, input=header + "\n" if header else "", capture_output=True, text=True, check=False)
         answer = got.stdout.strip()
         status = int(answer) if answer.isdigit() and got.returncode == 0 else 0
-        words = got.stderr.strip()[:200]
+        words = got.stderr.strip().split("\n")[0][:200]
         if status == 0 or status >= 500:
             continue
         break

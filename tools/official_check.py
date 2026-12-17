@@ -229,8 +229,11 @@ class Site:
             status, said = web.get(f"https://{name}/robots.txt", self.pages / f"robots-{name}.txt", limit=30)
             rules = urllib.robotparser.RobotFileParser()
             if status in web.REFUSED or not status or status >= 500:
-                rules.disallow_all = True  # no clear answer about robots is taken as a no
-            elif status == 200:
+                # No clear answer about robots is taken as a no, and the report says which it was.
+                self.refused[name] = (f"{name} refused this reader ({status})" if status in web.REFUSED
+                                      else f"{name} did not answer ({said or status})")
+                return None, self.refused[name]
+            if status == 200:
                 rules.parse((self.pages / f"robots-{name}.txt").read_text(errors="replace").splitlines())
             else:
                 rules.allow_all = True  # no robots.txt (404): no rules
