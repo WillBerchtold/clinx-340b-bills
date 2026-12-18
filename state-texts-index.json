@@ -1496,7 +1496,7 @@
   "result": "could not fetch",
   "tried": [
    {
-    "answer": "curl: (28) Connection timed out after 60002 milliseconds",
+    "answer": 404,
     "url": "https://malegislature.gov/Bills/194/HD1139.pdf"
    }
   ]
@@ -2407,6 +2407,25 @@
   ],
   "url": "https://www.senate.mo.gov/26info/pdf-bill/intro/SB1340.pdf",
   "version": "5573S.01I - Introduced"
+ },
+ "mo-2027-hb643": {
+  "asked_newest": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+  "date": "",
+  "mentions": 15,
+  "newest": true,
+  "quote": "\u2026 BY REPRESENTATIVE PETERS. 1344H.01I JOSEPH ENGLER, Chief Clerk AN ACT To repeal section 376.417, RSMo, and to enact in lieu thereof one new section relating to the 340B drug pricing program. Be it enacted by the General Assembly of the state of Missouri, as follows: Section A. Section 376.417, RSMo, is repealed and one new section \u2026",
+  "result": "named",
+  "sha256": "1a8095a58ba7c5b2eebafcfac5f56d0e12d68a4b24fa245654d909edacdcb7b3",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 15,
+    "url": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+    "words": 838
+   }
+  ],
+  "url": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+  "version": "Introduced"
  },
  "mo-2027-sb254": {
   "asked_newest": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
