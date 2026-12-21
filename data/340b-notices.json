@@ -33,8 +33,8 @@
     "Health Resources and Services Administration"
    ],
    "title": "340B Drug Pricing Program: Interpretation of Section 340B(a)(4)(K) of the Public Health Service Act Regarding Certain Sexually Transmitted Disease and Tuberculosis Clinics; Request for Comments",
-   "role": "",
-   "summary": "",
+   "role": "main",
+   "summary": "Says clinics in 340B as sexually transmitted disease or tuberculosis grantees must receive grant money through a state or local government. Goods or services bought with the grant, such as test kits, no longer qualify a clinic on their own, and the agency withdraws its 2013 answer that said they could. The change applies from January 1, 2027 to clinics not approved by December 31, 2026. Clinics already taking part on goods or services alone keep 340B prices through December 31, 2027 if they meet the other requirements.",
    "names_program_in": [
     "title",
     "summary",
@@ -64,8 +64,8 @@
     "Centers for Medicare & Medicaid Services"
    ],
    "title": "Medicare Program; Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Programs of All-Inclusive Care for the Elderly",
-   "role": "",
-   "summary": "",
+   "role": "mention",
+   "summary": "Names 340B only once, in the Medicare drug price negotiation payment process. A drug maker would have 14 days to pay a provider the amount due, with an exception where it establishes that the law's provision on 340B discounts applies.",
    "names_program_in": [
     "text"
    ],
