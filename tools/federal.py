@@ -10,7 +10,7 @@ not hold is left blank.
 
 Run it:  python3 -I tools/federal.py raw/govinfo federal-bills.csv
 
-The files it reads are fetched by tools/fetch_federal.sh into raw/govinfo/.
+The files it reads are fetched by tools/fetch_federal.py into raw/govinfo/.
 """
 
 from __future__ import annotations
@@ -20,8 +20,9 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 CONGRESS = 119
 # A Congress ends at noon on 3 January of the odd year (Twentieth Amendment); its unpassed bills end with it.
@@ -33,6 +34,16 @@ CONGRESS_ENDS = "2027-01-03"
 NAMES_PROGRAM = re.compile(r"(?<![0-9A-Za-z])340\s?B(?![0-9A-Za-z])|U\.\s?S\.\s?C\.\s?256b(?![0-9A-Za-z])")
 TAGS = re.compile(r"<[^>]+>")
 SPACE = re.compile(r"\s+")
+
+
+def eastern_today() -> str:
+    """Return today's day in US Eastern time, the day every table here says it was retrieved.
+
+    The hosted job runs on a machine kept in UTC; an evening run would otherwise date the tables tomorrow.
+    """
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
 TEXT_FILE = re.compile(rf"BILLS-{CONGRESS}([a-z]+?)(\d+)([a-z][a-z0-9]*)\.xml$")
 
 # How Congress writes each kind of measure, and the word for it in the address of its official page.
@@ -301,7 +312,7 @@ def main() -> None:
     missing = sorted(k for k in keys if k not in statuses)
     if missing:
         raise SystemExit(f"Texts with no status file: {missing}")
-    today = date.today().isoformat()
+    today = eastern_today()
     order = list(LABELS)
     rows = [row_of(k, statuses[k], texts.get(k, {}), today) for k in sorted(keys, key=lambda k: (order.index(k[0]), k[1]))]
     with out.open("w", newline="", encoding="utf-8") as handle:

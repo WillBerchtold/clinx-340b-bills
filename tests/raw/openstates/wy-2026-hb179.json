@@ -1,0 +1,208 @@
+{
+ "id": "ocd-bill/2b5ce5b3-c5ee-42da-b010-f8a3acb56587",
+ "session": "2026",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:wy/government",
+  "name": "Wyoming",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/683ca907-05d4-4c84-8d7b-f04f73e295ad",
+  "name": "House",
+  "classification": "lower"
+ },
+ "identifier": "HB 179",
+ "title": "Hospital pricing transparency.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {
+  "wy_bill_id": 13189,
+  "effective_date": "2026-03-01"
+ },
+ "created_at": "2026-02-11T20:53:45.361888+00:00",
+ "updated_at": "2026-07-15T05:55:49.164237+00:00",
+ "openstates_url": "https://openstates.org/wy/bills/2026/HB179/",
+ "first_action_date": "2026-02-11T20:16:14+00:00",
+ "latest_action_date": "2026-02-14T00:30:39+00:00",
+ "latest_action_description": "H Failed Introduction 31-29-2-0-0",
+ "latest_passage_date": "",
+ "abstracts": [
+  {
+   "abstract": "AN ACT relating to public health and safety; requiring hospitals to list prices for medical items and services as specified; requiring the department of health to monitor and enforce the provisions of this act; requiring transparency regarding prescription drug pricing as specified; providing penalties; prohibiting collection actions as specified; requiring recommendations for proposed legislation; requiring reports; providing definitions; requiring rulemaking; making conforming amendments; and providing for effective dates.",
+   "note": "digest"
+  }
+ ],
+ "other_titles": [
+  {
+   "title": "AN ACT relating to public health and safety; requiring hospitals to list prices for medical items and services as specified; requiring the department of health to monitor and enforce the provisions of this act; requiring transparency regarding prescription drug pricing as specified; providing penalties; prohibiting collection actions as specified; requiring recommendations for proposed legislation; requiring reports; providing definitions; requiring rulemaking; making conforming amendments; and providing for effective dates.",
+   "note": ""
+  }
+ ],
+ "sponsorships": [
+  {
+   "id": "82abdd60-fd01-4373-ad77-ff2663adc48b",
+   "name": "Rodriguez-Williams",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/2fc47a70-0bf7-4d7c-bda2-5cdbf75a99ea",
+    "name": "Rachel Rodriguez-Williams",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "50",
+     "division_id": "ocd-division/country:us/state:wy/sldl:50"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "efdc1f91-d31a-48e5-9a94-a0809e63af34",
+   "name": "Singh",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/0a177e23-5f49-46dd-bc32-b2403ea7124c",
+    "name": "Daniel Singh",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "61",
+     "division_id": "ocd-division/country:us/state:wy/sldl:61"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "7224b56a-d527-44ff-96ad-51133a3c9456",
+   "name": "Wasserburger",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/b598ad4e-6124-4863-ac74-dbb13630e7db",
+    "name": "Jacob Wasserburger",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "11",
+     "division_id": "ocd-division/country:us/state:wy/sldl:11"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "889912e7-cc7c-4e86-8ede-cf19f2fbc331",
+   "name": "Biteman",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/016465da-4d49-4ffc-8bb0-cf9528bc6d0e",
+    "name": "Bo Biteman",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "21",
+     "division_id": "ocd-division/country:us/state:wy/sldu:21"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  }
+ ],
+ "actions": [
+  {
+   "id": "8b5fb481-e030-481b-965d-de8bf7a30b67",
+   "organization": {
+    "id": "ocd-organization/683ca907-05d4-4c84-8d7b-f04f73e295ad",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "H Failed Introduction 31-29-2-0-0",
+   "date": "2026-02-14T00:30:39+00:00",
+   "classification": [],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "0eaa9ebb-81fc-4bb7-85d8-06f8a0d3c8db",
+   "organization": {
+    "id": "ocd-organization/683ca907-05d4-4c84-8d7b-f04f73e295ad",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "H Received for Introduction",
+   "date": "2026-02-12T00:49:32+00:00",
+   "classification": [
+    "filing"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "105f89f1-4a5d-4af7-93c8-50e7c6381716",
+   "organization": {
+    "id": "ocd-organization/ef8bc870-8b19-4f99-a410-310d0ead92f4",
+    "name": "Governor of Wyoming",
+    "classification": "executive"
+   },
+   "description": "Bill Number Assigned",
+   "date": "2026-02-11T20:16:14+00:00",
+   "classification": [
+    "reading-1"
+   ],
+   "order": 2,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://wyoleg.gov/Legislation/2026/HB0179",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "606401b9-eca3-4075-85be-f2b50b7a4b18",
+   "note": "Introduced",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://wyoleg.gov/2026/Introduced/HB0179.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "43044b34-9c80-4ebe-bc89-f401449ba42c",
+   "note": "Fiscal Note",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://wyoleg.gov/2026/Fiscal/HB0179.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "e6a78659-6f0b-4f89-ba15-7e17e8242f12",
+   "note": "Bill Digest",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://wyoleg.gov/2026/Digest/HB0179.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ]
+}

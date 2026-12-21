@@ -1,0 +1,202 @@
+{
+ "id": "ocd-bill/17a2fed2-413b-46e1-b7ed-38e13af95ac0",
+ "session": "2025-2026",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:mn/government",
+  "name": "Minnesota",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+  "name": "House",
+  "classification": "lower"
+ },
+ "identifier": "HF 4466",
+ "title": "Health and human services finance and policy bill.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [
+  "Appropriations",
+  "Health and Health Department"
+ ],
+ "extras": {},
+ "created_at": "2026-03-19T04:17:36.754404+00:00",
+ "updated_at": "2026-09-21T17:25:44.236608+00:00",
+ "openstates_url": "https://openstates.org/mn/bills/2025-2026/HF4466/",
+ "first_action_date": "2026-03-18",
+ "latest_action_date": "2026-05-05",
+ "latest_action_description": "HF indefinitely postponed",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "3940a602-be66-432e-892a-ab9f5000deb0",
+   "name": "Bierman",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/f2b7f80c-abb4-4204-839f-eb9a4de6dbab",
+    "name": "Robert Bierman",
+    "party": "Democratic-Farmer-Labor",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "56A",
+     "division_id": "ocd-division/country:us/state:mn/sldl:56a"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "8198fe0b-e564-4d78-87a6-d245484551cb",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Introduction and first reading, referred to Health Finance and Policy",
+   "date": "2026-03-18",
+   "classification": [
+    "introduction",
+    "referral-committee"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "fbc81e34-2b7c-4bdd-8085-3c73a7c5c624",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Committee report, to adopt as amended and re-refer to Ways and Means",
+   "date": "2026-04-20",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "c319777e-53b8-428b-8725-c264620620e6",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Committee report, to adopt as amended",
+   "date": "2026-05-04",
+   "classification": [
+    "committee-passage"
+   ],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "94195acb-e8da-41fd-8ffd-066e2f622b94",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Second reading",
+   "date": "2026-05-04",
+   "classification": [
+    "reading-2"
+   ],
+   "order": 3,
+   "related_entities": []
+  },
+  {
+   "id": "1f57c7b3-b5fc-4bfa-81e1-444b9982cff8",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Referred to Chief Clerk for comparison with SF4612",
+   "date": "2026-05-04",
+   "classification": [
+    "referral-committee"
+   ],
+   "order": 4,
+   "related_entities": []
+  },
+  {
+   "id": "1d9677d9-17e1-4d45-9b3d-78359d89473b",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "Bills not identical, SF substituted on General Register",
+   "date": "2026-05-05",
+   "classification": [],
+   "order": 5,
+   "related_entities": []
+  },
+  {
+   "id": "901a18f9-d90d-485d-b060-5aee6b74202b",
+   "organization": {
+    "id": "ocd-organization/e91db6f8-2232-49cd-91af-fdb5adb4ac3b",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "HF indefinitely postponed",
+   "date": "2026-05-05",
+   "classification": [],
+   "order": 6,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4466?body=House",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "77689f0e-da55-4e8b-9935-07182a25628c",
+   "note": "Introduction",
+   "date": "2026-03-18",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4466/versions/0/",
+     "media_type": "text/html"
+    }
+   ]
+  },
+  {
+   "id": "661a4877-8638-4004-80ea-b702d3ad297c",
+   "note": "1st Engrossment",
+   "date": "2026-04-20",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4466/versions/1/",
+     "media_type": "text/html"
+    }
+   ]
+  },
+  {
+   "id": "4872581b-87e7-4a99-9669-e0691d7ffe80",
+   "note": "2nd Engrossment",
+   "date": "2026-05-04",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4466/versions/2/",
+     "media_type": "text/html"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

@@ -48,9 +48,10 @@ it, it is added to the laws table, and the bill's row links to the law.
    sentence about what it would do are added once it has been read. Claude, Anthropic's AI model,
    does the reading, and what it adds is kept apart from what the record holds, in `read/`.
 6. **A site that refuses is left alone.** The tools ask each legislature's site slowly, one page
-   at a time. If a site answers that it does not allow this, the tools stop asking it and do not
-   look for a way round. Its bills are then listed only where the title or summary names the
-   program.
+   at a time. If a site answers that it does not allow this, the tools stop asking it for the
+   rest of the run and do not look for a way round; a bill text it refused is asked for again
+   after 14 days. Its bills are listed meanwhile only where the title or summary names the
+   program. A request that gets no answer, or a server error, is tried up to three times.
 
 ## The columns
 
@@ -69,7 +70,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `names_program_in` | Where it names 340B: `title`, `summary`, `text`, or `earlier text` |
 | `text_mentions` | How many times the newest text names the program |
 | `quote` | The first passage of the text that names the program |
-| `introduced_date` | The day it was introduced |
+| `introduced_date` | The day it was introduced, in the state's own time. Where a legislature records a bill before its chamber introduces it (Hawaii's "Pending introduction", Montana's drafting steps, Utah's numbering), this is the day the chamber introduced it; where the record marks no introduction, it is the chamber's first step, which for a Missouri bill is the day it was prefiled |
 | `sponsor` | Who introduced it, as printed |
 | `cosponsors` | How many cosponsors |
 | `committees` | The committees it was sent to |
@@ -82,33 +83,41 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `bill_url` | The legislature's own page for the bill |
 | `text_version`, `text_date`, `text_url` | The newest text read, and where it is |
 | `status_updated` | When the official record last changed |
-| `retrieved` | The day the files were fetched |
+| `retrieved` | The day the files were fetched, in US Eastern time |
 
 Stages, in order: Introduced, Reported by committee, Passed the House / Passed the Senate, Passed
 both chambers, Sent to the President (or Governor), Vetoed, Did not pass, Became law.
 
-`Did not pass` means the bill is over: it died, and it did not become law. The official record of
-steps has no word for this, so Claude sets it after reading. `read/outcomes.csv` holds one row for each such
+`Did not pass` means the bill is over: it died, and it did not become law. `tools/state.py` sets it
+from the record, dated by the step that ended the bill, when that step is followed by nothing but the
+session's end and either the record classifies it as `failure` and nothing else, or the record does
+not classify it and its own words say the bill failed a vote to be introduced, died in a committee or
+in conference, or was withdrawn by its author. Other failed steps (a committee's vote, an amendment,
+an unfavorable report, or a failed step that later steps follow) do not end the bill.
+Where the record has no such step, Claude sets it after reading. `read/outcomes.csv` holds one row for each such
 bill: `bill_id`, `outcome`, `day`, `official_words`, `source_url` and `read_on`. The outcome is read on the
-legislature's own page, and the page's words go into the row. The build sets the bill's `stage` to the
-outcome and its `stage_date` to that day, and leaves the rest of the row, including the latest
-step, as the official record has it. The build stops, with a plain message, if a row names a bill
+legislature's own page, and the page's words go into the row. The row also says how far the bill
+got before it died (`reached`, one of the stages above), with the page's words for those steps
+(`reached_words`), kept with the outcome; the tables do not carry it yet. The build sets the
+bill's `stage` to the outcome and its `stage_date` to that day, and leaves the rest of the row,
+including the latest step, as the official record has it. The build stops, with a plain message, if a row names a bill
 that is not in the table, names a bill that became law, or leaves a field empty. The same file is
 applied again on every refresh. The first row is Colorado SB 25-124, which the legislature's page
 shows as lost: the two chambers passed different versions and the Senate adhered to its own.
+It reached `Passed both chambers`.
 
 ## What works today
 
 Every tool is run from this folder. `raw/` holds what was fetched and is not part of the table.
 
-**Congress.** `tools/fetch_federal.sh` fetches the official bulk files from GovInfo (the
+**Congress.** `tools/fetch_federal.py` fetches the official bulk files from GovInfo (the
 Government Publishing Office; no key needed): a status file for every bill and the text of every
 version. `tools/federal.py` reads them and writes `federal-bills.csv`.
 
 On 15 November 2026 it read 19,962 bills of the 119th Congress and listed 42 that name the
 program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
 
-    sh tools/fetch_federal.sh
+    python3 -I tools/fetch_federal.py raw/govinfo
     python3 -I tools/federal.py raw/govinfo federal-bills.csv
 
 **The states.** Three steps.
@@ -118,12 +127,31 @@ program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
    file outside this folder and is never written here.
 2. `tools/fetch_state_texts.py` then fetches each bill's newest text from the legislature's own
    site and checks that the text names the program. It keeps the page as it came (`.src`) and its
-   plain words (`.txt`). Run it again at any time: it skips what is settled. `--again` fetches
+   plain words (`.txt`). Illinois's site refuses programs and points them to its public file
+   repository (ftp.ilga.gov), so its texts are fetched there. Run it again at any time: it skips what is settled. `--again` fetches
    everything afresh; `--reread` reads the kept pages again without fetching.
 3. `tools/state.py` writes `state-bills.csv`, and `state-bills-not-listed.csv` for the bills that
    were found but are not listed, each with the reason.
 
-On 15 November 2026 the finder returned 236 state bills; 220 are listed, in 43 states.
+On 15 November 2026 the finder returned 236 state bills; 220 are listed, in 43 states. On 3 December
+2026, with each carried-over bill listed once, resolutions, amendments and drafting requests left out,
+and two laws added from `known-bills.csv`, 206 state bills are listed, in 42 states.
+
+**Bills the search does not return.** The search misses a bill entered before its start day
+(Indiana enters bills in December for the next year's session) and a bill whose text it does not
+hold (Virginia's texts, some of Oregon's). Where a reader finds such a bill, for example in the
+ClinX laws table, it goes in `known-bills.csv` (`jurisdiction`, `session`, `bill`, `why`), and
+`tools/find_state.py` asks Open States for it by its number. It is then checked and listed like any other.
+
+**A bill carried over.** Hawaii's and Oklahoma's legislatures sit for two years, and a bill not
+finished in the first year is carried into the second. The finder returns it once for each year.
+Where two rows have the same place, number and title and their records start with the same step,
+`tools/state.py` lists the bill once: the row whose record holds the most steps, or on a tie
+the year it was filed in. The other row is written to `state-bills-not-listed.csv` with the name
+of the row kept.
+
+**A veto overridden.** When both chambers vote to override the governor's veto, the bill becomes
+law on the day of the second vote, even where the record has no step called "became law".
 
 **Which version is read.** A legislature links several papers for one bill: the bill as
 introduced, substitutes, engrossed and enrolled copies, the act or chapter it became, and
@@ -134,7 +162,8 @@ that it can open. Where only an older paper, or an amendment, names 340B and the
 does not, the table says `earlier text` and names the paper that was read.
 
 **Things that are not bills.** `not-bills.csv` lists what the finder returns that is not a
-bill, such as a committee report filed under a bill number, with the reason. They are left out.
+bill, with the reason: a committee report filed under a bill number, a resolution (which cannot
+become law), an amendment offered to another bill, a request for a bill to be drafted. They are left out.
 
     python3 -I tools/find_state.py raw/openstates 2025-01-01
     python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
@@ -143,15 +172,22 @@ bill, such as a committee report filed under a bill number, with the reason. The
 **Read with Claude.** `read/federal.csv` and `read/state.csv` hold, for each bill that has been
 read, its role (`main`, `part` or `mention`), its kinds and one plain sentence on what it does
 about 340B. Each row was written with Claude. Each state bill was read from the passages that
-name 340B in the version the table names, and a second Claude reader checked every row against
-the same passages. A law is written in the present tense and a bill as what it would do. A row
-drawn from an amendment says so.
+name 340B in the version the table names. Each row's `text_read` and `stage_read` give the text
+and the stage it was read at. For each state bill that has been read, `state-texts-index.json`
+keeps a passage that names the program in the text last fetched, which may be newer than the
+one read. A law is written in the present tense and a bill as what it would do. A row drawn
+from an amendment says so.
 
 **One table.** `tools/build.py` joins Congress, the states and what has been read into
 `data/bills.csv` and `data/340b-bills.json`, and stops if a date, a link or a session's end is not
 in the expected form.
 
     python3 -I tools/build.py
+
+The tests in `tests/` check these rules and the tables they build, some of them on real answers
+kept in `tests/raw/` (its README says what each is); the refresh runs them after the build.
+
+    python3 -I -m unittest discover -s tests
 
 ## Federal notices
 
@@ -258,7 +294,8 @@ It is built to be run every day without leaning on anyone's site:
   legislature has posted a newer version. On a quiet day no legislature's site is asked at all.
   The Federal Register is asked for its list once a day, and for a document's text only the
   first time the document appears.
-- **A site that refused the text check is not asked again** because a link changed.
+- **A site that refused the text check is not asked again** because a link changed, only after
+  14 days.
 - **A hearing stays on the calendar after its day.** Open States is asked for the last thirty
   days of hearings; an older one is carried over from the table, unless it was called off or
   its bill is no longer listed.
@@ -288,13 +325,53 @@ the text and the stage a bill had on the day Claude read it.
 has three parts, each with only the permission it needs. The first fetches and checks, and can
 read this repository but not change it. The second commits the new tables, and runs only when the
 repository variable `RECORD_ENABLED` is set to `true`; until then a run changes nothing, and its
-report and tables can be read on the run's own page. The third opens an issue when a run fails.
+report and tables can be read on the run's own page. The third keeps one issue, "Daily refresh
+failed": a run that fails or is stopped opens it, or adds to it if it is open, and the next run
+that passes closes it (`tools/alert.sh`).
 The Open States key is a repository secret named `OPENSTATES_KEY`. It is handed to the step that
 asks Open States, and to a small first step that only looks whether it is set, and is never
 printed. A run without the key says so and stops, fetching nothing and reporting no failure.
 
+**Checks.** `.github/workflows/checks.yml` runs on every pull request, with no key and no outside
+site: every Python file compiles, `tools/build.py` makes exactly the tables committed in `data/`,
+the tests pass, and `tools/changes.py` finds nothing lost against the base branch's tables.
+
 The first whole run on one machine, on 15 November 2026, took eleven minutes and found nothing
 changed since that morning.
+
+## Checked against the states' own pages
+
+The tests above compare the tables with themselves. `tools/official_check.py` compares them with
+the legislatures' own pages. Each day it reads up to twelve state bills' pages, at most two from one
+site, so that every bill it can read comes round within two weeks. On each page it finds the list
+of actions with its own reading, without the rules in `tools/state.py`, and asks: is
+the newest action the table's latest action? Do its words say the bill ended (died, indefinitely
+postponed, vetoed...) or became law, and does the table's stage say the same? Are the table's
+introduced date and stage date among the page's actions, and if the table says the bill became law
+or was vetoed, does an action say so? A newer action posted in the last few days is not held
+against the table.
+
+    python3 -I tools/official_check.py                        # today's bills
+    python3 -I tools/official_check.py --bills mn-20252026-hf4466
+
+Each bill agrees, differs, or could not be told (with the reason, never counted as agreeing).
+It reads 14 states' sites: Colorado, Florida, Illinois, Iowa, Kansas, Kentucky, Massachusetts,
+Michigan, Minnesota, New Hampshire, North Carolina, Pennsylvania, West Virginia and Wisconsin. Kansas
+shows its list of actions only in a browser, so there only the bill's status (died, law, or
+neither) is compared with the stage, and the dates are not checked. Illinois asks programs to use its
+public file repository (ftp.ilga.gov, copied from its site every night), so its bills are read there.
+The other states are not checked. Some refuse readers like this one or ask robots to stay away, some show their
+actions only in a browser or a PDF, and some print dates without the year. The list is at the
+top of the script and at the end of every report.
+
+Two kinds of error it cannot see: a bill that ended only because its session closed, where the page
+names no end, and wording it does not know (Massachusetts sends a bill to a study order).
+
+`.github/workflows/official-check.yml` runs it every day and keeps one issue, "Official records
+differ from the table". A difference opens it, or adds the day's report to it. The bills it lists
+are read again every day, so it closes only when the page and the table agree. A day when fewer
+than half the pages could be read, or the check did not run, is added to it as well. While a
+difference stands, the run ends failed.
 
 ## How a bill's text is read
 
@@ -318,13 +395,13 @@ A legislature's page is made for people, not for programs, so a few plain rules 
   chamber. These are blank.
 - For state bills: the stage and the session's end come from Open States' reading of the official
   record of steps. The latest step is in the legislature's own words.
-- Five state bills have not been read, so they carry no role, kinds or plain sentence: their
+- Four state bills have not been read, so they carry no role, kinds or plain sentence: their
   text could not be opened (California's site, a page drawn by a script) or does not show
   enough to say what the bill does about 340B.
 - Hearings in Congress are not on the calendar yet.
 - California's site does not allow the text check, so its bill is listed from its title and
   summary only.
-- Hawaii carries a bill over from one year to the next, so such a bill appears under both.
+- Hawaii and Oklahoma carry a bill over from one year to the next; such a bill is listed once (see "A bill carried over").
 - A few passages keep what the page prints between lines, such as a page footer.
 
 ## What is not built yet

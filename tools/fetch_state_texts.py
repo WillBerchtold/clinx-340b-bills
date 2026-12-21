@@ -9,8 +9,10 @@ and what it found, is written to raw/state-texts/index.json; a bill already chec
 again until the legislature posts a newer version of it.
 
 It is polite: one request at a time, a pause between requests to the same site, and if a site
-refuses (for example with a 403), the tool stops asking that site and says so. It never tries
-another way in.
+refuses (for example with a 403), the tool stops asking that site for the rest of the run and says
+so. It never tries another way in. Illinois asks programs to read its public file repository in place
+of its site, so its texts are fetched there (see text_address). A bill whose text a site refused is
+asked for again after ASK_AGAIN_AFTER days; a reading already made is never lost to a refusal.
 
 Run it:  python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
 Add --again to fetch every bill again (a bill already checked is otherwise left alone).
@@ -26,7 +28,13 @@ import subprocess
 import sys
 import time
 import urllib.parse
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).parent))
+import web  # noqa: E402
+from federal import eastern_today  # noqa: E402
 
 # The program by name ("340B", "340b") or by its section of federal law ("42 U.S.C. 256b", "U.S.C. § 256b").
 NAMES_PROGRAM = re.compile(r"(?<![0-9A-Za-z])340\s?-?[Bb](?![0-9A-Za-z])|U\.?\s?S\.?\s?C\.?\s?(?:§+\s?|[Ss]ec(?:tion|\.)\s?)?256b(?![0-9A-Za-z])")
@@ -34,13 +42,86 @@ TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S | re.I)
 SPACE = re.compile(r"\s+")
 WEB = {"text/html", "text/xml"}
 PAUSE = 2.5
-# The name every fetch tool here gives: who is asking, and where to read about it.
-AGENT = "ClinX Open Data Reader (+https://clinx.org/methods/)"
+ASK_AGAIN_AFTER = 14  # days before a bill whose text a site refused is asked for again
 
 
 def web_address(url: str) -> str:
     """Return a link as a web address. Some legislatures put spaces in their links; they are written %20."""
     return urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")
+
+
+REPOSITORY = "ftp.ilga.gov"
+PAUSES = {REPOSITORY: 10.0}  # seconds between requests where a site's robots.txt asks for more than PAUSE
+
+
+def text_address(url: str) -> str:
+    """Return where to fetch a text: the link itself, except for Illinois.
+
+    The Illinois legislature's site refuses programs and asks them to use its public file repository,
+    copied from the site every night. The document has the same name there. Only the fetching changes:
+    the link kept for people to open stays the one on the legislature's site.
+    """
+    parts = urllib.parse.urlparse(url)
+    name = urllib.parse.parse_qs(parts.query).get("DocName", [""])[0]
+    document = re.fullmatch(r"(\d{2,3})00([A-Z]+)\d{4}[a-z0-9]*", name)
+    if parts.netloc.removeprefix("www.") == "ilga.gov" and document:
+        return f"https://{REPOSITORY}/Legislation/{document[1]}/{document[2]}/{name}.htm"
+    return web_address(url)
+
+
+def found_pages(found_dir: Path) -> list[Path]:
+    """Return the finder's saved answers: the phrase search's pages, then the bills fetched by number (known-bills.csv)."""
+    return sorted(found_dir.glob("phrase*-page*.json")) + sorted(found_dir.glob("known-page*.json"))
+
+
+# Each state's time zone: the zone of its capital, where its legislature sits. Kentucky, Nevada, Oregon and
+# the other states with two zones take their capital's (Kentucky: Eastern, Nevada and Oregon: Pacific,
+# Idaho: Mountain, the Dakotas, Kansas, Nebraska and Tennessee: Central, Florida, Indiana and Michigan:
+# Eastern, Texas: Central).
+ZONES = {
+    "al": "America/Chicago", "ak": "America/Juneau", "az": "America/Phoenix", "ar": "America/Chicago",
+    "ca": "America/Los_Angeles", "co": "America/Denver", "ct": "America/New_York", "de": "America/New_York",
+    "fl": "America/New_York", "ga": "America/New_York", "hi": "Pacific/Honolulu", "id": "America/Boise",
+    "il": "America/Chicago", "in": "America/Indiana/Indianapolis", "ia": "America/Chicago", "ks": "America/Chicago",
+    "ky": "America/New_York", "la": "America/Chicago", "me": "America/New_York", "md": "America/New_York",
+    "ma": "America/New_York", "mi": "America/Detroit", "mn": "America/Chicago", "ms": "America/Chicago",
+    "mo": "America/Chicago", "mt": "America/Denver", "ne": "America/Chicago", "nv": "America/Los_Angeles",
+    "nh": "America/New_York", "nj": "America/New_York", "nm": "America/Denver", "ny": "America/New_York",
+    "nc": "America/New_York", "nd": "America/Chicago", "oh": "America/New_York", "ok": "America/Chicago",
+    "or": "America/Los_Angeles", "pa": "America/New_York", "ri": "America/New_York", "sc": "America/New_York",
+    "sd": "America/Chicago", "tn": "America/Chicago", "tx": "America/Chicago", "ut": "America/Denver",
+    "vt": "America/New_York", "va": "America/New_York", "wa": "America/Los_Angeles", "wv": "America/New_York",
+    "wi": "America/Chicago", "wy": "America/Denver",
+}
+
+
+def local_day(stamp: str, state: str) -> str:
+    """Return the day a step happened in the state's own time.
+
+    Open States gives some legislatures' steps as a moment in UTC ("2026-02-12T00:49:00+00:00"); cut to
+    its first ten characters, a step taken in the evening would land on the next day. A day given
+    without a time is the state's own day and is kept as it is.
+    """
+    moment = datetime.fromisoformat(stamp) if len(stamp) > 10 else None
+    if moment is None or moment.tzinfo is None:
+        return stamp[:10]
+    return moment.astimezone(ZoneInfo(ZONES[state])).date().isoformat()
+
+
+def state_bills(found_dir: Path):
+    """Yield each state bill the finder saved, with every step's date (and its first and latest step's) as a local day."""
+    for page in found_pages(found_dir):
+        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
+            if bill["jurisdiction"]["classification"] != "state":
+                continue
+            state = bill["jurisdiction"]["id"].split("state:")[1][:2]
+            for action in bill.get("actions") or []:
+                if action.get("date"):
+                    action["date"] = local_day(action["date"], state)
+            for key in ("first_action_date", "latest_action_date"):
+                if bill.get(key):
+                    bill[key] = local_day(bill[key], state)
+            yield bill
 
 
 def bill_id(bill: dict) -> str:
@@ -237,12 +318,20 @@ def moved(entry: dict, newest: str) -> bool:
     """Has the legislature posted a newer version than the one last asked for?
 
     Only for a bill whose text was read: a site that refused is not asked again because a link changed.
-    The link last asked for is kept even when it could not be fetched, so it is asked for once, not daily.
+    The link last asked for is kept even when it could not be fetched, so it is asked for once, not daily
+    (except a newest version Illinois's repository did not give: that is asked for daily until it does).
     """
     if entry["result"] not in ("named", "not named") or not newest:
         return False
     tried = entry.get("tried") or [{}]
     return entry.get("asked_newest", tried[0].get("url")) != newest
+
+
+def refused_lately(entry: dict, today: str) -> bool:
+    """Did a site refuse this bill's text less than ASK_AGAIN_AFTER days ago? A refusal with no day is not recent."""
+    if entry["result"] != "site refused" or not entry.get("refused_on"):
+        return False
+    return (date.fromisoformat(today) - date.fromisoformat(entry["refused_on"])).days < ASK_AGAIN_AFTER
 
 
 def main() -> None:
@@ -252,10 +341,8 @@ def main() -> None:
     index_file = out / "index.json"
     index: dict[str, dict] = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else {}
     bills: dict[str, dict] = {}
-    for page in sorted(found_dir.glob("phrase*-page*.json")):
-        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
-            if bill["jurisdiction"]["classification"] == "state":
-                bills[bill_id(bill)] = bill
+    for bill in state_bills(found_dir):
+        bills[bill_id(bill)] = bill
     if "--reread" in sys.argv[3:]:
         # Read every saved page again without fetching it, for example after a change to how a page is read.
         changed = 0
@@ -274,6 +361,7 @@ def main() -> None:
         index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
         print(f"{changed} saved texts read differently")
         return
+    today = eastern_today()
     last: dict[str, float] = {}
     refused: dict[str, str] = {}
     for name in sorted(bills):
@@ -281,34 +369,35 @@ def main() -> None:
         garbled = saved.exists() and "\ufffd" in saved.read_text(encoding="utf-8")  # read in the wrong alphabet: fetch again
         links = links_of(bills[name])
         newest = links[0][2] if links else ""
-        if name in index and index[name]["result"] in ("named", "not named", "site refused") and not garbled and not again and not moved(index[name], newest):
+        if name in index and (index[name]["result"] in ("named", "not named") or refused_lately(index[name], today)) and not garbled and not again and not moved(index[name], newest):
             continue
         tried = []
+        asked = newest
         entry: dict = {"result": "no text to read", "tried": tried}
         for note, day, url in links:
-            host = urllib.parse.urlparse(url).netloc
+            address = text_address(url)
+            host = urllib.parse.urlparse(address).netloc
             if host in refused:
-                entry = {"result": "site refused", "tried": tried, "why": refused[host]}
+                entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
-            wait = PAUSE - (time.time() - last.get(host, 0.0))
+            wait = PAUSES.get(host, PAUSE) - (time.time() - last.get(host, 0.0))
             if wait > 0:
                 time.sleep(wait)
+            # The waits between tries inside web.get are no shorter than these, so the pause holds between tries too.
+            code, words = web.get(address, out / "scratch.bin", limit=60)
             last[host] = time.time()
-            address = web_address(url)
-            # curl uses this Mac's own list of trusted certificates, which Python's does not always match.
-            got = subprocess.run(
-                ["curl", "-sS", "-L", "--max-time", "60", "-A", AGENT, "-o", str(out / "scratch.bin"), "-w", "%{http_code}", address],
-                capture_output=True, text=True, check=False,
-            )
-            code = int(got.stdout.strip() or 0) if got.stdout.strip().isdigit() else 0
-            if code in (401, 403, 429):
+            if code in web.REFUSED:
                 tried.append({"url": url, "answer": code})
                 refused[host] = f"answered {code}"
-                entry = {"result": "site refused", "tried": tried, "why": refused[host]}
+                entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
-            if got.returncode != 0 or code != 200:
-                tried.append({"url": url, "answer": code or got.stderr.strip()[:80]})
+            if code != 200:
+                tried.append({"url": url, "answer": code or words[:80]})
+                if host == REPOSITORY and url == newest:
+                    asked = ""  # perhaps not copied there yet, or no answer today: ask for it again tomorrow
                 entry = {"result": "could not fetch", "tried": tried}
+                if not asked and name in index and index[name]["result"] in ("named", "not named"):
+                    break  # the reading already held stands until then; an older version never takes its place
                 continue
             data = (out / "scratch.bin").read_bytes()
             (out / "scratch.bin").unlink()
@@ -335,10 +424,10 @@ def main() -> None:
                 break
         if name in index and index[name]["result"] in ("named", "not named") and entry["result"] not in ("named", "not named"):
             print(f"{name}: {entry['result']} this time; the earlier reading is kept", flush=True)
-            index[name]["asked_newest"] = newest  # so the same link is not asked for again every day
+            index[name]["asked_newest"] = asked  # so the same link is not asked for again every day
             index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
             continue
-        entry["asked_newest"] = newest
+        entry["asked_newest"] = asked
         index[name] = entry
         index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
         print(f"{name}: {entry['result']}", flush=True)

@@ -1,0 +1,165 @@
+{
+ "id": "ocd-bill/be687aec-d413-43dc-a616-1e6a7f3f9450",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ar/government",
+  "name": "Arkansas",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 86",
+ "title": "TO AMEND THE PROHIBITION ON NONPROFIT, TAX EXEMPT, OR GOVERNMENTALLY FUNDED HOSPITALS FROM HOLDING A LICENSED PHARMACY PERMIT FOR THE SALE AT RETAIL OF DRUGS.",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {},
+ "created_at": "2025-01-21T23:30:53.382268+00:00",
+ "updated_at": "2025-05-06T06:43:26.366568+00:00",
+ "openstates_url": "https://openstates.org/ar/bills/2025/SB86/",
+ "first_action_date": "2025-01-21T19:51:08+00:00",
+ "latest_action_date": "2025-05-05T20:18:24+00:00",
+ "latest_action_description": "Sine Die adjournment",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "c08a5614-a1bb-4683-a79c-b392be4cfe9b",
+   "name": "J. Boyd",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/fb2fcf8c-ed42-46f0-b473-4940692f8e40",
+    "name": "Justin Boyd",
+    "party": "Republican",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "27",
+     "division_id": "ocd-division/country:us/state:ar/sldu:27"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "4e30c55c-1a3b-4952-bbea-79475ed8f780",
+   "name": "Bentley",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/7e778aa7-3d02-4d6c-9373-42470990fdea",
+    "name": "Mary Bentley",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "54",
+     "division_id": "ocd-division/country:us/state:ar/sldl:54"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "72fb2a56-09c7-467f-8678-24fbcb2a56a3",
+   "organization": {
+    "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Filed",
+   "date": "2025-01-21T19:51:08+00:00",
+   "classification": [
+    "introduction"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "c1b5301b-61fe-49e4-8a06-31db90908496",
+   "organization": {
+    "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Read first time, rules suspended, read second time, referred to PUBLIC HEALTH, WELFARE AND LABOR COMMITTEE - SENATE",
+   "date": "2025-01-21T21:05:28+00:00",
+   "classification": [
+    "reading-1",
+    "referral-committee"
+   ],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "ae3811dd-2988-47da-9634-b039455bf8a5",
+   "organization": {
+    "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Withdrawn from Committee and placed on calendar.",
+   "date": "2025-01-30T14:00:12+00:00",
+   "classification": [],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "59adfd74-7278-4465-8580-055c2e126b21",
+   "organization": {
+    "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Withdrawn by author.",
+   "date": "2025-01-30T14:00:36+00:00",
+   "classification": [],
+   "order": 3,
+   "related_entities": []
+  },
+  {
+   "id": "2e7ce87e-7ef1-4e72-a7c6-f68b46699b0a",
+   "organization": {
+    "id": "ocd-organization/f80b9e71-0c25-4b8b-a87d-7266a3f84313",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Sine Die adjournment",
+   "date": "2025-05-05T20:18:24+00:00",
+   "classification": [],
+   "order": 4,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.arkleg.state.ar.us/Bills/FTPDocument/?path=%2fSessionInformation%2LegislativeMeasures.txt",
+   "note": ""
+  },
+  {
+   "url": "https://www.arkleg.state.ar.us/assembly/2025/2025R/Pages/BillInformation.aspx?measureno=SB86",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "ba2323f3-74b4-458e-a880-5eeee76685d5",
+   "note": "SB 86",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://www.arkleg.state.ar.us/assembly/2025/2025R/Bills/SB86.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

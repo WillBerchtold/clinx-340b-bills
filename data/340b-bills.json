@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-12-02",
+ "retrieved": "2026-12-21",
  "roles": [
   {
    "role": "main",
@@ -59,7 +59,7 @@
    "text_date": "",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/html/BILLS-119hr1enr.htm",
    "status_updated": "2026-05-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr44",
@@ -97,7 +97,7 @@
    "text_date": "2025-01-03",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr44ih/html/BILLS-119hr44ih.htm",
    "status_updated": "2026-04-14",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr950",
@@ -133,7 +133,7 @@
    "text_date": "2025-02-04",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr950ih/html/BILLS-119hr950ih.htm",
    "status_updated": "2026-02-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr1195",
@@ -167,7 +167,7 @@
    "text_date": "2025-02-11",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1195ih/html/BILLS-119hr1195ih.htm",
    "status_updated": "2025-12-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr1768",
@@ -203,8 +203,8 @@
    "text_version": "Introduced in House",
    "text_date": "2025-03-03",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1768ih/html/BILLS-119hr1768ih.htm",
-   "status_updated": "2026-10-19",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-18",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr2197",
@@ -241,7 +241,7 @@
    "text_date": "2025-03-18",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2197ih/html/BILLS-119hr2197ih.htm",
    "status_updated": "2025-10-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr2542",
@@ -275,7 +275,7 @@
    "text_date": "2025-04-01",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2542ih/html/BILLS-119hr2542ih.htm",
    "status_updated": "2026-05-04",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr2554",
@@ -309,7 +309,7 @@
    "text_date": "2025-04-01",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2554ih/html/BILLS-119hr2554ih.htm",
    "status_updated": "2026-01-10",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr3222",
@@ -345,7 +345,7 @@
    "text_date": "2025-05-06",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3222ih/html/BILLS-119hr3222ih.htm",
    "status_updated": "2025-05-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr3527",
@@ -379,7 +379,7 @@
    "text_date": "2025-05-21",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3527ih/html/BILLS-119hr3527ih.htm",
    "status_updated": "2026-09-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr4317",
@@ -416,7 +416,7 @@
    "text_date": "2025-07-10",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4317ih/html/BILLS-119hr4317ih.htm",
    "status_updated": "2026-09-29",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr4581",
@@ -453,7 +453,7 @@
    "text_date": "2025-07-22",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4581ih/html/BILLS-119hr4581ih.htm",
    "status_updated": "2026-09-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr5256",
@@ -494,7 +494,7 @@
    "text_date": "2025-09-10",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5256ih/html/BILLS-119hr5256ih.htm",
    "status_updated": "2025-09-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr6166",
@@ -528,7 +528,7 @@
    "text_date": "2025-11-20",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6166ih/html/BILLS-119hr6166ih.htm",
    "status_updated": "2026-11-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr6501",
@@ -564,7 +564,7 @@
    "text_date": "2025-12-09",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6501ih/html/BILLS-119hr6501ih.htm",
    "status_updated": "2026-01-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr6575",
@@ -600,7 +600,7 @@
    "text_date": "2025-12-10",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6575ih/html/BILLS-119hr6575ih.htm",
    "status_updated": "2026-04-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr7148",
@@ -636,7 +636,7 @@
    "text_date": "",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/uslm/BILLS-119hr7148enr.htm",
    "status_updated": "2026-11-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr7391",
@@ -673,7 +673,7 @@
    "text_date": "2026-02-05",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7391ih/html/BILLS-119hr7391ih.htm",
    "status_updated": "2026-09-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr7871",
@@ -707,7 +707,7 @@
    "text_date": "2026-03-09",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7871ih/html/BILLS-119hr7871ih.htm",
    "status_updated": "2026-11-12",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr8840",
@@ -743,7 +743,7 @@
    "text_date": "2026-05-14",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8840ih/html/BILLS-119hr8840ih.htm",
    "status_updated": "2026-09-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr9504",
@@ -779,7 +779,7 @@
    "text_date": "2026-06-29",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9504ih/html/BILLS-119hr9504ih.htm",
    "status_updated": "2026-10-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr9599",
@@ -806,7 +806,7 @@
    "quote": "… determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned A BILL To strengthen the 340B drug discount program. 1. Short title; table of contents (a) Short title This Act may be cited as the Strengthening the Exercise of Controls and Upgrading Requirements …",
    "introduced_date": "2026-07-06",
    "sponsor": "Rep. Peters, Scott H. [D-CA-50]",
-   "cosponsors": 8,
+   "cosponsors": 10,
    "committees": "House Education and Workforce Committee; House Ways and Means Committee; House Energy and Commerce Committee",
    "stage": "Introduced",
    "stage_date": "2026-07-06",
@@ -819,8 +819,8 @@
    "text_version": "Introduced in House",
    "text_date": "2026-07-06",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9599ih/html/BILLS-119hr9599ih.htm",
-   "status_updated": "2026-10-06",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-16",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr9682",
@@ -842,7 +842,7 @@
    "quote": "… Health care providers, pharmacies, and sites of dispensing shall not utilize any other Federal drug discount program, including the drug discount program under section 340B of the Public Health Service Act ( 42 U.S.C. 256b ), with respect to hepatitis C treatments obtained through the program. (ii) Enforcement To ensure compliance with …",
    "introduced_date": "2026-07-14",
    "sponsor": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
-   "cosponsors": 6,
+   "cosponsors": 8,
    "committees": "House Ways and Means Committee; House Natural Resources Committee; House Judiciary Committee; House Energy and Commerce Committee",
    "stage": "Introduced",
    "stage_date": "2026-07-14",
@@ -855,8 +855,8 @@
    "text_version": "Introduced in House",
    "text_date": "2026-07-14",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9682ih/html/BILLS-119hr9682ih.htm",
-   "status_updated": "2026-10-06",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-02",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr9877",
@@ -889,8 +889,8 @@
    "text_version": "Introduced in House",
    "text_date": "2026-07-22",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9877ih/html/BILLS-119hr9877ih.htm",
-   "status_updated": "2026-11-06",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-18",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr10134",
@@ -927,7 +927,7 @@
    "text_date": "2026-08-20",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10134ih/html/BILLS-119hr10134ih.htm",
    "status_updated": "2026-08-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr10770",
@@ -951,7 +951,7 @@
    "quote": "… which was referred to the Committee on Energy and Commerce A BILL To amend title III of the Public Health Service Act to temporarily limit the use of rebates under the 340B Program. 1. Short title This Act may be cited as the 340B Rebate Model Delay Act . 2. Limiting use of rebates under the 340B Program (a) In general Section 340B(a) of …",
    "introduced_date": "2026-10-09",
    "sponsor": "Rep. Bresnahan, Robert P. [R-PA-8]",
-   "cosponsors": 34,
+   "cosponsors": 55,
    "committees": "House Energy and Commerce Committee",
    "stage": "Introduced",
    "stage_date": "2026-10-09",
@@ -964,8 +964,8 @@
    "text_version": "Introduced in House",
    "text_date": "2026-10-09",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10770ih/html/BILLS-119hr10770ih.htm",
-   "status_updated": "2026-11-13",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-17",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr10919",
@@ -988,7 +988,7 @@
    "quote": "… on Energy and Commerce A BILL To amend title III of the Public Health Service Act to ensure that certain safety net providers are not required to pay more than the 340B ceiling price for covered outpatient drugs at the time of purchase. 1. Short title This Act may be cited as the Safety Net Provider Drug Pricing Protection Act . 2. …",
    "introduced_date": "2026-10-29",
    "sponsor": "Rep. Bergman, Jack [R-MI-1]",
-   "cosponsors": 13,
+   "cosponsors": 14,
    "committees": "House Energy and Commerce Committee",
    "stage": "Introduced",
    "stage_date": "2026-10-29",
@@ -1001,8 +1001,8 @@
    "text_version": "Introduced in House",
    "text_date": "2026-10-29",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10919ih/html/BILLS-119hr10919ih.htm",
-   "status_updated": "2026-11-02",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-10",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-hr10937",
@@ -1039,7 +1039,41 @@
    "text_date": "2026-10-29",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr10937ih/html/BILLS-119hr10937ih.htm",
    "status_updated": "2026-11-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "us-119-hr11321",
+   "jurisdiction": "US",
+   "session": "119th Congress",
+   "session_end": "2027-01-03",
+   "bill": "H.R. 11321",
+   "title": "Health Care Extenders and Improvement Act",
+   "official_title": "To provide for the extension of certain health care provisions, and for other purposes.",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "text"
+   ],
+   "text_mentions": 1,
+   "quote": "… ingredient cost payment is made for a drug purchased by a covered entity (as defined in subsection (a)(5)(B)), and such drug was subject to an agreement under section 340B of the Public Health Service Act, the ingredient cost payment shall not exceed the applicable national average drug acquisition cost benchmark (as determined under …",
+   "introduced_date": "2026-12-10",
+   "sponsor": "Rep. Guthrie, Brett [R-KY-2]",
+   "cosponsors": 5,
+   "committees": "House Judiciary Committee; House Budget Committee; House Education and Workforce Committee; House Ways and Means Committee; House Energy and Commerce Committee",
+   "stage": "Introduced",
+   "stage_date": "2026-12-10",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-10",
+   "latest_action": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Budget, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://www.congress.gov/bill/119th-congress/house-bill/11321",
+   "text_version": "Introduced in House",
+   "text_date": "2026-12-10",
+   "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11321ih/html/BILLS-119hr11321ih.htm",
+   "status_updated": "2026-12-18",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s523",
@@ -1073,7 +1107,7 @@
    "text_date": "2025-02-11",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s523is/html/BILLS-119s523is.htm",
    "status_updated": "2025-12-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s882",
@@ -1109,7 +1143,7 @@
    "text_date": "2025-03-06",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s882is/html/BILLS-119s882is.htm",
    "status_updated": "2026-02-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s891",
@@ -1145,8 +1179,8 @@
    "text_version": "Introduced in Senate",
    "text_date": "2025-03-06",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s891is/html/BILLS-119s891is.htm",
-   "status_updated": "2026-08-12",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-18",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s927",
@@ -1183,7 +1217,7 @@
    "text_date": "2025-03-11",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s927is/html/BILLS-119s927is.htm",
    "status_updated": "2026-11-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s1186",
@@ -1217,7 +1251,7 @@
    "text_date": "2025-03-27",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s1186is/html/BILLS-119s1186is.htm",
    "status_updated": "2026-06-03",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s1637",
@@ -1251,7 +1285,7 @@
    "text_date": "2025-05-07",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s1637is/html/BILLS-119s1637is.htm",
    "status_updated": "2026-03-11",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s1910",
@@ -1285,7 +1319,7 @@
    "text_date": "2025-05-22",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s1910is/html/BILLS-119s1910is.htm",
    "status_updated": "2025-12-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s1941",
@@ -1321,7 +1355,7 @@
    "text_date": "2025-06-04",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s1941is/html/BILLS-119s1941is.htm",
    "status_updated": "2026-07-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s2372",
@@ -1358,7 +1392,7 @@
    "text_date": "2025-07-22",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s2372is/html/BILLS-119s2372is.htm",
    "status_updated": "2025-12-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s2793",
@@ -1392,7 +1426,7 @@
    "text_date": "2025-09-11",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s2793is/html/BILLS-119s2793is.htm",
    "status_updated": "2025-09-29",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s3345",
@@ -1429,7 +1463,7 @@
    "text_date": "2025-12-04",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s3345is/html/BILLS-119s3345is.htm",
    "status_updated": "2026-08-10",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s5066",
@@ -1462,8 +1496,8 @@
    "text_version": "Introduced in Senate",
    "text_date": "2026-07-22",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s5066is/html/BILLS-119s5066is.htm",
-   "status_updated": "2026-11-20",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-18",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s5244",
@@ -1504,7 +1538,7 @@
    "text_date": "2026-08-05",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s5244is/html/BILLS-119s5244is.htm",
    "status_updated": "2026-08-20",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "us-119-s5496",
@@ -1541,7 +1575,42 @@
    "text_date": "2026-09-24",
    "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s5496is/html/BILLS-119s5496is.htm",
    "status_updated": "2026-10-14",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "us-119-s5858",
+   "jurisdiction": "US",
+   "session": "119th Congress",
+   "session_end": "2027-01-03",
+   "bill": "S. 5858",
+   "title": "340B Rebate Model Delay Act",
+   "official_title": "A bill to amend the Public Health Service Act to temporarily limit the use of rebates under the 340B Program.",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "title",
+    "text"
+   ],
+   "text_mentions": 8,
+   "quote": "… and referred to the Committee on Health, Education, Labor, and Pensions A BILL To amend the Public Health Service Act to temporarily limit the use of rebates under the 340B Program. 1. Short title This Act may be cited as the 340B Rebate Model Delay Act . 2. Limiting use of rebates under the 340B Program (a) In general Section 340B(a) of …",
+   "introduced_date": "2026-12-03",
+   "sponsor": "Sen. Van Hollen, Chris [D-MD]",
+   "cosponsors": 3,
+   "committees": "Senate Health, Education, Labor, and Pensions Committee",
+   "stage": "Introduced",
+   "stage_date": "2026-12-03",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-03",
+   "latest_action": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions.",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://www.congress.gov/bill/119th-congress/senate-bill/5858",
+   "text_version": "Introduced in Senate",
+   "text_date": "2026-12-03",
+   "text_url": "https://www.govinfo.gov/content/pkg/BILLS-119s5858is/html/BILLS-119s5858is.htm",
+   "status_updated": "2026-12-09",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ar-2025-hb1882",
@@ -1565,8 +1634,8 @@
    "sponsor": "Pilkington; J. Payton",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-03-20",
+   "stage": "Did not pass",
+   "stage_date": "2025-05-05",
    "failed_vote": "",
    "latest_action_date": "2025-05-05",
    "latest_action": "Died in House Committee at Sine Die adjournment.",
@@ -1577,7 +1646,7 @@
    "text_date": "",
    "text_url": "https://www.arkleg.state.ar.us/assembly/2025/2025R/Bills/HB1882.pdf",
    "status_updated": "2025-05-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ar-2025-sb58",
@@ -1613,7 +1682,7 @@
    "text_date": "",
    "text_url": "https://www.arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2F&file=52.pdf&ddBienniumSession=2025%2F2025R",
    "status_updated": "2025-02-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ar-2025-sb589",
@@ -1638,8 +1707,8 @@
    "sponsor": "C. Penzo",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-03-31",
+   "stage": "Did not pass",
+   "stage_date": "2025-05-05",
    "failed_vote": "",
    "latest_action_date": "2025-05-05",
    "latest_action": "Died in Senate Committee at Sine Die adjournment.",
@@ -1650,7 +1719,7 @@
    "text_date": "",
    "text_url": "https://www.arkleg.state.ar.us/assembly/2025/2025R/Bills/SB589.pdf",
    "status_updated": "2025-05-06",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ar-2025-sb86",
@@ -1674,8 +1743,8 @@
    "sponsor": "J. Boyd; Bentley",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-21",
+   "stage": "Did not pass",
+   "stage_date": "2025-01-30",
    "failed_vote": "",
    "latest_action_date": "2025-05-05",
    "latest_action": "Sine Die adjournment",
@@ -1686,7 +1755,7 @@
    "text_date": "",
    "text_url": "https://www.arkleg.state.ar.us/assembly/2025/2025R/Bills/SB86.pdf",
    "status_updated": "2025-05-06",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "az-57th2ndregular-hb2965",
@@ -1723,7 +1792,7 @@
    "text_date": "",
    "text_url": "https://www.azleg.gov/legtext/57leg/2R/bills/HB2965P.htm",
    "status_updated": "2026-03-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ca-20252026-ab1460",
@@ -1757,7 +1826,7 @@
    "text_date": "",
    "text_url": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "co-2025a-sb25071",
@@ -1795,7 +1864,7 @@
    "text_date": "",
    "text_url": "https://leg.colorado.gov/sites/default/files/2025a_071_signed.pdf",
    "status_updated": "2025-06-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "co-2025a-sb25124",
@@ -1834,7 +1903,7 @@
    "text_date": "",
    "text_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_124_rer.pdf",
    "status_updated": "2025-05-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2025-hb1527",
@@ -1861,8 +1930,8 @@
    "sponsor": "Franklin",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-28",
+   "stage": "Did not pass",
+   "stage_date": "2025-06-16",
    "failed_vote": "2025-06-16 Died in Health Care Facilities & Systems Subcommittee",
    "latest_action_date": "2025-06-16",
    "latest_action": "Died in Health Care Facilities & Systems Subcommittee",
@@ -1873,7 +1942,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2025/1527/BillText/Filed/PDF",
    "status_updated": "2025-07-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2025-hb657",
@@ -1898,8 +1967,8 @@
    "sponsor": "Abbott",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-17",
+   "stage": "Did not pass",
+   "stage_date": "2025-06-16",
    "failed_vote": "2025-06-16 Died in Health Care Facilities & Systems Subcommittee",
    "latest_action_date": "2025-06-16",
    "latest_action": "Died in Health Care Facilities & Systems Subcommittee",
@@ -1910,7 +1979,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2025/657/BillText/Filed/PDF",
    "status_updated": "2025-06-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2025-sb1064",
@@ -1935,8 +2004,8 @@
    "sponsor": "Collins",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-24",
+   "stage": "Did not pass",
+   "stage_date": "2025-06-16",
    "failed_vote": "2025-06-16 Died in Health Policy",
    "latest_action_date": "2025-06-16",
    "latest_action": "Died in Health Policy",
@@ -1947,7 +2016,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2025/1064/BillText/Filed/HTML",
    "status_updated": "2025-06-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-hb1281",
@@ -1974,8 +2043,8 @@
    "sponsor": "Franklin",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-08",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Health Care Facilities & Systems Subcommittee",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Health Care Facilities & Systems Subcommittee",
@@ -1986,7 +2055,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/1281/BillText/Filed/PDF",
    "status_updated": "2026-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-hb1453",
@@ -2010,8 +2079,8 @@
    "sponsor": "Snyder",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-09",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Health Care Facilities & Systems Subcommittee",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Health Care Facilities & Systems Subcommittee",
@@ -2022,7 +2091,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/1453/BillText/Filed/PDF",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-hb573",
@@ -2046,8 +2115,8 @@
    "sponsor": "Chaney",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-12-01",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Health Care Facilities & Systems Subcommittee",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Health Care Facilities & Systems Subcommittee",
@@ -2058,7 +2127,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/573/BillText/Filed/PDF",
    "status_updated": "2026-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-sb1638",
@@ -2085,8 +2154,8 @@
    "sponsor": "Jones",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-09",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Banking and Insurance",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Banking and Insurance",
@@ -2097,7 +2166,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/1638/BillText/Filed/HTML",
    "status_updated": "2026-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-sb1758",
@@ -2121,8 +2190,8 @@
    "sponsor": "Appropriations; Health Policy; Gaetz",
    "cosponsors": 2,
    "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2026-03-09",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Messages",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Messages",
@@ -2133,7 +2202,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/1758/BillText/c2/HTML",
    "status_updated": "2026-07-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "fl-2026-sb886",
@@ -2157,8 +2226,8 @@
    "sponsor": "Rodriguez",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-12-12",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-13",
    "failed_vote": "2026-03-13 Died in Health Policy",
    "latest_action_date": "2026-03-13",
    "latest_action": "Died in Health Policy",
@@ -2169,7 +2238,7 @@
    "text_date": "",
    "text_url": "https://flsenate.gov/Session/Bill/2026/886/BillText/Filed/HTML",
    "status_updated": "2026-04-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ga-202526-hb139",
@@ -2205,7 +2274,7 @@
    "text_date": "",
    "text_url": "https://www.legis.ga.gov/api/legislation/document/20252026/230367",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ga-202526-hb897",
@@ -2239,7 +2308,7 @@
    "text_date": "",
    "text_url": "https://www.legis.ga.gov/api/legislation/document/20252026/238733",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ga-202526-hb898",
@@ -2273,80 +2342,7 @@
    "text_date": "",
    "text_url": "https://www.legis.ga.gov/api/legislation/document/20252026/238735",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "hi-2025-hb561",
-   "jurisdiction": "HI",
-   "session": "2025 Regular Session",
-   "session_end": "2025-05-02",
-   "bill": "HB 561",
-   "title": "RELATING TO PHARMACISTS.",
-   "official_title": "",
-   "role": "part",
-   "kinds": [
-    "other"
-   ],
-   "summary": "In a bill on pharmacists, would let a pharmacist under contract with a 340B covered entity oversee by telehealth the filling of prescriptions for patients at a facility the covered entity runs.",
-   "names_program_in": [
-    "summary",
-    "text"
-   ],
-   "text_mentions": 2,
-   "quote": "… and (3) The contracted pharmacist is not located at that facility. (b) For purposes of this section: \"Covered entity\" has the same meaning as defined in section 340B(a)(4) of the Public Health Service Act (42 United States Code section 256b, et seq.). \"Interactive telecommunications system\" has the same meaning as defined in title …",
-   "introduced_date": "2025-01-17",
-   "sponsor": "CHUN; EVSLIN; GRANDINETTI; KITAGAWA; LOWEN; MARTEN; MIYAKE; PERRUSO; POEPOE; TAKAYAMA; TAKENOUCHI; TODD",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-21",
-   "failed_vote": "",
-   "latest_action_date": "2025-01-21",
-   "latest_action": "Introduced and Pass First Reading.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=HB&billnumber=561&year=2025",
-   "text_version": "HB561",
-   "text_date": "",
-   "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/HB561_.HTM",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "hi-2025-hb562",
-   "jurisdiction": "HI",
-   "session": "2025 Regular Session",
-   "session_end": "2025-05-02",
-   "bill": "HB 562",
-   "title": "RELATING TO CONSUMER PROTECTION.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy"
-   ],
-   "summary": "Would bar 340B covered entities from signing contracts with drug makers or wholesalers that restrict getting 340B drugs through a contract pharmacy, void certain contract terms based on maximum allowable cost, and let the attorney general sue over violations.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 15,
-   "quote": "… OF HAWAII A BILL FOR AN ACT relating to consumer protection . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program is essential for providing Hawaii's low‑income and uninsured populations with access to healthcare and medications. The federal program requires …",
-   "introduced_date": "2025-01-17",
-   "sponsor": "CHUN; AMATO; BELATTI; GRANDINETTI; IWAMOTO; LOWEN; MARTEN; MIYAKE; PERRUSO; POEPOE; TAKAYAMA; TAKENOUCHI; TAM; TODD",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-21",
-   "failed_vote": "",
-   "latest_action_date": "2025-01-21",
-   "latest_action": "Introduced and Pass First Reading.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=HB&billnumber=562&year=2025",
-   "text_version": "HB562",
-   "text_date": "",
-   "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/HB562_.HTM",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2025-hb712",
@@ -2368,7 +2364,7 @@
    ],
    "text_mentions": 55,
    "quote": "… HAWAII S.D. 2 C.D. 1 A BILL FOR AN ACT RELATING TO HEALTH . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program (340B program) is essential for providing health care access to low-income and uninsured populations. The 340B program requires drug manufacturers …",
-   "introduced_date": "2025-01-17",
+   "introduced_date": "2025-01-21",
    "sponsor": "TAKAYAMA; AMATO; BELATTI; CHUN; GRANDINETTI; IWAMOTO; KAPELA; KITAGAWA; LAMOSAO; LOWEN; MARTEN; MATAYOSHI; MIYAKE; OLDS; PERRUSO; PIERICK; SAYAMA; SOUZA; TARNAS",
    "cosponsors": 0,
    "committees": "",
@@ -2384,117 +2380,7 @@
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/HB712_CD1_.HTM",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "hi-2025-sb1279",
-   "jurisdiction": "HI",
-   "session": "2025 Regular Session",
-   "session_end": "2025-05-02",
-   "bill": "SB 1279",
-   "title": "RELATING TO PHARMACISTS.",
-   "official_title": "",
-   "role": "part",
-   "kinds": [
-    "other"
-   ],
-   "summary": "In a bill on pharmacists, would let a pharmacist under contract with a 340B covered entity oversee by telehealth the filling of prescriptions for patients at a facility the covered entity runs.",
-   "names_program_in": [
-    "summary",
-    "text"
-   ],
-   "text_mentions": 3,
-   "quote": "… and (3) The contracted pharmacist is not located at that facility. (b) For the purposes of this section: \"Covered entity\" has the same meaning as defined in section 340B(a)(4) of the Public Health Service Act (42 U.S.C. 256b). \"Interactive telecommunications system\" has the same meaning as defined in title 42 Code of Federal Regulations …",
-   "introduced_date": "2025-01-21",
-   "sponsor": "AQUINO; CHANG; FEVELLA; GABBARD; SAN BUENAVENTURA",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Passed the legislature",
-   "stage_date": "2025-04-04",
-   "failed_vote": "",
-   "latest_action_date": "2025-04-22",
-   "latest_action": "Conference committee meeting scheduled for 04-23-25 3:30PM; Conference Room 329.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=1279&year=2025",
-   "text_version": "SB1279_HD1",
-   "text_date": "",
-   "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/SB1279_HD1_.HTM",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "hi-2025-sb1280",
-   "jurisdiction": "HI",
-   "session": "2025 Regular Session",
-   "session_end": "2025-05-02",
-   "bill": "SB 1280",
-   "title": "RELATING TO CONSUMER PROTECTION.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy"
-   ],
-   "summary": "Would bar 340B covered entities from signing contracts with drug makers or wholesalers that restrict getting 340B drugs through a contract pharmacy, void certain contract terms based on maximum allowable cost, and let the attorney general sue over violations.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 15,
-   "quote": "… OF HAWAII A BILL FOR AN ACT relating to consumer protection . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program is essential for providing Hawaii's low‑income and uninsured populations with access to healthcare and medications. The federal program requires …",
-   "introduced_date": "2025-01-21",
-   "sponsor": "AQUINO; CHANG; FEVELLA; MCKELVEY",
-   "cosponsors": 1,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-23",
-   "failed_vote": "",
-   "latest_action_date": "2025-01-27",
-   "latest_action": "Referred to CPN/HHS, JDC.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=1280&year=2025",
-   "text_version": "SB1280",
-   "text_date": "",
-   "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/SB1280_.HTM",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "hi-2025-sb480",
-   "jurisdiction": "HI",
-   "session": "2025 Regular Session",
-   "session_end": "2025-05-02",
-   "bill": "SB 480",
-   "title": "RELATING TO HEALTH.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy"
-   ],
-   "summary": "Would bar drug makers and wholesalers from limiting or denying a contract pharmacy's access to 340B drugs, and would treat a violation as an unfair or deceptive trade practice.",
-   "names_program_in": [
-    "summary",
-    "text"
-   ],
-   "text_mentions": 19,
-   "quote": "… 2025 STATE OF HAWAII A BILL FOR AN ACT relating to HEALTH . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program is essential for providing health care access to low-income and uninsured populations. The federal 340B program requires drug manufacturers to …",
-   "introduced_date": "2025-01-17",
-   "sponsor": "SAN BUENAVENTURA",
-   "cosponsors": 1,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-17",
-   "failed_vote": "",
-   "latest_action_date": "2025-02-10",
-   "latest_action": "The committee on HHS deferred the measure.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=480&year=2025",
-   "text_version": "SB480",
-   "text_date": "",
-   "text_url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/SB480_.HTM",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2026-hb561",
@@ -2515,7 +2401,7 @@
    ],
    "text_mentions": 2,
    "quote": "… and (3) The contracted pharmacist is not located at that facility. (b) For purposes of this section: \"Covered entity\" has the same meaning as defined in section 340B(a)(4) of the Public Health Service Act (42 United States Code section 256b, et seq.). \"Interactive telecommunications system\" has the same meaning as defined in title …",
-   "introduced_date": "2025-01-17",
+   "introduced_date": "2025-01-21",
    "sponsor": "CHUN; EVSLIN; GRANDINETTI; KITAGAWA; LOWEN; MARTEN; MIYAKE; PERRUSO; POEPOE; TAKAYAMA; TAKENOUCHI; TODD",
    "cosponsors": 0,
    "committees": "",
@@ -2526,12 +2412,12 @@
    "latest_action": "Carried over to 2026 Regular Session.",
    "law": "",
    "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=561&year=2026",
+   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=HB&billnumber=561&year=2026",
    "text_version": "HB561",
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/HB561_.HTM",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-05",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2026-hb562",
@@ -2551,7 +2437,7 @@
    ],
    "text_mentions": 15,
    "quote": "… OF HAWAII A BILL FOR AN ACT relating to consumer protection . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program is essential for providing Hawaii's low‑income and uninsured populations with access to healthcare and medications. The federal program requires …",
-   "introduced_date": "2025-01-17",
+   "introduced_date": "2025-01-21",
    "sponsor": "CHUN; AMATO; BELATTI; GRANDINETTI; IWAMOTO; LOWEN; MARTEN; MIYAKE; PERRUSO; POEPOE; TAKAYAMA; TAKENOUCHI; TAM; TODD",
    "cosponsors": 0,
    "committees": "",
@@ -2562,12 +2448,12 @@
    "latest_action": "Carried over to 2026 Regular Session.",
    "law": "",
    "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=562&year=2026",
+   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=HB&billnumber=562&year=2026",
    "text_version": "HB562",
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/HB562_.HTM",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-05",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2026-sb1279",
@@ -2588,7 +2474,7 @@
    ],
    "text_mentions": 3,
    "quote": "… and (3) The contracted pharmacist is not located at that facility. (b) For the purposes of this section: \"Covered entity\" has the same meaning as defined in section 340B(a)(4) of the Public Health Service Act (42 U.S.C. 256b). \"Interactive telecommunications system\" has the same meaning as defined in title 42 Code of Federal Regulations …",
-   "introduced_date": "2025-01-21",
+   "introduced_date": "2025-01-23",
    "sponsor": "AQUINO; CHANG; FEVELLA; GABBARD; SAN BUENAVENTURA",
    "cosponsors": 0,
    "committees": "",
@@ -2599,12 +2485,12 @@
    "latest_action": "Received notice of the discharge of all House Conferees (Hse. Com. No. 457).",
    "law": "",
    "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1279&year=2026",
+   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=1279&year=2026",
    "text_version": "SB1279_HD1",
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB1279_HD1_.HTM",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-05",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2026-sb1280",
@@ -2624,7 +2510,7 @@
    ],
    "text_mentions": 15,
    "quote": "… OF HAWAII A BILL FOR AN ACT relating to consumer protection . BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF HAWAII: SECTION 1. The legislature finds that the federal 340B drug pricing program is essential for providing Hawaii's low‑income and uninsured populations with access to healthcare and medications. The federal program requires …",
-   "introduced_date": "2025-01-21",
+   "introduced_date": "2025-01-23",
    "sponsor": "AQUINO; CHANG; FEVELLA; MCKELVEY",
    "cosponsors": 1,
    "committees": "",
@@ -2635,12 +2521,12 @@
    "latest_action": "Carried over to 2026 Regular Session.",
    "law": "",
    "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=1280&year=2026",
+   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=1280&year=2026",
    "text_version": "SB1280",
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB1280_.HTM",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-05",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "hi-2026-sb480",
@@ -2672,12 +2558,12 @@
    "latest_action": "Carried over to 2026 Regular Session.",
    "law": "",
    "same_as": "",
-   "bill_url": "https://capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=480&year=2026",
+   "bill_url": "https://capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=SB&billnumber=480&year=2026",
    "text_version": "SB480",
    "text_date": "",
    "text_url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB480_.HTM",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "status_updated": "2026-12-05",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ia-20252026-hf2009",
@@ -2714,7 +2600,7 @@
    "text_date": "",
    "text_url": "https://www.legis.iowa.gov/docs/publications/LGI/91/attachments/HF2009.html",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ia-20252026-hf590",
@@ -2751,7 +2637,7 @@
    "text_date": "",
    "text_url": "https://www.legis.iowa.gov/docs/publications/LGI/91/attachments/HF590.html",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ia-20252026-sf2312",
@@ -2788,7 +2674,7 @@
    "text_date": "",
    "text_url": "https://www.legis.iowa.gov/docs/publications/LGI/91/attachments/SF2312.html",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "id-2025-h136",
@@ -2825,7 +2711,7 @@
    "text_date": "",
    "text_url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0136E1.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "id-2025-h385",
@@ -2861,7 +2747,7 @@
    "text_date": "",
    "text_url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0385.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "id-2026-s1390",
@@ -2898,7 +2784,7 @@
    "text_date": "",
    "text_url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1390.pdf",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb1443",
@@ -2934,7 +2820,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=197280&DocName=10400HB1443eng&DocNum=1443&DocTypeID=HB&LegID=157490&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb2371",
@@ -2973,7 +2859,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=199872&DocName=10400HB2371enr&DocNum=2371&DocTypeID=HB&LegID=160084&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb3350",
@@ -3010,7 +2896,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=201643&DocName=10400HB3350&DocNum=3350&DocTypeID=HB&LegID=161855&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb3794",
@@ -3044,7 +2930,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=202447&DocName=10400HB3794&DocNum=3794&DocTypeID=HB&LegID=162663&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb4065",
@@ -3081,7 +2967,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=205013&DocName=10400HB4065&DocNum=4065&DocTypeID=HB&LegID=163864&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb4327",
@@ -3119,7 +3005,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=206189&DocName=10400HB4327enr&DocNum=4327&DocTypeID=HB&LegID=164841&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb4761",
@@ -3153,7 +3039,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=207240&DocName=10400HB4761&DocNum=4761&DocTypeID=HB&LegID=165894&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb4954",
@@ -3190,7 +3076,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=207652&DocName=10400HB4954&DocNum=4954&DocTypeID=HB&LegID=166306&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb5421",
@@ -3230,7 +3116,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=208591&DocName=10400HB5421&DocNum=5421&DocTypeID=HB&LegID=167245&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-07-11",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-hb5804",
@@ -3264,44 +3150,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=211533&DocName=10400HB5804&DocNum=5804&DocTypeID=HB&LegID=168815&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-11-18",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "il-104th-hr158",
-   "jurisdiction": "IL",
-   "session": "104th Regular Session",
-   "session_end": "2027-01-12",
-   "bill": "HR 158",
-   "title": "AUDIT-340B PROGRAM",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "study"
-   ],
-   "summary": "A House resolution that would direct the state Auditor General to investigate how covered entities use 340B, including 340B profit, payments to contract pharmacies and whether discounts reach patients, and the effect on Medicaid and the state employee health plan.",
-   "names_program_in": [
-    "title",
-    "text"
-   ],
-   "text_mentions": 34,
-   "quote": "… Illinois General Assembly ILGA.GOV HR0158 - 104th General Assembly (2025-2026) HR0158 LRB104 12436 ECR 22753 r HOUSE RESOLUTION WHEREAS, The original intent of the 340B Drug Pricing Program was to provide discounted medicines to eligible healthcare organizations for the purpose of improving access to affordable medications for …",
-   "introduced_date": "2025-02-26",
-   "sponsor": "Curtis J. Tarver, II",
-   "cosponsors": 22,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-26",
-   "failed_vote": "",
-   "latest_action_date": "2026-07-01",
-   "latest_action": "Rule 19(b) / Re-referred to Rules Committee",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://ilga.gov/Legislation/BillStatus?DocNum=158&GAID=18&DocTypeID=HR&LegId=163093&SessionID=114",
-   "text_version": "Introduced",
-   "text_date": "",
-   "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=202960&DocName=10400HR0158&DocNum=158&DocTypeID=HR&LegID=163093&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
-   "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb1390",
@@ -3338,7 +3187,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=203516&DocName=10400SB1390sam001&DocNum=1390&DocTypeID=SB&LegID=159493&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb2385",
@@ -3375,7 +3224,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=202174&DocName=10400SB2385&DocNum=2385&DocTypeID=SB&LegID=162386&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb3146",
@@ -3412,7 +3261,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=207133&DocName=10400SB3146&DocNum=3146&DocTypeID=SB&LegID=165785&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb3878",
@@ -3452,7 +3301,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=208654&DocName=10400SB3878&DocNum=3878&DocTypeID=SB&LegID=167308&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-07-11",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb66",
@@ -3488,7 +3337,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=196962&DocName=10400SB0066&DocNum=66&DocTypeID=SB&LegID=157171&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "il-104th-sb709",
@@ -3525,7 +3374,7 @@
    "text_date": "",
    "text_url": "https://ilga.gov/Legislation/BillStatus/FullText?LegDocId=204025&DocName=10400SB0709sam001&DocNum=709&DocTypeID=SB&LegID=158420&GAID=18&SessionID=114&SpecSess=&Session=&Print=1",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-hb2434",
@@ -3549,8 +3398,8 @@
    "sponsor": "Troy Waymaster",
    "cosponsors": 1,
    "committees": "",
-   "stage": "Passed the House",
-   "stage_date": "2026-02-25",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Senate Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Senate Committee",
@@ -3561,7 +3410,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/hb_2434/hb2434_01_0000.pdf",
    "status_updated": "2026-06-03",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-hb2455",
@@ -3585,8 +3434,8 @@
    "sponsor": "Committee on Appropriations",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-15",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Committee",
@@ -3597,7 +3446,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/hb_2455/hb2455_00_0000.pdf",
    "status_updated": "2026-05-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-hb2513",
@@ -3633,7 +3482,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/hb_2513/hb2513_enrolled.pdf",
    "status_updated": "2026-11-03",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-hb2550",
@@ -3658,8 +3507,8 @@
    "sponsor": "Committee on Insurance",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-27",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Committee",
@@ -3670,7 +3519,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/hb_2550/hb2550_00_0000.pdf",
    "status_updated": "2026-05-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb212",
@@ -3695,8 +3544,8 @@
    "sponsor": "Dinah Sykes",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-05",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Committee",
@@ -3707,7 +3556,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_212/sb212_00_0000.pdf",
    "status_updated": "2026-11-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb284",
@@ -3732,8 +3581,8 @@
    "sponsor": "Committee on Federal and State Affairs",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2025-03-20",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in House Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in House Committee",
@@ -3744,7 +3593,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_284/sb284_01_0000.pdf",
    "status_updated": "2026-07-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb315",
@@ -3768,8 +3617,8 @@
    "sponsor": "Rick Billinger",
    "cosponsors": 1,
    "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2026-03-03",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in House Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in House Committee",
@@ -3780,7 +3629,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_315/sb315_02_0000.pdf",
    "status_updated": "2026-11-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb337",
@@ -3804,8 +3653,8 @@
    "sponsor": "Committee on Ways and Means",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-15",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Committee",
@@ -3816,7 +3665,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_337/sb337_00_0000.pdf",
    "status_updated": "2026-05-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb360",
@@ -3838,8 +3687,8 @@
    "sponsor": "Committee on Financial Institutions and Insurance",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2026-02-18",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in House Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in House Committee",
@@ -3850,7 +3699,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_360/sb360_02_0000.pdf",
    "status_updated": "2026-11-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ks-20252026-sb68",
@@ -3874,8 +3723,8 @@
    "sponsor": "Committee on Ways and Means",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-23",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-10",
    "failed_vote": "2026-04-10 Died in Committee",
    "latest_action_date": "2026-04-10",
    "latest_action": "Died in Committee",
@@ -3886,7 +3735,7 @@
    "text_date": "",
    "text_url": "https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_68/sb68_00_0000.pdf",
    "status_updated": "2026-07-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ky-2025rs-hb685",
@@ -3925,7 +3774,7 @@
    "text_date": "",
    "text_url": "https://apps.legislature.ky.gov/recorddocuments/bill/25RS/hb685/orig_bill.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ky-2025rs-sb14",
@@ -3962,41 +3811,7 @@
    "text_date": "",
    "text_url": "https://apps.legislature.ky.gov/recorddocuments/bill/25RS/sb14/bill.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "la-2026-hr368",
-   "jurisdiction": "LA",
-   "session": "2026 Regular Session",
-   "session_end": "2026-06-01",
-   "bill": "HR 368",
-   "title": "MEDICAID: Requests the La. Department of Health to include certain information in its Monthly Medicaid Forecast Report",
-   "official_title": "",
-   "role": "mention",
-   "kinds": [],
-   "summary": "A resolution asking the health department to add detail to its monthly Medicaid forecast report; it lists 340B adjustments among the pharmacy spending items to be shown separately.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 1,
-   "quote": "… basis with separate disclosure of federal rebates pursuant to the Centers for Medicare and Medicaid Services Outpatient Drug Rebate program, state supplemental rebates, 340B program adjustments, and net pharmacy expenditures, together with rebate yield percentages. (6) A provider-type total payment data crosswalk that, for each major …",
-   "introduced_date": "2026-05-28",
-   "sponsor": "Tony Bacala",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-05-28",
-   "failed_vote": "",
-   "latest_action_date": "2026-06-01",
-   "latest_action": "Read by title, roll called, yeas 7, nays 89. The resolution was rejected.",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://www.legis.la.gov/Legis/BillInfo.aspx?i=252150",
-   "text_version": "HR368 Original",
-   "text_date": "",
-   "text_url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1478211",
-   "status_updated": "2026-07-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h1107",
@@ -4034,7 +3849,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H1107.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h1274",
@@ -4072,7 +3887,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H1274.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h1296",
@@ -4111,7 +3926,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H1296.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h1374",
@@ -4145,7 +3960,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H1374.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h4490",
@@ -4183,7 +3998,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H4490.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h4494",
@@ -4220,7 +4035,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H4494.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h4495",
@@ -4257,7 +4072,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H4495.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h5700",
@@ -4293,7 +4108,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H5700.pdf",
    "status_updated": "2026-11-20",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h779",
@@ -4330,7 +4145,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H779.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-h785",
@@ -4368,113 +4183,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/H785.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ma-194th-hd1139",
-   "jurisdiction": "MA",
-   "session": "194th Legislature (2025-2026)",
-   "session_end": "2026-07-31",
-   "bill": "HD 1139",
-   "title": "An Act 340B Contract Pharmacy Protection Act",
-   "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
-   "names_program_in": [
-    "title"
-   ],
-   "text_mentions": null,
-   "quote": "An Act 340B Contract Pharmacy Protection Act",
-   "introduced_date": "",
-   "sponsor": "Brian W. Murray",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "",
-   "stage_date": "",
-   "failed_vote": "",
-   "latest_action_date": "",
-   "latest_action": "",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://malegislature.gov/Bills/194/HD1139",
-   "text_version": "",
-   "text_date": "",
-   "text_url": "https://malegislature.gov/Bills/194/HD1139.pdf",
-   "status_updated": "2025-01-14",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ma-194th-s3103",
-   "jurisdiction": "MA",
-   "session": "194th Legislature (2025-2026)",
-   "session_end": "2026-07-31",
-   "bill": "S 3103",
-   "title": "Amendment S.3103",
-   "official_title": "",
-   "role": "part",
-   "kinds": [
-    "reporting"
-   ],
-   "summary": "In a wider proposed amendment on how nonprofit hospitals set drug charges, would make a hospital under review disclose whether a drug was bought through 340B and whether 340B drugs are priced differently, and have a state commission report on any such difference.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 26,
-   "quote": "… and any internal target margin or pricing rationale used in connection with the drug; (iv) whether the drug was acquired, dispensed, replenished or accounted for as a 340B- acquired drug; (v) whether the hospital used a different chargemaster price, markup formula, markup multiple, markup range or other pricing methodology for a …",
-   "introduced_date": "2026-05-20",
-   "sponsor": "Michael F. Rush",
-   "cosponsors": 1,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-05-20",
-   "failed_vote": "",
-   "latest_action_date": "2026-05-20",
-   "latest_action": "See S4",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://malegislature.gov/Bills/194/S3103",
-   "text_version": "Bill Text",
-   "text_date": "",
-   "text_url": "https://malegislature.gov/Bills/194/S3103.pdf",
-   "status_updated": "2026-07-24",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ma-194th-s3140",
-   "jurisdiction": "MA",
-   "session": "194th Legislature (2025-2026)",
-   "session_end": "2026-07-31",
-   "bill": "S 3140",
-   "title": "Amendment S.3140",
-   "official_title": "",
-   "role": "part",
-   "kinds": [
-    "reporting"
-   ],
-   "summary": "In a wider proposed amendment on how nonprofit hospitals set drug charges, would make a hospital under review disclose whether a drug was bought through 340B and whether 340B drugs are priced differently, and have a state commission report on any such difference.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 26,
-   "quote": "… and any internal target margin or pricing rationale used in connection with the drug; (iv) whether the drug was acquired, dispensed, replenished or accounted for as a 340B- acquired drug; (v) whether the hospital used a different chargemaster price, markup formula, markup multiple, markup range or other pricing methodology for a …",
-   "introduced_date": "",
-   "sponsor": "Michael F. Rush",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "",
-   "stage_date": "",
-   "failed_vote": "",
-   "latest_action_date": "",
-   "latest_action": "",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://malegislature.gov/Bills/194/S3140",
-   "text_version": "Bill Text",
-   "text_date": "",
-   "text_url": "https://malegislature.gov/Bills/194/S3140.pdf",
-   "status_updated": "2026-06-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-s779",
@@ -4513,7 +4222,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/S779.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-s819",
@@ -4552,7 +4261,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/S819.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-s845",
@@ -4589,7 +4298,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/S845.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-s848",
@@ -4625,7 +4334,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/S848.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ma-194th-s868",
@@ -4661,7 +4370,7 @@
    "text_date": "",
    "text_url": "https://malegislature.gov/Bills/194/S868.pdf",
    "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "me-132-ld180",
@@ -4696,7 +4405,7 @@
    "text_date": "",
    "text_url": "http://www.mainelegislature.org/legis/bills/getPDF.asp?paper=HP0113&item=1&snum=132",
    "status_updated": "2026-10-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mi-20252026-hb4544",
@@ -4732,7 +4441,7 @@
    "text_date": "",
    "text_url": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4544.htm",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mi-20252026-hb4878",
@@ -4771,7 +4480,7 @@
    "text_date": "",
    "text_url": "https://legislature.mi.gov/documents/2025-2026/billintroduced/House/htm/2025-HIB-4878.htm",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mi-20252026-sb317",
@@ -4807,7 +4516,7 @@
    "text_date": "",
    "text_url": "https://legislature.mi.gov/documents/2025-2026/billintroduced/Senate/htm/2025-SIB-0317.htm",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mi-20252026-sb94",
@@ -4845,7 +4554,7 @@
    "text_date": "",
    "text_url": "https://legislature.mi.gov/documents/2025-2026/billengrossed/Senate/htm/2025-SEBS-0094.htm",
    "status_updated": "2026-06-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf2703",
@@ -4882,7 +4591,7 @@
    "text_date": "2025-03-24",
    "text_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2703/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf3609",
@@ -4919,7 +4628,7 @@
    "text_date": "2026-02-20",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3609/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf3756",
@@ -4953,7 +4662,7 @@
    "text_date": "2026-02-25",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3756/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf3922",
@@ -4987,7 +4696,7 @@
    "text_date": "2026-03-02",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3922/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf3931",
@@ -5021,7 +4730,7 @@
    "text_date": "2026-03-03",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3931/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf4140",
@@ -5055,7 +4764,7 @@
    "text_date": "2026-03-09",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4140/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf4442",
@@ -5089,7 +4798,7 @@
    "text_date": "2026-03-17",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4442/versions/0/",
    "status_updated": "2026-10-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf4466",
@@ -5101,7 +4810,7 @@
    "official_title": "",
    "role": "mention",
    "kinds": [],
-   "summary": "A health and human services finance and policy bill; it names 340B only in insulin safety net text, in a list of help that navigators give, which includes finding providers who take part in drug discount programs such as 340B.",
+   "summary": "A health and human services finance and policy bill; it names 340B only in existing law on insulin safety net navigators, who help people find providers that take part in drug discount programs such as 340B. The House indefinitely postponed it and took up the Senate's version, SF 4612, which became law (2026 chapter 127) and does not name 340B.",
    "names_program_in": [
     "text"
    ],
@@ -5111,8 +4820,8 @@
    "sponsor": "Bierman",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Reported by committee",
-   "stage_date": "2026-04-20",
+   "stage": "Did not pass",
+   "stage_date": "2026-05-05",
    "failed_vote": "",
    "latest_action_date": "2026-05-05",
    "latest_action": "HF indefinitely postponed",
@@ -5123,7 +4832,7 @@
    "text_date": "2026-05-04",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4466/versions/2/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-hf4609",
@@ -5157,7 +4866,7 @@
    "text_date": "2026-03-23",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4609/versions/0/",
    "status_updated": "2026-09-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf2959",
@@ -5194,7 +4903,7 @@
    "text_date": "2025-03-21",
    "text_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2959/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf3271",
@@ -5232,7 +4941,7 @@
    "text_date": "2025-04-02",
    "text_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3271/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf3615",
@@ -5266,7 +4975,7 @@
    "text_date": "2026-02-16",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3615/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf3769",
@@ -5303,7 +5012,7 @@
    "text_date": "2026-02-19",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3769/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf4062",
@@ -5337,7 +5046,7 @@
    "text_date": "2026-02-27",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4062/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf4138",
@@ -5371,7 +5080,7 @@
    "text_date": "2026-03-03",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4138/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf4365",
@@ -5385,7 +5094,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "In a wider commerce and consumer protection bill, would repeal the July 1, 2027 expiration of the state law on access to 340B drugs, so that law would stay in force.",
+   "summary": "In a wider commerce and consumer protection bill, would have made a breach of the state law on access to 340B drugs an unfair or deceptive trade practice that the attorney general can enforce, and repealed that law's July 1, 2027 expiration. The Senate indefinitely postponed it and took up the House's version, HF 4188, which became law (2026 chapter 124) without either change, so the 340B law still expires on July 1, 2027.",
    "names_program_in": [
     "text"
    ],
@@ -5395,8 +5104,8 @@
    "sponsor": "Klein",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Reported by committee",
-   "stage_date": "2026-04-20",
+   "stage": "Did not pass",
+   "stage_date": "2026-04-28",
    "failed_vote": "",
    "latest_action_date": "2026-04-28",
    "latest_action": "Rule 45-amend, subst. General Orders HF4188, SF indefinitely postponed",
@@ -5407,7 +5116,7 @@
    "text_date": "2026-04-27",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4365/versions/2/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mn-20252026-sf4659",
@@ -5441,7 +5150,7 @@
    "text_date": "2026-03-18",
    "text_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4659/versions/0/",
    "status_updated": "2026-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2025-hb781",
@@ -5479,7 +5188,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/0839H.01I.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2025-hb784",
@@ -5516,7 +5225,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1554H.01I.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2025-hb785",
@@ -5553,7 +5262,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1568H.01I.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-hb2081",
@@ -5590,7 +5299,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/4030H.01I.pdf",
    "status_updated": "2026-08-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-hb2146",
@@ -5626,7 +5335,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5669S.03C.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-hb2372",
@@ -5662,7 +5371,7 @@
    "text_date": "",
    "text_url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5868S.08T.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-sb1178",
@@ -5700,7 +5409,7 @@
    "text_date": "",
    "text_url": "https://www.senate.mo.gov/26info/pdf-bill/intro/SB1178.pdf",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-sb1213",
@@ -5738,7 +5447,7 @@
    "text_date": "",
    "text_url": "https://www.senate.mo.gov/26info/pdf-bill/intro/SB1213.pdf",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mo-2026-sb1340",
@@ -5776,7 +5485,114 @@
    "text_date": "",
    "text_url": "https://www.senate.mo.gov/26info/pdf-bill/intro/SB1340.pdf",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "mo-2027-hb643",
+   "jurisdiction": "MO",
+   "session": "2027 Regular Session",
+   "session_end": "2027-05-14",
+   "bill": "HB 643",
+   "title": "Modifies the definition of covered entity for purposes of provisions prohibiting discrimination against covered entities participating in the 340B drug pricing program",
+   "official_title": "",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "title",
+    "text"
+   ],
+   "text_mentions": 15,
+   "quote": "… BY REPRESENTATIVE PETERS. 1344H.01I JOSEPH ENGLER, Chief Clerk AN ACT To repeal section 376.417, RSMo, and to enact in lieu thereof one new section relating to the 340B drug pricing program. Be it enacted by the General Assembly of the state of Missouri, as follows: Section A. Section 376.417, RSMo, is repealed and one new section …",
+   "introduced_date": "2026-12-17",
+   "sponsor": "Tara Peters",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Introduced",
+   "stage_date": "2026-12-17",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-17",
+   "latest_action": "Prefiled (H)",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://www.house.mo.gov/BillContent.aspx?bill=HB643&year=2027&code=R&style=new",
+   "text_version": "Introduced",
+   "text_date": "",
+   "text_url": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+   "status_updated": "2026-12-17",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "mo-2027-sb254",
+   "jurisdiction": "MO",
+   "session": "2027 Regular Session",
+   "session_end": "2027-05-14",
+   "bill": "SB 254",
+   "title": "Enacts requirements for certain reporting regarding the federal 340B drug program",
+   "official_title": "",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "title",
+    "summary",
+    "text"
+   ],
+   "text_mentions": 50,
+   "quote": "… INTRODUCED BY SENATOR MOON. 0076S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections …",
+   "introduced_date": "2026-12-01",
+   "sponsor": "Mike Moon",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Introduced",
+   "stage_date": "2026-12-01",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-01",
+   "latest_action": "Prefiled",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2027&billid=258",
+   "text_version": "0076S.02I - Introduced",
+   "text_date": "",
+   "text_url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+   "status_updated": "2026-12-10",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "mo-2027-sb480",
+   "jurisdiction": "MO",
+   "session": "2027 Regular Session",
+   "session_end": "2027-05-14",
+   "bill": "SB 480",
+   "title": "Enacts requirements for certain reporting regarding the federal 340B drug program",
+   "official_title": "",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "title",
+    "summary",
+    "text"
+   ],
+   "text_mentions": 50,
+   "quote": "… INTRODUCED BY SENATOR NICOLA. 0667S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections …",
+   "introduced_date": "2026-12-01",
+   "sponsor": "Joe Nicola",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Introduced",
+   "stage_date": "2026-12-01",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-01",
+   "latest_action": "Prefiled",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2027&billid=83",
+   "text_version": "0667S.02I - Introduced",
+   "text_date": "",
+   "text_url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+   "status_updated": "2026-12-17",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2025-hb1455",
@@ -5800,8 +5616,8 @@
    "sponsor": "Barton",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Passed the House",
-   "stage_date": "2025-02-13",
+   "stage": "Did not pass",
+   "stage_date": "2025-03-04",
    "failed_vote": "",
    "latest_action_date": "2025-03-04",
    "latest_action": "Died In Committee",
@@ -5812,7 +5628,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2025/html/HB/1400-1499/HB1455PS.htm",
    "status_updated": "2025-03-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2025-hb1474",
@@ -5836,8 +5652,8 @@
    "sponsor": "Currie",
    "cosponsors": 1,
    "committees": "",
-   "stage": "Passed the legislature",
-   "stage_date": "2025-03-05",
+   "stage": "Did not pass",
+   "stage_date": "2025-03-31",
    "failed_vote": "",
    "latest_action_date": "2025-03-31",
    "latest_action": "Died In Conference",
@@ -5848,7 +5664,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2025/html/HB/1400-1499/HB1474PS.htm",
    "status_updated": "2025-04-01",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2025-hb856",
@@ -5882,7 +5698,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2025/html/HB/0800-0899/HB0856SG.htm",
    "status_updated": "2025-04-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2025-sb2751",
@@ -5907,8 +5723,8 @@
    "sponsor": "Hopson",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-20",
+   "stage": "Did not pass",
+   "stage_date": "2025-02-04",
    "failed_vote": "",
    "latest_action_date": "2025-02-04",
    "latest_action": "Died In Committee",
@@ -5919,7 +5735,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2025/html/SB/2700-2799/SB2751IN.htm",
    "status_updated": "2025-02-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-hb1434",
@@ -5941,8 +5757,8 @@
    "sponsor": "Gibbs (72nd)",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-16",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -5953,7 +5769,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/HB/1400-1499/HB1434IN.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-hb1666",
@@ -5975,8 +5791,8 @@
    "sponsor": "Zuber",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-19",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -5987,7 +5803,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/HB/1600-1699/HB1666IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-hb1672",
@@ -6009,8 +5825,8 @@
    "sponsor": "Scoggin",
    "cosponsors": 2,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-19",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -6021,7 +5837,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/HB/1600-1699/HB1672IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-hb533",
@@ -6043,8 +5859,8 @@
    "sponsor": "Yancey",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-12",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -6055,7 +5871,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/HB/0500-0599/HB0533IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-sb2555",
@@ -6077,8 +5893,8 @@
    "sponsor": "McCaughn",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-19",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -6089,7 +5905,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/SB/2500-2599/SB2555IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-sb2575",
@@ -6111,8 +5927,8 @@
    "sponsor": "Parks",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-19",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -6123,7 +5939,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/SB/2500-2599/SB2575IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ms-2026-sb2576",
@@ -6145,8 +5961,8 @@
    "sponsor": "England",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-01-19",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-03",
    "failed_vote": "",
    "latest_action_date": "2026-02-03",
    "latest_action": "Died In Committee",
@@ -6157,7 +5973,7 @@
    "text_date": "",
    "text_url": "http://billstatus.ls.state.ms.us/documents/2026/html/SB/2500-2599/SB2576IN.htm",
    "status_updated": "2026-03-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "mt-2025-hb740",
@@ -6175,7 +5991,7 @@
    ],
    "text_mentions": 2,
    "quote": "… which pharmacy reimbursement is based on an aggregation of more than one claim, rather than on a per- claim basis. (2)(3) \"Federally certified health entity\" means a 340B covered entity as described in 42 U.S.C. 256b(a)(4). (4) \"Independent pharmacy\" means a pharmacy as defined in 37-7-101 that: (a) is licensed with the board of pharmacy …",
-   "introduced_date": "2024-12-08",
+   "introduced_date": "2025-02-25",
    "sponsor": "Marta Bertoglio",
    "cosponsors": 0,
    "committees": "",
@@ -6191,41 +6007,75 @@
    "text_date": "",
    "text_url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=313861",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
-   "bill_id": "mt-2027-lc472",
+   "bill_id": "mt-2027-hb124",
    "jurisdiction": "MT",
    "session": "2027 Regular Session",
    "session_end": "2027-04-30",
-   "bill": "LC 472",
-   "title": "Revise unfair trade practices and consumer protections involving prescription drugs, contract pharmacies and reporting under the federal 340B program",
+   "bill": "HB 124",
+   "title": "Revise state auditor administrative statutes",
    "official_title": "",
    "role": "",
    "kinds": [],
    "summary": "",
    "names_program_in": [
-    "title"
+    "text"
    ],
-   "text_mentions": null,
-   "quote": "Revise unfair trade practices and consumer protections involving prescription drugs, contract pharmacies and reporting under the federal 340B program",
-   "introduced_date": "2026-09-24",
-   "sponsor": "",
+   "text_mentions": 1,
+   "quote": "… but are not limited to payment of a lower dispensing fee or requiring an add-on payment. (2) A patient eligible to receive drugs under an agreement covered by 42 U.S.C. 256b may not be discriminated against through conditions imposed on a federally certified health entity or its contract pharmacy through which the patient is eligible to …",
+   "introduced_date": "2026-12-14",
+   "sponsor": "Greg Overstreet",
    "cosponsors": 0,
    "committees": "",
    "stage": "Introduced",
-   "stage_date": "2026-09-24",
+   "stage_date": "2026-12-14",
    "failed_vote": "",
-   "latest_action_date": "2026-09-24",
-   "latest_action": "(LC) Drafter Assigned",
+   "latest_action_date": "2026-12-14",
+   "latest_action": "(H) Introduced",
    "law": "",
    "same_as": "",
-   "bill_url": "https://bills.legmt.gov/#/lc/bill/3/LC0472",
-   "text_version": "",
+   "bill_url": "https://bills.legmt.gov/#/laws/bill/3/LC0603?open_tab=sum",
+   "text_version": "HB0124_1.pdf",
    "text_date": "",
-   "text_url": "",
-   "status_updated": "2026-10-16",
-   "retrieved": "2026-12-02"
+   "text_url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+   "status_updated": "2026-12-15",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "mt-2027-hb177",
+   "jurisdiction": "MT",
+   "session": "2027 Regular Session",
+   "session_end": "2027-04-30",
+   "bill": "HB 177",
+   "title": "Generally revise state auditor statutes",
+   "official_title": "",
+   "role": "",
+   "kinds": [],
+   "summary": "",
+   "names_program_in": [
+    "text"
+   ],
+   "text_mentions": 2,
+   "quote": "… subscriber, covered person, beneficiary, dependent, or other individual participating in a health benefit plan. (3) \"Federally certified health entity\" means a 340B covered entity as described in 42 U.S.C. 256b(a)(4). (4) \"Health benefit plan\" means a policy, contract, certificate, or agreement entered into, offered, or issued by a …",
+   "introduced_date": "2026-12-15",
+   "sponsor": "Kerri Seekins-Crowe",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Introduced",
+   "stage_date": "2026-12-15",
+   "failed_vote": "",
+   "latest_action_date": "2026-12-15",
+   "latest_action": "(H) Introduced",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://bills.legmt.gov/#/laws/bill/3/LC0602?open_tab=sum",
+   "text_version": "HB0177_1.pdf",
+   "text_date": "",
+   "text_url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+   "status_updated": "2026-12-17",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nc-2025-hb163",
@@ -6261,7 +6111,7 @@
    "text_date": "",
    "text_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H163v3.pdf",
    "status_updated": "2026-11-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nc-2025-sb479",
@@ -6298,7 +6148,7 @@
    "text_date": "",
    "text_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S479v8.pdf",
    "status_updated": "2026-11-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nc-2025-sb517",
@@ -6336,7 +6186,7 @@
    "text_date": "",
    "text_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S517v1.pdf",
    "status_updated": "2026-11-05",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nd-69-hb1473",
@@ -6372,7 +6222,7 @@
    "text_date": "",
    "text_url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1047-02000.pdf",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ne-109-lb168",
@@ -6409,7 +6259,7 @@
    "text_date": "",
    "text_url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB168.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nh-2025-sb253",
@@ -6431,8 +6281,8 @@
    "sponsor": "Tara Reardon",
    "cosponsors": 1,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-23",
+   "stage": "Did not pass",
+   "stage_date": "2025-03-06",
    "failed_vote": "2025-03-06 Inexpedient to Legislate, MA, VV === BILL KILLED ===; 03/06/2025;  SJ 6",
    "latest_action_date": "2025-03-06",
    "latest_action": "Inexpedient to Legislate, MA, VV === BILL KILLED ===; 03/06/2025;  SJ 6",
@@ -6443,7 +6293,7 @@
    "text_date": "",
    "text_url": "",
    "status_updated": "2025-11-29",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nh-2026-hb1755",
@@ -6481,7 +6331,7 @@
    "text_date": "",
    "text_url": "https://gc.nh.gov/bill_Status/pdf.aspx?id=24515&q=billVersion",
    "status_updated": "2026-10-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nh-2026-sb477",
@@ -6520,7 +6370,7 @@
    "text_date": "",
    "text_url": "https://gc.nh.gov/bill_Status/pdf.aspx?id=22038&q=billVersion",
    "status_updated": "2026-08-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nj-222-a3872",
@@ -6556,7 +6406,7 @@
    "text_date": "",
    "text_url": "https://pub.njleg.state.nj.us/Bills/2026/A4000/3872_I1.HTM",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nm-2025-hb78",
@@ -6593,41 +6443,7 @@
    "text_date": "",
    "text_url": "http://www.nmlegis.gov/Sessions/25%20Regular/final/HB0078.PDF",
    "status_updated": "2025-04-23",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "nv-83-bdr52511",
-   "jurisdiction": "NV",
-   "session": "2025 Regular Session",
-   "session_end": "2025-06-01",
-   "bill": "BDR 52-511",
-   "title": "Prohibits certain activities relating to the 340B Drug Pricing Program.",
-   "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
-   "names_program_in": [
-    "title"
-   ],
-   "text_mentions": null,
-   "quote": "Prohibits certain activities relating to the 340B Drug Pricing Program.",
-   "introduced_date": "2024-09-01",
-   "sponsor": "Joint Interim Standing Committee on Commerce and Labor (NRS 218E.320)",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2024-09-01",
-   "failed_vote": "",
-   "latest_action_date": "2024-09-01",
-   "latest_action": "Filed",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bdrs/List",
-   "text_version": "",
-   "text_date": "",
-   "text_url": "",
-   "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nv-83-sb149",
@@ -6652,8 +6468,8 @@
    "sponsor": "Jeff Stone",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-01-30",
+   "stage": "Did not pass",
+   "stage_date": "2025-04-12",
    "failed_vote": "",
    "latest_action_date": "2025-04-12",
    "latest_action": "(Pursuant to Joint Standing Rule No. 14.3.1, no further action allowed.)",
@@ -6664,7 +6480,7 @@
    "text_date": "",
    "text_url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB149.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "nv-83-sb389",
@@ -6700,7 +6516,7 @@
    "text_date": "",
    "text_url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB389_EN.pdf",
    "status_updated": "2026-11-19",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a10842",
@@ -6736,7 +6552,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/A10842A",
    "status_updated": "2026-04-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a1466",
@@ -6770,7 +6586,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=A1466&term=2025&Text=Y",
    "status_updated": "2026-09-17",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a2397",
@@ -6807,7 +6623,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=A2397&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a4100",
@@ -6843,7 +6659,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=A4100&term=2025&Text=Y",
    "status_updated": "2026-04-22",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a4604",
@@ -6879,7 +6695,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=A4604&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a6222",
@@ -6918,7 +6734,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=A6222&term=2025&Text=Y",
    "status_updated": "2026-05-08",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a6987",
@@ -6956,7 +6772,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/A6987A",
    "status_updated": "2026-05-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a7817",
@@ -6990,7 +6806,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/A7817A",
    "status_updated": "2026-03-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-a8747",
@@ -7014,8 +6830,8 @@
    "sponsor": "Kalman Yeger",
    "cosponsors": 5,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-06-02",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-24",
    "failed_vote": "",
    "latest_action_date": "2026-03-24",
    "latest_action": "ENACTING CLAUSE STRICKEN",
@@ -7026,79 +6842,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/A8747A",
    "status_updated": "2026-03-24",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ny-20252026-k718",
-   "jurisdiction": "NY",
-   "session": "2025 Regular Session",
-   "session_end": "2026-12-31",
-   "bill": "K 718",
-   "title": "Congratulating Mark Malahosky upon the occasion of his retirement after 35 years of distinguished service in the field of pharmacy and healthcare",
-   "official_title": "",
-   "role": "mention",
-   "kinds": [],
-   "summary": "A resolution honoring a retiring pharmacist; it notes his expertise in 340B and his roles in two groups of 340B providers.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 3,
-   "quote": "… role in expanding access to care and ensuring medication affordability for the most vulnerable populations; and WHEREAS, Mark Malahosky became a renowned expert on the 340B Drug Pricing Program, which enables safety net providers to purchase medications at a reduced cost and reinvest the savings into comprehensive care for underserved …",
-   "introduced_date": "2025-06-06",
-   "sponsor": "Harry B. Bronson",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Passed the Assembly",
-   "stage_date": "2025-06-06",
-   "failed_vote": "",
-   "latest_action_date": "2025-06-06",
-   "latest_action": "ADOPTED",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://legislation.nysenate.gov/api/3/bills/2025-2026/K718?summary=&detail=",
-   "text_version": "K718",
-   "text_date": "",
-   "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=K718&term=2025&Text=Y",
-   "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ny-20252026-r1722",
-   "jurisdiction": "NY",
-   "session": "2025 Regular Session",
-   "session_end": "2026-12-31",
-   "bill": "R 1722",
-   "title": "Senate budget resolution in response to the 2026-2027 Executive Budget submission",
-   "official_title": "",
-   "role": "part",
-   "kinds": [
-    "contract-pharmacy",
-    "payer-nondiscrimination",
-    "other"
-   ],
-   "summary": "A Senate resolution on the state budget; it puts forward language to bar drug makers, pharmacy benefit managers and other third parties from placing one-sided limits on 340B providers, and directs added funds to providers in financial hardship from 340B changes.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 2,
-   "quote": "… Center. -The Senate directs the Department of Health to make additional investments to providers who have demonstrated financial hardship resulting from reforms in the 340B programs. Capital Projects (S.9004-B) * The Senate modifies the Executive All Funds recommendation of $1.4 billion and increases by $306 million for a total of $1.7 …",
-   "introduced_date": "2026-03-09",
-   "sponsor": "Andrea Stewart-Cousins",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2026-03-12",
-   "failed_vote": "",
-   "latest_action_date": "2026-03-12",
-   "latest_action": "ADOPTED",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://legislation.nysenate.gov/api/3/bills/2025-2026/R1722?summary=&detail=",
-   "text_version": "R1722",
-   "text_date": "",
-   "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=R1722&term=2025&Text=Y",
-   "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s1794",
@@ -7135,7 +6879,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S1794&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s1913",
@@ -7174,7 +6918,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S1913&term=2025&Text=Y",
    "status_updated": "2026-06-06",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s1917",
@@ -7210,7 +6954,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/S1917A",
    "status_updated": "2026-05-06",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s3425",
@@ -7244,7 +6988,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S3425&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s371",
@@ -7280,7 +7024,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S371&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s6000",
@@ -7304,8 +7048,8 @@
    "sponsor": "Simcha Felder",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-03-04",
+   "stage": "Did not pass",
+   "stage_date": "2025-05-27",
    "failed_vote": "",
    "latest_action_date": "2025-05-27",
    "latest_action": "RECOMMIT, ENACTING CLAUSE STRICKEN",
@@ -7316,7 +7060,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S6000&term=2025&Text=Y",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s8257",
@@ -7352,7 +7096,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/S8257A",
    "status_updated": "2026-04-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s8380",
@@ -7390,7 +7134,7 @@
    "text_date": "",
    "text_url": "http://legislation.nysenate.gov/pdf/bills/2025/S8380A",
    "status_updated": "2026-05-15",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ny-20252026-s9434",
@@ -7424,7 +7168,7 @@
    "text_date": "",
    "text_url": "http://assembly.state.ny.us/leg/?sh=printbill&bn=S9434&term=2025&Text=Y",
    "status_updated": "2026-05-12",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-hb276",
@@ -7462,7 +7206,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/html/",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-hb780",
@@ -7496,7 +7240,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/html/",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-hb890",
@@ -7533,7 +7277,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/html/",
    "status_updated": "2026-11-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-hb96",
@@ -7570,7 +7314,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/html/",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-sb198",
@@ -7608,7 +7352,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/html/",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "oh-136-sb386",
@@ -7642,7 +7386,7 @@
    "text_date": "",
    "text_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/html/",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ok-2025-hb2048",
@@ -7658,7 +7402,7 @@
     "payer-nondiscrimination",
     "other"
    ],
-   "summary": "Would bar insurers and pharmacy benefit managers from paying 340B entities less or adding fees because of 340B, and bar drug makers from restricting delivery of 340B drugs to them or their contract pharmacies. A 340B entity would have to contract with any willing pharmacy within 15 miles.",
+   "summary": "Bars insurers and pharmacy benefit managers from paying 340B entities less or adding fees because of 340B, and bars drug makers from restricting delivery of 340B drugs to them or their contract pharmacies. A 340B entity has to contract with any willing pharmacy within 15 miles.",
    "names_program_in": [
     "title",
     "text"
@@ -7669,8 +7413,8 @@
    "sponsor": "Stinson; Howard",
    "cosponsors": 0,
    "committees": "",
-   "stage": "Sent to the governor",
-   "stage_date": "2025-05-12",
+   "stage": "Became law",
+   "stage_date": "2025-05-29",
    "failed_vote": "",
    "latest_action_date": "2025-05-29",
    "latest_action": "Filed with Secretary of State",
@@ -7681,7 +7425,7 @@
    "text_date": "",
    "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2048%20ENR.PDF",
    "status_updated": "2025-05-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ok-2025-sb1030",
@@ -7718,7 +7462,7 @@
    "text_date": "",
    "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20INT/SB/SB1030%20INT.PDF",
    "status_updated": "2025-03-06",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ok-2025-sb1063",
@@ -7755,120 +7499,7 @@
    "text_date": "",
    "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20INT/SB/SB1063%20INT.PDF",
    "status_updated": "2025-11-26",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ok-2026-hb2048",
-   "jurisdiction": "OK",
-   "session": "2026 Regular Session",
-   "session_end": "2026-05-29",
-   "bill": "HB 2048",
-   "title": "Prescriptions; 340B Nondiscrimination Act; definitions; discriminatory actions; reimbursement; manufacturer; distributor; enforcement; Attorney General; Insurance Commissioner; violations; federal preemption; effective date.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy",
-    "payer-nondiscrimination",
-    "other"
-   ],
-   "summary": "Would bar insurers and pharmacy benefit managers from paying 340B entities less or adding fees because of 340B, and bar drug makers from restricting delivery of 340B drugs to them or their contract pharmacies. A 340B entity would have to contract with any willing pharmacy within 15 miles.",
-   "names_program_in": [
-    "title",
-    "text"
-   ],
-   "text_mentions": 71,
-   "quote": "An Act ENROLLED HOUSE BILL NO. 2048 By: Stinson, Deck, Moore, Archer and Hefner of the House and Howard of the Senate An Act relating to prescriptions; creating the 340B Nondiscrimination Act; defining terms; prohibiting certain discriminatory actions related to reimbursement of certain entities; making certain provisions inapplicable …",
-   "introduced_date": "2025-02-03",
-   "sponsor": "Stinson; Howard",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Sent to the governor",
-   "stage_date": "2025-05-12",
-   "failed_vote": "",
-   "latest_action_date": "2025-05-29",
-   "latest_action": "Filed with Secretary of State",
-   "law": "",
-   "same_as": "",
-   "bill_url": "http://www.oklegislature.gov/BillInfo.aspx?Bill=HB2048&session=2600",
-   "text_version": "Enrolled (final version)",
-   "text_date": "",
-   "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2048%20ENR.PDF",
-   "status_updated": "2026-07-09",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ok-2026-sb1030",
-   "jurisdiction": "OK",
-   "session": "2026 Regular Session",
-   "session_end": "2026-05-29",
-   "bill": "SB 1030",
-   "title": "Prescription drug pricing; prohibiting certain action. Effective date.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy",
-    "payer-nondiscrimination"
-   ],
-   "summary": "Would bar insurers and pharmacy benefit managers from paying 340B entities less or setting different terms for them than for other pharmacies, and would bar drug makers and distributors from withholding 340B pricing or limiting drugs dispensed under contract pharmacy agreements.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 70,
-   "quote": "STATE OF OKLAHOMA 1st Session of the 60th Legislature (2025) SENATE BILL 1030 By: Howard AS INTRODUCED An Act relating to prescription drug pricing; creating the 340B Drug Pricing Nondiscrimination Act; providing short title; defining terms; prohibiting certain reimbursement rates; prohibiting certain terms or conditions on a 340B …",
-   "introduced_date": "2025-02-03",
-   "sponsor": "Howard; Stinson",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-03",
-   "failed_vote": "",
-   "latest_action_date": "2025-03-05",
-   "latest_action": "Coauthored by Representative Deck",
-   "law": "",
-   "same_as": "",
-   "bill_url": "http://www.oklegislature.gov/BillInfo.aspx?Bill=SB1030&session=2600",
-   "text_version": "Introduced",
-   "text_date": "",
-   "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20INT/SB/SB1030%20INT.PDF",
-   "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "ok-2026-sb1063",
-   "jurisdiction": "OK",
-   "session": "2026 Regular Session",
-   "session_end": "2026-05-29",
-   "bill": "SB 1063",
-   "title": "Prescriptions; creating the Oklahoma Health Care Safety Net and Affordable Prescriptions Accessibility Act; prohibiting certain actions; providing for enforcement by Attorney General and Insurance Commissioner. Effective date.",
-   "official_title": "",
-   "role": "main",
-   "kinds": [
-    "contract-pharmacy",
-    "payer-nondiscrimination"
-   ],
-   "summary": "Would bar insurers and pharmacy benefit managers from paying 340B entities less or setting different terms for them than for other pharmacies, and would bar drug makers and distributors from blocking delivery of 340B drugs to contract pharmacies.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 42,
-   "quote": "… in the Oklahoma Statutes as Section 5400 of Title 36, unless there is created a duplication in numbering, reads as follows: As used in this act: Req. No. 759 Page 1 1. “340B drug” means a drug that has been subject to any offer for reduced prices by a manufacturer pursuant to 42 U.S.C., Section 256b, and is purchased by a covered entity as …",
-   "introduced_date": "2025-02-03",
-   "sponsor": "Rosino",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-03",
-   "failed_vote": "",
-   "latest_action_date": "2025-02-04",
-   "latest_action": "Second Reading referred to Health and Human Services",
-   "law": "",
-   "same_as": "",
-   "bill_url": "http://www.oklegislature.gov/BillInfo.aspx?Bill=SB1063&session=2600",
-   "text_version": "Introduced",
-   "text_date": "",
-   "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20INT/SB/SB1063%20INT.PDF",
-   "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ok-2026-sb252",
@@ -7902,7 +7533,7 @@
    "text_date": "",
    "text_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20INT/SB/SB252%20INT.PDF",
    "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "or-2025r1-hb2057",
@@ -7930,7 +7561,7 @@
    "stage": "Introduced",
    "stage_date": "2025-01-13",
    "failed_vote": "",
-   "latest_action_date": "2025-06-28",
+   "latest_action_date": "2025-06-27",
    "latest_action": "In committee upon adjournment.",
    "law": "",
    "same_as": "",
@@ -7939,7 +7570,7 @@
    "text_date": "",
    "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2057/Introduced",
    "status_updated": "2025-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "or-2025r1-hb2385",
@@ -7968,7 +7599,7 @@
    "stage": "Became law",
    "stage_date": "2025-06-11",
    "failed_vote": "",
-   "latest_action_date": "2025-06-24",
+   "latest_action_date": "2025-06-23",
    "latest_action": "Chapter 297, (2025 Laws): effective on the 91st day following adjournment sine die.",
    "law": "",
    "same_as": "",
@@ -7977,7 +7608,7 @@
    "text_date": "",
    "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2385/Enrolled",
    "status_updated": "2025-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "or-2025r1-hb3212",
@@ -8002,7 +7633,7 @@
    "stage": "Introduced",
    "stage_date": "2025-01-13",
    "failed_vote": "",
-   "latest_action_date": "2025-06-28",
+   "latest_action_date": "2025-06-27",
    "latest_action": "In committee upon adjournment.",
    "law": "",
    "same_as": "",
@@ -8011,7 +7642,7 @@
    "text_date": "",
    "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3212/Introduced",
    "status_updated": "2025-09-25",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "or-2025r1-hb3226",
@@ -8036,7 +7667,7 @@
    "stage": "Became law",
    "stage_date": "2025-06-11",
    "failed_vote": "",
-   "latest_action_date": "2025-06-24",
+   "latest_action_date": "2025-06-23",
    "latest_action": "Chapter 303, (2025 Laws): effective on the 91st day following adjournment sine die.",
    "law": "",
    "same_as": "",
@@ -8045,7 +7676,44 @@
    "text_date": "",
    "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3226/Enrolled",
    "status_updated": "2025-06-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "or-2025r1-hb3409",
+   "jurisdiction": "OR",
+   "session": "2025 Regular Session",
+   "session_end": "2025-06-30",
+   "bill": "HB 3409",
+   "title": "Relating to health care; and prescribing an effective date.",
+   "official_title": "",
+   "role": "main",
+   "kinds": [
+    "payer-nondiscrimination"
+   ],
+   "summary": "Lets a pharmacy benefit manager or insurer require a 340B modifier on a claim unless the covered entity has sent its 340B drug data to a qualifying clearinghouse, and keeps the bans on paying 340B pharmacies less, charging them fees or keeping them out of networks.",
+   "names_program_in": [
+    "summary",
+    "text"
+   ],
+   "text_mentions": 29,
+   "quote": "… means a pharmacy capable of meeting the requirements applicable to specialty drugs. (15) “Third party administrator” means a person licensed under ORS 744.702. (16) “340B drug” means a covered drug that is subject to the cap on amounts required to be paid in 42 U.S.C. 256b(a)(1) and that is dispensed at a 340B pharmacy. [(16)] (17) “340B …",
+   "introduced_date": "2025-01-28",
+   "sponsor": "",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Became law",
+   "stage_date": "2025-06-17",
+   "failed_vote": "",
+   "latest_action_date": "2025-07-07",
+   "latest_action": "Chapter 346, (2025 Laws): Effective date September 26, 2025.",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3409",
+   "text_version": "Enrolled",
+   "text_date": "",
+   "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+   "status_updated": "2025-09-25",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "or-2025r1-sb533",
@@ -8083,7 +7751,7 @@
    "text_date": "",
    "text_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB533/Introduced",
    "status_updated": "2025-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "pa-20252026-hb2797",
@@ -8122,7 +7790,7 @@
    "text_date": "",
    "text_url": "https://www.palegis.us/legislation/bills/text/HTM/2025/0/HB2797/PN3953",
    "status_updated": "2026-10-21",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "pa-20252026-sb1486",
@@ -8159,7 +7827,7 @@
    "text_date": "",
    "text_url": "https://www.palegis.us/legislation/bills/text/HTM/2025/0/SB1486/PN2028",
    "status_updated": "2026-10-14",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ri-2025-hb5116",
@@ -8196,7 +7864,7 @@
    "text_date": "",
    "text_url": "http://webserver.rilegislature.gov/BillText/BillText25/HouseText25/H5116.pdf",
    "status_updated": "2025-03-07",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ri-2025-hb5634",
@@ -8235,7 +7903,7 @@
    "text_date": "",
    "text_url": "http://webserver.rilegislature.gov/BillText/BillText25/HouseText25/H5634Aaa.pdf",
    "status_updated": "2025-06-30",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ri-2025-sb114",
@@ -8274,41 +7942,7 @@
    "text_date": "",
    "text_url": "http://webserver.rilegislature.gov/BillText/BillText25/SenateText25/S0114Aaa.pdf",
    "status_updated": "2025-06-30",
-   "retrieved": "2026-12-02"
-  },
-  {
-   "bill_id": "sc-20252026-s639",
-   "jurisdiction": "SC",
-   "session": "2025-2026 Regular Session",
-   "session_end": "2026-11-08",
-   "bill": "S 639",
-   "title": "Artie McKnight, Board of Pharmacy",
-   "official_title": "",
-   "role": "mention",
-   "kinds": [],
-   "summary": "A Senate resolution honoring a retiring member of the state pharmacy board; it names 340B only in a list of hospital committees he serves on, one of which is the 340B Team.",
-   "names_program_in": [
-    "text"
-   ],
-   "text_mentions": 1,
-   "quote": "… serves on multiple committees at McLeod Regional Medical Center, including the Pharmacy and Therapeutics Committee, the Cancer and Infusion Medication Committee, the 340B Team, and the Pharmacy Standardization Affinity Group. Prior to accepting his current position, he was Pharmacy Business Manager for McLeod Health; and W hereas, Artie …",
-   "introduced_date": "2025-05-06",
-   "sponsor": "Cromer",
-   "cosponsors": 0,
-   "committees": "",
-   "stage": "Passed the Senate",
-   "stage_date": "2025-05-06",
-   "failed_vote": "",
-   "latest_action_date": "2025-05-06",
-   "latest_action": "Scrivener's error corrected",
-   "law": "",
-   "same_as": "",
-   "bill_url": "https://www.scstatehouse.gov/billsearch.php?billnumbers=639&session=126&summary=B",
-   "text_version": "05/06/2025",
-   "text_date": "",
-   "text_url": "https://www.scstatehouse.gov/sess126_2025-2026/prever/639_20250506.htm",
-   "status_updated": "2026-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "sd-2025-sb154",
@@ -8342,7 +7976,7 @@
    "text_date": "",
    "text_url": "https://mylrc.sdlegislature.gov/api/Documents/282241.pdf",
    "status_updated": "2025-03-13",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tn-114-hb1242",
@@ -8380,7 +8014,7 @@
    "text_date": "",
    "text_url": "https://capitol.tn.gov/Bills/114/Bill/HB1242.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tn-114-hb1648",
@@ -8417,7 +8051,7 @@
    "text_date": "",
    "text_url": "https://capitol.tn.gov/Bills/114/Amend/SA0748.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tn-114-sb1414",
@@ -8455,7 +8089,7 @@
    "text_date": "",
    "text_url": "https://capitol.tn.gov/Bills/114/Bill/SB1414.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tn-114-sb1654",
@@ -8492,7 +8126,7 @@
    "text_date": "",
    "text_url": "https://capitol.tn.gov/Bills/114/Amend/HA0830.pdf",
    "status_updated": "2026-10-31",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tx-89r-hb3265",
@@ -8529,7 +8163,7 @@
    "text_date": "",
    "text_url": "http://capitol.texas.gov/tlodocs/89R/billtext/html/HB03265H.HTM",
    "status_updated": "2025-05-10",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tx-89r-hb4422",
@@ -8565,7 +8199,7 @@
    "text_date": "",
    "text_url": "http://capitol.texas.gov/tlodocs/89R/billtext/html/HB04422I.HTM",
    "status_updated": "2025-04-02",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tx-90r-hb703",
@@ -8602,7 +8236,7 @@
    "text_date": "",
    "text_url": "http://capitol.texas.gov/tlodocs/90R/billtext/html/HB00703I.HTM",
    "status_updated": "2026-11-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "tx-90r-sb476",
@@ -8636,7 +8270,7 @@
    "text_date": "",
    "text_url": "http://capitol.texas.gov/tlodocs/90R/billtext/html/SB00476I.HTM",
    "status_updated": "2026-11-23",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2025-hb257",
@@ -8654,7 +8288,7 @@
    ],
    "text_mentions": 11,
    "quote": "… benefit plan renewed or entered into on or after July 1, 2026. Section 3, Section 31A-46-102 is amended to read: 31A-46-102 . Definitions. As used in this chapter: (1) \"340B drug\" means a drug purchased through the 340B drug discount program by a 340B entity. (2) \"340B drug discount program\" means the 340B drug discount program described in …",
-   "introduced_date": "2025-01-17",
+   "introduced_date": "2025-01-21",
    "sponsor": "Thurston, Norman K",
    "cosponsors": 1,
    "committees": "",
@@ -8670,7 +8304,7 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2025/bills/enrolled/HB0257.xml",
    "status_updated": "2025-03-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2025-hb519",
@@ -8697,7 +8331,7 @@
    "stage": "Passed the Senate",
    "stage_date": "2025-02-28",
    "failed_vote": "",
-   "latest_action_date": "2025-03-08",
+   "latest_action_date": "2025-03-07",
    "latest_action": "House/ filed",
    "law": "",
    "same_as": "",
@@ -8706,7 +8340,7 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2025/bills/introduced/HB0519.xml",
    "status_updated": "2025-03-18",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2025-sb69",
@@ -8726,7 +8360,7 @@
    ],
    "text_mentions": 24,
    "quote": "… Amendments 2025 GENERAL SESSION STATE OF UTAH Chief Sponsor: Evan J. Vickers House Sponsor: Steve Eliason LONG TITLE General Description: This bill addresses the 340B drug discount program. Highlighted Provisions: This bill: defines a term; prohibits certain conduct by a pharmaceutical manufacturer with respect to the 340B drug …",
-   "introduced_date": "2025-01-07",
+   "introduced_date": "2025-01-21",
    "sponsor": "Vickers, Evan J.",
    "cosponsors": 1,
    "committees": "",
@@ -8742,7 +8376,7 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2025/bills/enrolled/SB0069.xml",
    "status_updated": "2025-03-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2026-hb356",
@@ -8762,7 +8396,7 @@
    ],
    "text_mentions": 35,
    "quote": "… GENERAL SESSION STATE OF UTAH Chief Sponsor: Logan J. Monson Senate Sponsor: Evan J. Vickers LONG TITLE General Description: This bill amends provisions related to the 340B drug discount program. Highlighted Provisions: This bill: defines a 340B covered entity and a 340B eligible drug; clarifies prohibited actions under the 340B drug …",
-   "introduced_date": "2026-01-23",
+   "introduced_date": "2026-01-26",
    "sponsor": "Monson, Logan",
    "cosponsors": 1,
    "committees": "",
@@ -8778,7 +8412,7 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0356.xml",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2026-hb527",
@@ -8812,7 +8446,7 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0527.xml",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "ut-2026-sb300",
@@ -8832,14 +8466,14 @@
    ],
    "text_mentions": 22,
    "quote": "… into the fund described in Section 26C-1-103 . Section 42. Section 31A-46-311 is amended to read: 31A-46-311 Effective 01/01/28 . Prohibited actions with respect to the 340B drug discount program. (1) As used in this section, \"manufacturer\" means a pharmaceutical manufacturer, including an agent or affiliate of a pharmaceutical …",
-   "introduced_date": "2026-02-16",
+   "introduced_date": "2026-02-17",
    "sponsor": "Blouin, Nate",
    "cosponsors": 0,
    "committees": "",
    "stage": "Introduced",
    "stage_date": "2026-02-17",
    "failed_vote": "",
-   "latest_action_date": "2026-03-07",
+   "latest_action_date": "2026-03-06",
    "latest_action": "Senate/ filed",
    "law": "",
    "same_as": "",
@@ -8848,7 +8482,44 @@
    "text_date": "",
    "text_url": "https://le.utah.gov/Session/2026/bills/introduced/SB0300S01.xml",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
+  },
+  {
+   "bill_id": "va-2026s1-hb30",
+   "jurisdiction": "VA",
+   "session": "2026, 1st Special Session",
+   "session_end": "2026-05-01",
+   "bill": "HB 30",
+   "title": "Budget Bill.",
+   "official_title": "",
+   "role": "part",
+   "kinds": [
+    "reporting",
+    "medicaid"
+   ],
+   "summary": "In the state budget, requires each 340B covered entity to report quarterly to the Medicaid agency on each 340B drug it dispenses to a Medicaid enrollee, which the agency uses to find duplicate discounts and to report the value of 340B discounts yearly.",
+   "names_program_in": [
+    "text"
+   ],
+   "text_mentions": 8,
+   "quote": "… any changes to the reimbursement system as currently defined; subsequent authority must be granted to implement any specific recommended modifications. UUUUU.1. Each 340B covered entity that dispenses a 340B drug to a Medicaid enrollee shall report such information to the Department of Medical Assistance Services (DMAS), on a quarterly …",
+   "introduced_date": "2025-12-17",
+   "sponsor": "Luke E. Torian",
+   "cosponsors": 0,
+   "committees": "",
+   "stage": "Became law",
+   "stage_date": "2026-06-29",
+   "failed_vote": "",
+   "latest_action_date": "2026-06-29",
+   "latest_action": "Acts of Assembly Chapter text (CHAP0001)",
+   "law": "",
+   "same_as": "",
+   "bill_url": "https://lis.virginia.gov/bill-details/20262/HB30",
+   "text_version": "Chaptered",
+   "text_date": "",
+   "text_url": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+   "status_updated": "2026-11-10",
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "vt-20252026-h202",
@@ -8885,7 +8556,7 @@
    "text_date": "",
    "text_url": "http://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0202/H-0202%20As%20Introduced.pdf",
    "status_updated": "2026-07-02",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "vt-20252026-h266",
@@ -8923,7 +8594,7 @@
    "text_date": "",
    "text_url": "http://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT055/ACT055%20As%20Enacted.pdf",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "vt-20252026-h611",
@@ -8959,7 +8630,7 @@
    "text_date": "",
    "text_url": "http://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT120/ACT120%20As%20Enacted.pdf",
    "status_updated": "2026-10-27",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-hb1197",
@@ -8996,7 +8667,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/House%20Bills/1197.htm",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-hb1198",
@@ -9033,7 +8704,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/House%20Bills/1198-S.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-hb2145",
@@ -9070,7 +8741,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/House%20Bills/2145-S2.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-sb5166",
@@ -9107,7 +8778,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Bills/5166.htm",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-sb5167",
@@ -9144,7 +8815,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/5167-S.PL.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-sb5810",
@@ -9181,7 +8852,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Bills/5810.htm",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-sb5981",
@@ -9219,7 +8890,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/5981-S2.PL.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wa-20252026-sb5998",
@@ -9255,7 +8926,7 @@
    "text_date": "",
    "text_url": "http://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/5998-S.PL.htm",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wi-2025-ab173",
@@ -9279,8 +8950,8 @@
    "sponsor": "Novak; Tranel; Allen; Armstrong; Brooks; Callahan; Fitzgerald; B. Jacobson; Joers; Kirsch; Kitchens; Knodl; Kreibich; McCarville; Miresse; Mursau; O'Connor; Sortwell; Tittl; Wichgers; Tucker",
    "cosponsors": 18,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-04-09",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-23",
    "failed_vote": "2026-03-23 Failed to pass pursuant to Senate Joint Resolution 1",
    "latest_action_date": "2026-03-23",
    "latest_action": "Failed to pass pursuant to Senate Joint Resolution 1",
@@ -9291,7 +8962,7 @@
    "text_date": "",
    "text_url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB173",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wi-2025-ab62",
@@ -9315,8 +8986,8 @@
    "sponsor": "Subeck; Spaude; Johnson; Anderson; Andraca; Arney; Bare; Billings; Brown; Cruz; DeSanto; DeSmidt; Doyle; Emerson; Fitzgerald; Goodwin; Haywood; Hong; Hysell; J. Jacobson; Joers; Kirsch; Madison; Mayadev; McCarville; McGuire; Miresse; Moore Omokunde; Neubauer; Ortiz-Velez; Palmeri; Phelps; Prado; Rivera-Wagner; Roe; Sheehan; Sinicki; Snodgrass; Stroud; Stubbs; Taylor; Tenorio; Udell; Vining",
    "cosponsors": 14,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-24",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-23",
    "failed_vote": "2026-03-23 Failed to pass pursuant to Senate Joint Resolution 1",
    "latest_action_date": "2026-03-23",
    "latest_action": "Failed to pass pursuant to Senate Joint Resolution 1",
@@ -9327,7 +8998,7 @@
    "text_date": "",
    "text_url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB62",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wi-2025-sb203",
@@ -9351,8 +9022,8 @@
    "sponsor": "Felzkowski; Marklein; Cabral-Guevara; Dassler-Alfheim; Drake; Habush Sinykin; L. Johnson; Keyeski; Larson; Nass; Pfaff; Quinn; Ratcliff; Roys; Spreitzer; Wanggaard; Wimberger; James",
    "cosponsors": 22,
    "committees": "",
-   "stage": "Reported by committee",
-   "stage_date": "2025-08-21",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-23",
    "failed_vote": "2026-03-23 Failed to pass pursuant to Senate Joint Resolution 1",
    "latest_action_date": "2026-03-23",
    "latest_action": "Failed to pass pursuant to Senate Joint Resolution 1",
@@ -9363,7 +9034,7 @@
    "text_date": "",
    "text_url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB203",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wi-2025-sb50",
@@ -9387,8 +9058,8 @@
    "sponsor": "Pfaff; Hesselbein; Drake; Carpenter; Dassler-Alfheim; Habush Sinykin; L. Johnson; Keyeski; Ratcliff; Roys; Smith; Spreitzer; Wall; Wirch",
    "cosponsors": 42,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2025-02-21",
+   "stage": "Did not pass",
+   "stage_date": "2026-03-23",
    "failed_vote": "2026-03-23 Failed to pass pursuant to Senate Joint Resolution 1",
    "latest_action_date": "2026-03-23",
    "latest_action": "Failed to pass pursuant to Senate Joint Resolution 1",
@@ -9399,7 +9070,7 @@
    "text_date": "",
    "text_url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB50",
    "status_updated": "2026-11-26",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wv-2025-hb2831",
@@ -9433,7 +9104,7 @@
    "text_date": "",
    "text_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2831%20intr.htm&yr=2025&sesstype=RS&i=2831",
    "status_updated": "2025-02-24",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wv-2025-hb3068",
@@ -9467,7 +9138,7 @@
    "text_date": "",
    "text_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3068%20intr.htm&yr=2025&sesstype=RS&i=3068",
    "status_updated": "2025-03-03",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wv-2025-sb675",
@@ -9504,7 +9175,7 @@
    "text_date": "",
    "text_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb675%20intr.htm&yr=2025&sesstype=RS&i=675",
    "status_updated": "2025-03-29",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wv-2025-sb852",
@@ -9540,7 +9211,7 @@
    "text_date": "",
    "text_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb852%20intr.htm&yr=2025&sesstype=RS&i=852",
    "status_updated": "2025-03-20",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wv-2026-sb907",
@@ -9576,7 +9247,7 @@
    "text_date": "",
    "text_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb907%20intr.htm&yr=2026&sesstype=RS&i=907",
    "status_updated": "2026-10-28",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   },
   {
    "bill_id": "wy-2026-hb179",
@@ -9600,10 +9271,10 @@
    "sponsor": "Singh",
    "cosponsors": 3,
    "committees": "",
-   "stage": "Introduced",
-   "stage_date": "2026-02-12",
+   "stage": "Did not pass",
+   "stage_date": "2026-02-13",
    "failed_vote": "",
-   "latest_action_date": "2026-02-14",
+   "latest_action_date": "2026-02-13",
    "latest_action": "H Failed Introduction 31-29-2-0-0",
    "law": "",
    "same_as": "",
@@ -9612,7 +9283,7 @@
    "text_date": "",
    "text_url": "https://wyoleg.gov/2026/Introduced/HB0179.pdf",
    "status_updated": "2026-07-15",
-   "retrieved": "2026-12-02"
+   "retrieved": "2026-12-21"
   }
  ]
 }

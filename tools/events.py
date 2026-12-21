@@ -34,12 +34,11 @@ import csv
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from federal import CONGRESS, CONGRESS_ENDS, STEPS as CONGRESS_CODES, plain, read_statuses  # noqa: E402
-from fetch_state_texts import bill_id, web_address  # noqa: E402
+from federal import CONGRESS, CONGRESS_ENDS, STEPS as CONGRESS_CODES, eastern_today, plain, read_statuses  # noqa: E402
+from fetch_state_texts import bill_id, state_bills, web_address  # noqa: E402
 
 COLUMNS = ["event_id", "day", "time", "jurisdiction", "kind", "bill_id", "bill", "notice_id", "what", "body", "where", "link", "source", "retrieved"]
 # The place code of rows that come from federal agencies' notices (Congress is US).
@@ -147,38 +146,35 @@ def state_of(jurisdiction_id: str) -> str:
 def main() -> None:
     found_dir, events_dir, congress_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
     out = out_dir / "events.csv"
-    today = date.today().isoformat()
+    today = eastern_today()
     table = json.loads((Path(__file__).parent.parent / "data" / "340b-bills.json").read_text(encoding="utf-8"))
     listed = {bill["bill_id"]: bill for bill in table["bills"]}
     rows: list[dict[str, str]] = []
 
     # 1. Steps of listed state bills.
     seen: set[str] = set()
-    for page in sorted(found_dir.glob("phrase*-page*.json")):
-        for bill in json.loads(page.read_text(encoding="utf-8"))["results"]:
-            if bill["jurisdiction"]["classification"] != "state":
+    for bill in state_bills(found_dir):
+        name = bill_id(bill)
+        if name not in listed or name in seen:
+            continue
+        seen.add(name)
+        for action in bill.get("actions", []):
+            kinds = sorted({STEP_KINDS[c] for c in action.get("classification") or [] if c in STEP_KINDS}, key=ORDER.index)
+            day = (action.get("date") or "")[:10]
+            if not kinds or len(day) != 10:
                 continue
-            name = bill_id(bill)
-            if name not in listed or name in seen:
-                continue
-            seen.add(name)
-            for action in bill.get("actions", []):
-                kinds = sorted({STEP_KINDS[c] for c in action.get("classification") or [] if c in STEP_KINDS}, key=ORDER.index)
-                day = (action.get("date") or "")[:10]
-                if not kinds or len(day) != 10:
-                    continue
-                rows.append({
-                    "event_id": f"{name}-step-{action['order']}",
-                    "day": day,
-                    "jurisdiction": listed[name]["jurisdiction"],
-                    "kind": kinds[-1],
-                    "bill_id": name,
-                    "bill": listed[name]["bill"],
-                    "what": " ".join((action.get("description") or "").split()),
-                    "body": (action.get("organization") or {}).get("name", ""),
-                    "link": listed[name]["bill_url"],
-                    "source": "the bill's record of steps",
-                })
+            rows.append({
+                "event_id": f"{name}-step-{action['order']}",
+                "day": day,
+                "jurisdiction": listed[name]["jurisdiction"],
+                "kind": kinds[-1],
+                "bill_id": name,
+                "bill": listed[name]["bill"],
+                "what": " ".join((action.get("description") or "").split()),
+                "body": (action.get("organization") or {}).get("name", ""),
+                "link": listed[name]["bill_url"],
+                "source": "the bill's record of steps",
+            })
 
     # 1b. Steps of listed bills in Congress.
     for (kind, number), bill in sorted(read_statuses(congress_dir).items()):

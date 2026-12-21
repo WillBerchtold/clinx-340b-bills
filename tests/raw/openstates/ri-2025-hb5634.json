@@ -1,0 +1,357 @@
+{
+ "id": "ocd-bill/7f3995ec-90c6-49dc-a881-e8dd41eb9583",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:ri/government",
+  "name": "Rhode Island",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+  "name": "House",
+  "classification": "lower"
+ },
+ "identifier": "HB 5634",
+ "title": "AN ACT RELATING TO BUSINESSES AND PROFESSIONS -- DEFENDING AFFORDABLE PRESCRIPTION DRUG COSTS ACT",
+ "classification": [
+  "bill"
+ ],
+ "subject": [],
+ "extras": {},
+ "created_at": "2025-02-26T20:41:30.573953+00:00",
+ "updated_at": "2025-06-30T15:16:51.052153+00:00",
+ "openstates_url": "https://openstates.org/ri/bills/2025/HB5634/",
+ "first_action_date": "2025-02-26",
+ "latest_action_date": "2025-06-27",
+ "latest_action_description": "06/27/2025 Signed by Governor",
+ "latest_passage_date": "2025-06-20",
+ "abstracts": [
+  {
+   "abstract": "Prohibits any health insurer, pharmacy benefit manager, manufacturer or other third-party payor from discriminating against any 340B entity participating in a drug discount program.",
+   "note": "summary"
+  }
+ ],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "043eedc3-2c09-4cd9-b1ad-2f9199be4d2f",
+   "name": "Brien",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/89e9f600-0af5-471c-89bb-b27142def4c9",
+    "name": "Jon Brien",
+    "party": "Independent",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "49",
+     "division_id": "ocd-division/country:us/state:ri/sldl:49"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "7093e139-d4cb-486e-b33e-773d4bd72e15",
+   "name": "Baginski",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/c2b18728-5409-42b0-a789-d7f5bd717780",
+    "name": "Jackie Baginski",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "17",
+     "division_id": "ocd-division/country:us/state:ri/sldl:17"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "f4189be5-592a-4e54-9932-71b8567e5aa6",
+   "name": "Cotter",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/4ad02cf0-3ead-4bc4-84e3-d1c08c3aa11a",
+    "name": "Megan Cotter",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "39",
+     "division_id": "ocd-division/country:us/state:ri/sldl:39"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "2016cfdc-b61d-416e-ac1b-ed0e1c3b76f2",
+   "name": "Hopkins",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/bc0b7591-fb22-44c1-9766-49ea0d70d894",
+    "name": "Marie Hopkins",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "21",
+     "division_id": "ocd-division/country:us/state:ri/sldl:21"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "c50e1b52-31d8-41f1-929d-54fec27b212d",
+   "name": "Place",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/785df766-de25-496b-a823-e4ad64c462cb",
+    "name": "David Place",
+    "party": "Republican",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "47",
+     "division_id": "ocd-division/country:us/state:ri/sldl:47"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  }
+ ],
+ "actions": [
+  {
+   "id": "317bfd4a-bf16-40bd-b72e-29878fc4cbb6",
+   "organization": {
+    "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "02/26/2025 Introduced, referred to House Health & Human Services",
+   "date": "2025-02-26",
+   "classification": [
+    "introduction",
+    "referral-committee"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "31a18515-cca2-4afc-92e6-aeac40290f28",
+   "organization": {
+    "id": "ocd-organization/fce467b7-470b-41c2-be23-0ed00804b512",
+    "name": "Rhode Island General Assembly",
+    "classification": "legislature"
+   },
+   "description": "04/04/2025 Scheduled for hearing and/or consideration  (04/10/2025)",
+   "date": "2025-04-04",
+   "classification": [],
+   "order": 1,
+   "related_entities": []
+  },
+  {
+   "id": "bfaf8930-b222-4840-a6b9-046a7eb4d6d5",
+   "organization": {
+    "id": "ocd-organization/fce467b7-470b-41c2-be23-0ed00804b512",
+    "name": "Rhode Island General Assembly",
+    "classification": "legislature"
+   },
+   "description": "04/10/2025 Committee recommended measure be held for further study",
+   "date": "2025-04-10",
+   "classification": [
+    "committee-failure"
+   ],
+   "order": 2,
+   "related_entities": []
+  },
+  {
+   "id": "b33f10ab-57f9-4815-be93-56fed5cc7659",
+   "organization": {
+    "id": "ocd-organization/fce467b7-470b-41c2-be23-0ed00804b512",
+    "name": "Rhode Island General Assembly",
+    "classification": "legislature"
+   },
+   "description": "06/13/2025 Scheduled for consideration  (06/16/2025)",
+   "date": "2025-06-13",
+   "classification": [],
+   "order": 3,
+   "related_entities": []
+  },
+  {
+   "id": "2aba8624-4130-41bc-b2c0-3aca591d09e6",
+   "organization": {
+    "id": "ocd-organization/fce467b7-470b-41c2-be23-0ed00804b512",
+    "name": "Rhode Island General Assembly",
+    "classification": "legislature"
+   },
+   "description": "06/13/2025 Proposed Substitute",
+   "date": "2025-06-13",
+   "classification": [
+    "substitution"
+   ],
+   "order": 4,
+   "related_entities": []
+  },
+  {
+   "id": "31d4fe2a-8b73-417c-a85d-2c85afc911e2",
+   "organization": {
+    "id": "ocd-organization/fce467b7-470b-41c2-be23-0ed00804b512",
+    "name": "Rhode Island General Assembly",
+    "classification": "legislature"
+   },
+   "description": "06/16/2025 Committee recommends passage of Sub A",
+   "date": "2025-06-16",
+   "classification": [
+    "committee-passage-favorable"
+   ],
+   "order": 5,
+   "related_entities": []
+  },
+  {
+   "id": "5d48ebdf-a0c3-497b-a4f5-d265bc881ca2",
+   "organization": {
+    "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "06/16/2025 Placed on House Calendar  (06/18/2025)",
+   "date": "2025-06-16",
+   "classification": [
+    "reading-3"
+   ],
+   "order": 6,
+   "related_entities": []
+  },
+  {
+   "id": "8601e427-e760-4dbc-afe9-16f8666d9563",
+   "organization": {
+    "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "06/18/2025 House passed Sub A",
+   "date": "2025-06-18",
+   "classification": [
+    "passage"
+   ],
+   "order": 7,
+   "related_entities": []
+  },
+  {
+   "id": "79a7f544-99f9-4aec-821f-7f2b8430960e",
+   "organization": {
+    "id": "ocd-organization/bea6e1af-6d6b-4a81-8040-499daf785244",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "06/18/2025 Placed on Senate Calendar  (06/20/2025)",
+   "date": "2025-06-18",
+   "classification": [
+    "reading-3"
+   ],
+   "order": 8,
+   "related_entities": []
+  },
+  {
+   "id": "a5360c03-2593-4772-bacd-9481682a5307",
+   "organization": {
+    "id": "ocd-organization/bea6e1af-6d6b-4a81-8040-499daf785244",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "06/20/2025 Senate passed Sub A as amended (floor amendment)",
+   "date": "2025-06-20",
+   "classification": [
+    "passage"
+   ],
+   "order": 9,
+   "related_entities": []
+  },
+  {
+   "id": "8eb9bbe7-08a4-4074-a643-82d22b7d50e9",
+   "organization": {
+    "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "06/20/2025 Placed on House Calendar  (06/20/2025)",
+   "date": "2025-06-20",
+   "classification": [
+    "reading-3"
+   ],
+   "order": 10,
+   "related_entities": []
+  },
+  {
+   "id": "5d573364-2dfc-45b3-aba2-562fca86de9a",
+   "organization": {
+    "id": "ocd-organization/ba73a081-69ab-42c3-bf47-7620fec808cf",
+    "name": "House",
+    "classification": "lower"
+   },
+   "description": "06/20/2025 House passed Sub A as amended in concurrence",
+   "date": "2025-06-20",
+   "classification": [
+    "passage"
+   ],
+   "order": 11,
+   "related_entities": []
+  },
+  {
+   "id": "e9be3799-a63b-4e63-a695-6d551d63b074",
+   "organization": {
+    "id": "ocd-organization/3c6b003d-47bf-44ca-a3cf-fe7a53780cc8",
+    "name": "Office of the Governor",
+    "classification": "executive"
+   },
+   "description": "06/23/2025 Transmitted to Governor",
+   "date": "2025-06-23",
+   "classification": [
+    "executive-receipt"
+   ],
+   "order": 12,
+   "related_entities": []
+  },
+  {
+   "id": "62462c52-9229-4d5a-a851-46b3df1168a9",
+   "organization": {
+    "id": "ocd-organization/3c6b003d-47bf-44ca-a3cf-fe7a53780cc8",
+    "name": "Office of the Governor",
+    "classification": "executive"
+   },
+   "description": "06/27/2025 Signed by Governor",
+   "date": "2025-06-27",
+   "classification": [
+    "executive-signature"
+   ],
+   "order": 13,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://status.rilegislature.gov/",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "75332840-17aa-400a-b97e-fc0b20b348a4",
+   "note": "5634\u00a0 SUB A\u00a0as amended",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "http://webserver.rilegislature.gov/BillText/BillText25/HouseText25/H5634Aaa.pdf",
+     "media_type": "application/pdf"
+    }
+   ]
+  }
+ ],
+ "documents": []
+}

@@ -90,6 +90,8 @@
   "version": "Introduced Version"
  },
  "ca-20252026-ab1460": {
+  "asked_newest": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD",
+  "refused_on": "2026-12-17",
   "result": "site refused",
   "tried": [
    {
@@ -1494,7 +1496,7 @@
   "result": "could not fetch",
   "tried": [
    {
-    "answer": 404,
+    "answer": 503,
     "url": "https://malegislature.gov/Bills/194/HD1139.pdf"
    }
   ]
@@ -2406,6 +2408,63 @@
   "url": "https://www.senate.mo.gov/26info/pdf-bill/intro/SB1340.pdf",
   "version": "5573S.01I - Introduced"
  },
+ "mo-2027-hb643": {
+  "asked_newest": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+  "date": "",
+  "mentions": 15,
+  "newest": true,
+  "quote": "\u2026 BY REPRESENTATIVE PETERS. 1344H.01I JOSEPH ENGLER, Chief Clerk AN ACT To repeal section 376.417, RSMo, and to enact in lieu thereof one new section relating to the 340B drug pricing program. Be it enacted by the General Assembly of the state of Missouri, as follows: Section A. Section 376.417, RSMo, is repealed and one new section \u2026",
+  "result": "named",
+  "sha256": "1a8095a58ba7c5b2eebafcfac5f56d0e12d68a4b24fa245654d909edacdcb7b3",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 15,
+    "url": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+    "words": 838
+   }
+  ],
+  "url": "https://documents.house.mo.gov/billtracking/bills271/hlrbillspdf/1344H.01I.pdf",
+  "version": "Introduced"
+ },
+ "mo-2027-sb254": {
+  "asked_newest": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+  "date": "",
+  "mentions": 50,
+  "newest": true,
+  "quote": "\u2026 INTRODUCED BY SENATOR MOON. 0076S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections \u2026",
+  "result": "named",
+  "sha256": "4c0448456e6ba930d46b6bc7f7e42b877442e7686017c50e5edfac3492bba8cf",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 50,
+    "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+    "words": 2118
+   }
+  ],
+  "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB254.pdf",
+  "version": "0076S.02I - Introduced"
+ },
+ "mo-2027-sb480": {
+  "asked_newest": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+  "date": "",
+  "mentions": 50,
+  "newest": true,
+  "quote": "\u2026 INTRODUCED BY SENATOR NICOLA. 0667S.02I KRISTINA MARTIN, Secretary AN ACT To repeal section 143.441, RSMo, and to enact in lieu thereof two new sections relating to the 340B drug pricing program. Be it enacted by the General Assembly of the State of Missouri, as follows: Section A. Section 143.441, RSMo, is repealed and two new sections \u2026",
+  "result": "named",
+  "sha256": "da959bcd84567eb255e5a0938c479841a5985bb179daa6f2eaebf6ea558f4540",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 50,
+    "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+    "words": 2119
+   }
+  ],
+  "url": "https://www.senate.mo.gov/27info/pdf-bill/intro/SB480.pdf",
+  "version": "0667S.02I - Introduced"
+ },
  "ms-2025-hb1455": {
   "date": "",
   "mentions": 5,
@@ -2621,6 +2680,44 @@
   ],
   "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=313861",
   "version": "HB0740_X.pdf"
+ },
+ "mt-2027-hb124": {
+  "asked_newest": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+  "date": "",
+  "mentions": 1,
+  "newest": true,
+  "quote": "\u2026 but are not limited to payment of a lower dispensing fee or requiring an add-on payment. (2) A patient eligible to receive drugs under an agreement covered by 42 U.S.C. 256b may not be discriminated against through conditions imposed on a federally certified health entity or its contract pharmacy through which the patient is eligible to \u2026",
+  "result": "named",
+  "sha256": "b8077abc40c5edec25b7524c6bd8a685e15a979a5ebb5931f6b82be87036855b",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 1,
+    "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+    "words": 14161
+   }
+  ],
+  "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16994555",
+  "version": "HB0124_1.pdf"
+ },
+ "mt-2027-hb177": {
+  "asked_newest": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+  "date": "",
+  "mentions": 2,
+  "newest": true,
+  "quote": "\u2026 subscriber, covered person, beneficiary, dependent, or other individual participating in a health benefit plan. (3) \"Federally certified health entity\" means a 340B covered entity as described in 42 U.S.C. 256b(a)(4). (4) \"Health benefit plan\" means a policy, contract, certificate, or agreement entered into, offered, or issued by a \u2026",
+  "result": "named",
+  "sha256": "44d8b92626c554c66a9ff6188ac5fbe942e412ce50fdda1006fc0e62379a6e72",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 2,
+    "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+    "words": 13196
+   }
+  ],
+  "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=17017071",
+  "version": "HB0177_1.pdf"
  },
  "mt-2027-lc472": {
   "asked_newest": "",
@@ -3501,6 +3598,25 @@
   "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3226/Enrolled",
   "version": "Enrolled"
  },
+ "or-2025r1-hb3409": {
+  "asked_newest": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+  "date": "",
+  "mentions": 29,
+  "newest": true,
+  "quote": "\u2026 means a pharmacy capable of meeting the requirements applicable to specialty drugs. (15) \u201cThird party administrator\u201d means a person licensed under ORS 744.702. (16) \u201c340B drug\u201d means a covered drug that is subject to the cap on amounts required to be paid in 42 U.S.C. 256b(a)(1) and that is dispensed at a 340B pharmacy. [(16)] (17) \u201c340B \u2026",
+  "result": "named",
+  "sha256": "fd49ba27ca619832ac77216580936d4cbe68e50a799abc970689fbffc0289102",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 29,
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+    "words": 3230
+   }
+  ],
+  "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3409/Enrolled",
+  "version": "Enrolled"
+ },
  "or-2025r1-sb533": {
   "date": "",
   "mentions": 16,
@@ -3927,6 +4043,25 @@
   ],
   "url": "https://le.utah.gov/Session/2026/bills/introduced/SB0300S01.xml",
   "version": "Substitute #1"
+ },
+ "va-2026s1-hb30": {
+  "asked_newest": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+  "date": "",
+  "mentions": 8,
+  "newest": true,
+  "quote": "\u2026 any changes to the reimbursement system as currently defined; subsequent authority must be granted to implement any specific recommended modifications. UUUUU.1. Each 340B covered entity that dispenses a 340B drug to a Medicaid enrollee shall report such information to the Department of Medical Assistance Services (DMAS), on a quarterly \u2026",
+  "result": "named",
+  "sha256": "b170dc35367cd78925e7e3ad00f9a0096d06837b46bb62c20b11a17f92ba00d1",
+  "tried": [
+   {
+    "answer": 200,
+    "mentions": 8,
+    "url": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+    "words": 579218
+   }
+  ],
+  "url": "https://budget.lis.virginia.gov/get/budget/5311/HB30/",
+  "version": "Chaptered"
  },
  "vt-20252026-h202": {
   "date": "",

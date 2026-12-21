@@ -1,13 +1,23 @@
 bill_id,jurisdiction,bill,title,reason,finder_url
 co-2025a-sb25289,CO,SB 25-289,Creation of a Drug Donation Program,not named,https://openstates.org/co/bills/2025A/SB25-289/
+hi-2025-hb561,HI,HB 561,RELATING TO PHARMACISTS.,"carried over between two sessions of one legislature; the bill is listed once, as hi-2026-hb561",https://openstates.org/hi/bills/2025/HB561/
+hi-2025-hb562,HI,HB 562,RELATING TO CONSUMER PROTECTION.,"carried over between two sessions of one legislature; the bill is listed once, as hi-2026-hb562",https://openstates.org/hi/bills/2025/HB562/
+hi-2025-sb1279,HI,SB 1279,RELATING TO PHARMACISTS.,"carried over between two sessions of one legislature; the bill is listed once, as hi-2026-sb1279",https://openstates.org/hi/bills/2025/SB1279/
+hi-2025-sb1280,HI,SB 1280,RELATING TO CONSUMER PROTECTION.,"carried over between two sessions of one legislature; the bill is listed once, as hi-2026-sb1280",https://openstates.org/hi/bills/2025/SB1280/
 hi-2025-sb1292,HI,SB 1292,RELATING TO GOVERNMENT.,not named,https://openstates.org/hi/bills/2025/SB1292/
+hi-2025-sb480,HI,SB 480,RELATING TO HEALTH.,"carried over between two sessions of one legislature; the bill is listed once, as hi-2026-sb480",https://openstates.org/hi/bills/2025/SB480/
 hi-2026-sb1292,HI,SB 1292,RELATING TO GOVERNMENT.,not named,https://openstates.org/hi/bills/2026/SB1292/
+il-104th-hr158,IL,HR 158,AUDIT-340B PROGRAM,"not a bill: a House resolution, which cannot become law",https://openstates.org/il/bills/104th/HR158/
+la-2026-hr368,LA,HR 368,MEDICAID: Requests the La. Department of Health to include certain information in its Monthly Medicaid Forecast Report,"not a bill: a House resolution, which cannot become law",https://openstates.org/la/bills/2026/HR368/
 ma-194th-hd1119,MA,HD 1119,An Act prohibiting PBMs from discriminating against hospitals and patients participating in the 340B drug discount program,"a filing docket; the bill is listed as H 1274, H 4494",https://openstates.org/ma/bills/194th/HD1119/
+ma-194th-hd1139,MA,HD 1139,An Act 340B Contract Pharmacy Protection Act,not a bill: a filing docket with no recorded step,https://openstates.org/ma/bills/194th/HD1139/
 ma-194th-hd2236,MA,HD 2236,An Act establishing a state-wide drug repository program,a filing docket; the bill is listed as H 1374,https://openstates.org/ma/bills/194th/HD2236/
 ma-194th-hd2840,MA,HD 2840,An Act protecting 340B contract pharmacies,a filing docket; the bill is listed as H 785,https://openstates.org/ma/bills/194th/HD2840/
 ma-194th-hd2870,MA,HD 2870,An Act to protect 340B providers in the MassHealth program,a filing docket; the bill is listed as H 779,https://openstates.org/ma/bills/194th/HD2870/
 ma-194th-hd2930,MA,HD 2930,An Act prohibiting discrimination against 340b drug discount program participants,"a filing docket; the bill is listed as H 1107, H 4490, S 819",https://openstates.org/ma/bills/194th/HD2930/
 ma-194th-hd3592,MA,HD 3592,An Act to protect 340B providers,"a filing docket; the bill is listed as H 1296, H 4495, S 779",https://openstates.org/ma/bills/194th/HD3592/
+ma-194th-s3103,MA,S 3103,Amendment S.3103,not a bill: an amendment offered to another bill,https://openstates.org/ma/bills/194th/S3103/
+ma-194th-s3140,MA,S 3140,Amendment S.3140,not a bill: an amendment offered to another bill,https://openstates.org/ma/bills/194th/S3140/
 ma-194th-sd1198,MA,SD 1198,An Act prohibiting discrimination against 340b drug discount program participants,"a filing docket; the bill is listed as H 1107, H 4490, S 819",https://openstates.org/ma/bills/194th/SD1198/
 ma-194th-sd1715,MA,SD 1715,An Act to protect 340B providers in the Medicaid program,a filing docket; the bill is listed as S 845,https://openstates.org/ma/bills/194th/SD1715/
 ma-194th-sd1910,MA,SD 1910,An Act enhancing health care market oversight and pharmaceutical access,a filing docket; the bill is listed as S 868,https://openstates.org/ma/bills/194th/SD1910/
@@ -15,3 +25,11 @@ ma-194th-sd1970,MA,SD 1970,An Act to protect 340B providers,"a filing docket; th
 ma-194th-sd2318,MA,SD 2318,An Act relating to covered entity reporting to increase accountability to safeguard benefit for vulnerable patients,a filing docket; the bill is listed as S 848,https://openstates.org/ma/bills/194th/SD2318/
 ma-194th-sd3349,MA,SD 3349,MassHealth 340B Drug Exclusion Report,"not a bill: a report from the state Medicaid office, placed on file",https://openstates.org/ma/bills/194th/SD3349/
 ma-194th-sd3691,MA,SD 3691,Secretary of the Commonwealth 2025 Agency Public Records Request Report,"not a bill: a report on public records requests, placed on file",https://openstates.org/ma/bills/194th/SD3691/
+mt-2027-lc472,MT,LC 472,"Revise unfair trade practices and consumer protections involving prescription drugs, contract pharmacies and reporting under the federal 340B program","not a bill: a request to the bill drafters, the step before a bill is filed",https://openstates.org/mt/bills/2027/LC472/
+nv-83-bdr52511,NV,BDR 52-511,Prohibits certain activities relating to the 340B Drug Pricing Program.,"not a bill: a bill draft request, the step before a bill is filed",https://openstates.org/nv/bills/83/BDR52-511/
+ny-20252026-k718,NY,K 718,Congratulating Mark Malahosky upon the occasion of his retirement after 35 years of distinguished service in the field of pharmacy and healthcare,"not a bill: an Assembly resolution, which cannot become law",https://openstates.org/ny/bills/2025-2026/K718/
+ny-20252026-r1722,NY,R 1722,Senate budget resolution in response to the 2026-2027 Executive Budget submission,"not a bill: a Senate resolution, which cannot become law",https://openstates.org/ny/bills/2025-2026/R1722/
+ok-2026-hb2048,OK,HB 2048,Prescriptions; 340B Nondiscrimination Act; definitions; discriminatory actions; reimbursement; manufacturer; distributor; enforcement; Attorney General; Insurance Commissioner; violations; federal preemption; effective date.,"carried over between two sessions of one legislature; the bill is listed once, as ok-2025-hb2048",https://openstates.org/ok/bills/2026/HB2048/
+ok-2026-sb1030,OK,SB 1030,Prescription drug pricing; prohibiting certain action. Effective date.,"carried over between two sessions of one legislature; the bill is listed once, as ok-2025-sb1030",https://openstates.org/ok/bills/2026/SB1030/
+ok-2026-sb1063,OK,SB 1063,Prescriptions; creating the Oklahoma Health Care Safety Net and Affordable Prescriptions Accessibility Act; prohibiting certain actions; providing for enforcement by Attorney General and Insurance Commissioner. Effective date.,"carried over between two sessions of one legislature; the bill is listed once, as ok-2025-sb1063",https://openstates.org/ok/bills/2026/SB1063/
+sc-20252026-s639,SC,S 639,"Artie McKnight, Board of Pharmacy","not a bill: a Senate resolution honoring a retiring member of the state pharmacy board, which cannot become law",https://openstates.org/sc/bills/2025-2026/S639/

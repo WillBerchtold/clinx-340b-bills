@@ -1,2 +1,7 @@
-bill_id,outcome,day,official_words,source_url,read_on
-co-2025a-sb25124,Did not pass,2025-05-07,Status: Lost,https://leg.colorado.gov/bills/sb25-124,2026-11-16
+bill_id,outcome,day,official_words,reached,reached_words,source_url,read_on
+co-2025a-sb25124,Did not pass,2025-05-07,Status: Lost,Passed both chambers,Senate Third Reading Passed - No Amendments; House Third Reading Passed - No Amendments,https://leg.colorado.gov/bills/sb25-124,2026-11-16
+mn-20252026-hf4466,Did not pass,2026-05-05,"05/05/2026 Bills not identical, SF substituted on General Register; 05/05/2026 HF indefinitely postponed",Reported by committee,"05/04/2026 Committee report, to adopt as amended",https://www.revisor.mn.gov/bills/94/2026/0/HF/4466?body=House,2026-12-16
+mn-20252026-sf4365,Did not pass,2026-04-28,"04/28/2026 Rule 45-amend, subst. General Orders HF4188, SF indefinitely postponed",Reported by committee,04/27/2026 Comm report: To pass as amended,https://www.revisor.mn.gov/bills/94/2026/0/SF/4365?body=Senate,2026-12-16
+nv-83-sb149,Did not pass,2025-04-12,"Apr 12, 2025: (Pursuant to Joint Standing Rule No. 14.3.1, no further action allowed.) The 83rd Session adjourned Sine Die on June 3, 2025",Introduced,"Feb 03, 2025: From printer. Read first time. To committee.",https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12108/Overview,2026-12-16
+ny-20252026-a8747,Did not pass,2026-03-24,03/24/2026 enacting clause stricken,Introduced,06/02/2025 referred to health,https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A08747&term=2025&Summary=Y&Actions=Y,2026-12-16
+ny-20252026-s6000,Did not pass,2025-05-27,"This bill is not active in this session. 05/27/2025 RECOMMIT, ENACTING CLAUSE STRICKEN",Introduced,03/04/2025 REFERRED TO HEALTH,https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S06000&term=2025&Summary=Y&Actions=Y,2026-12-16

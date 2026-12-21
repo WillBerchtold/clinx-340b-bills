@@ -13,10 +13,12 @@
 #    stops here.
 # 2. record: commits the new tables to this repository. It runs only after a
 #    full pass, and only when the repository variable RECORD_ENABLED is "true".
-#    Until the owner switches that on, a run changes nothing: its report and
-#    tables can be read on the run's own page.
-# 3. report-failure: opens an issue when a run fails, so a broken refresh is
-#    seen and the published tables stay as they were.
+#    Until that is switched on, a run changes nothing: its report and tables
+#    can be read on the run's own page.
+# 3. alert: keeps one issue titled "Daily refresh failed". A run that fails or
+#    is stopped (including one that ran out of time) opens it, or adds to it if
+#    it is already open; the next run that passes closes it. The published
+#    tables stay as they were until a run passes.
 #
 # The Open States key is a repository secret (OPENSTATES_KEY). It is passed to
 # the step that looks whether it is set and to the step that asks Open States,
@@ -114,7 +116,7 @@ jobs:
           if-no-files-found: error
 
   record:
-    # Runs only after a full pass, and only once the owner has switched it on.
+    # Runs only after a full pass, and only once RECORD_ENABLED is switched on.
     needs: refresh
     if: ${{ needs.refresh.result == 'success' && vars.RECORD_ENABLED == 'true' }}
     runs-on: ubuntu-24.04
@@ -135,25 +137,38 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data federal-bills.csv state-bills.csv state-bills-not-listed.csv state-texts-index.json notices-not-listed.csv notices-index.json needs-reading.csv
-          git diff --cached --quiet || git commit -m "Refresh of $(date -u +%F): $line"
+          git diff --cached --quiet || git commit -m "Refresh of $(TZ=America/New_York date +%F): $line"
           git push
 
-  report-failure:
-    needs: [refresh, record]
-    if: ${{ always() && (needs.refresh.result == 'failure' || needs.record.result == 'failure') }}
+  alert:
+    # Nothing is said when the key is not set: that run fetched nothing and broke nothing.
+    needs: [key, refresh, record]
+    if: ${{ always() && needs.key.outputs.set != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
       issues: write
     steps:
-      - name: Open an issue
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open, add to, or close the alert
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          KEY: ${{ needs.key.result }}
+          REFRESH: ${{ needs.refresh.result }}
+          RECORD: ${{ needs.record.result }}
         run: |
-          gh issue create --title "Daily refresh failed on $(date -u +%F)" --body "The refresh did not pass, so the tables were not changed.
-
-          Run: $RUN_URL
-
-          The run's log names the step that failed. If a report was made, it is on the run's page."
+          title="Daily refresh failed"
+          case " $KEY $REFRESH $RECORD " in
+            *" failure "* | *" cancelled "*)
+              printf '%s\n\n%s\n\n%s\n' "The refresh of $(TZ=America/New_York date +%F) did not pass (key: $KEY, refresh: $REFRESH, record: $RECORD), so the tables were not changed. A run stopped for running out of time shows as cancelled." "Run: $RUN_URL" "The run's log names the step that failed. If a report was made, it is on the run's page." > "$RUNNER_TEMP/alert.md"
+              sh tools/alert.sh open "$title" "$RUNNER_TEMP/alert.md" ;;
+            *)
+              if [ "$REFRESH" = success ] && { [ "$RECORD" = success ] || [ "$RECORD" = skipped ]; }; then
+                sh tools/alert.sh close "$title" "The refresh of $(TZ=America/New_York date +%F) passed: $RUN_URL"
+              fi ;;
+          esac

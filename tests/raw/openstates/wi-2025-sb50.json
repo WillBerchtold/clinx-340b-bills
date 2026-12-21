@@ -1,0 +1,1181 @@
+{
+ "id": "ocd-bill/699db9f3-0c39-440d-85f0-eea4be7f07b5",
+ "session": "2025",
+ "jurisdiction": {
+  "id": "ocd-jurisdiction/country:us/state:wi/government",
+  "name": "Wisconsin",
+  "classification": "state"
+ },
+ "from_organization": {
+  "id": "ocd-organization/c8a757e6-378e-468c-a526-e81ca083124b",
+  "name": "Senate",
+  "classification": "upper"
+ },
+ "identifier": "SB 50",
+ "title": "Relating to: health care costs omnibus, granting rule-making authority, making an appropriation, and providing a penalty. (FE)",
+ "classification": [
+  "bill"
+ ],
+ "subject": [
+  "Business",
+  "Disease",
+  "District attorney",
+  "Drugs",
+  "Drunken driving",
+  "Federal aid",
+  "Health Services, Department of \u2014 Administration",
+  "Hospitals and health care facilities",
+  "Insurance \u2014 Commissioner, Office of",
+  "Insurance \u2014 Health",
+  "International relations",
+  "Interstate relations",
+  "Legislature \u2014 Finance, Joint Committee on",
+  "Medical assistance",
+  "Medical service \u2014 Occupations",
+  "Pharmacy",
+  "Physician",
+  "Public employee \u2014 Group insurance"
+ ],
+ "extras": {
+  "status": "Status: S - Health"
+ },
+ "created_at": "2025-02-21T20:04:36.955913+00:00",
+ "updated_at": "2026-11-26T03:47:05.614228+00:00",
+ "openstates_url": "https://openstates.org/wi/bills/2025/SB50/",
+ "first_action_date": "2025-02-21T06:00:00+00:00",
+ "latest_action_date": "2026-03-23T05:00:00+00:00",
+ "latest_action_description": "Failed to pass pursuant to Senate Joint Resolution 1",
+ "latest_passage_date": "",
+ "abstracts": [],
+ "other_titles": [],
+ "sponsorships": [
+  {
+   "id": "e0aac65a-65ef-476a-952a-997ab9cbbfab",
+   "name": "Pfaff",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/1c95c957-d9c9-4905-8dc6-37b13272c1f0",
+    "name": "Brad Pfaff",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "32",
+     "division_id": "ocd-division/country:us/state:wi/sldu:32"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "dc2d8eb1-e0ec-40bf-9255-daee6550379f",
+   "name": "Hesselbein",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/57a316e3-b233-4460-abf5-193dd042291f",
+    "name": "Dianne Hesselbein",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "27",
+     "division_id": "ocd-division/country:us/state:wi/sldu:27"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "c046a046-b782-48e4-9fa0-64f8f37b5c7f",
+   "name": "Drake",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/798979da-9683-41b4-b663-d5c73ec93364",
+    "name": "Dora Drake",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "4",
+     "division_id": "ocd-division/country:us/state:wi/sldu:4"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "ea7d9110-7178-4422-bb68-af4afcd2f68a",
+   "name": "Carpenter",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/5afcecdf-8000-4e54-bcf2-329f919ed0bd",
+    "name": "Tim Carpenter",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "3",
+     "division_id": "ocd-division/country:us/state:wi/sldu:3"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "ada49576-43bc-41e7-b76f-90aa247c2e67",
+   "name": "Dassler-Alfheim",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/73b2bf4c-54e5-4da3-9a8c-c2c5bf4f102d",
+    "name": "Kristin Dassler-Alfheim",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "18",
+     "division_id": "ocd-division/country:us/state:wi/sldu:18"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "fe171a38-f5a9-4a35-a564-f6ec1d3d70aa",
+   "name": "Habush Sinykin",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/225f946c-4812-435d-83f1-dad22a2fb0d6",
+    "name": "Jodi Habush Sinykin",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "8",
+     "division_id": "ocd-division/country:us/state:wi/sldu:8"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "52530614-979b-4397-8e42-0a33369a8483",
+   "name": "L. Johnson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/eba6f26b-65c9-42fe-a8a5-09e11c8d089a",
+    "name": "LaTonya Johnson",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "6",
+     "division_id": "ocd-division/country:us/state:wi/sldu:6"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "122ce9a2-96ff-40b0-927e-4fdbb17e626c",
+   "name": "Keyeski",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/c7bbb253-91be-4cf1-ab53-ab7c1d902b48",
+    "name": "Sarah Keyeski",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "14",
+     "division_id": "ocd-division/country:us/state:wi/sldu:14"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "b21e3fab-f87f-4d46-b867-9bda0eb949dd",
+   "name": "Ratcliff",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/784b437c-b5d1-4adc-909a-2bc28c9d6e88",
+    "name": "Melissa Ratcliff",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "16",
+     "division_id": "ocd-division/country:us/state:wi/sldu:16"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "48ae9689-5644-454f-a624-c25e5e03a8cd",
+   "name": "Roys",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/967afe3c-119d-4051-a8b1-674f328c4775",
+    "name": "Kelda Roys",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "26",
+     "division_id": "ocd-division/country:us/state:wi/sldu:26"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "8b4a916a-b342-41d2-a517-20f231a87541",
+   "name": "Smith",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/8a1ee7b3-8450-45b4-a1cf-5e05788c0653",
+    "name": "Jeff Smith",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "31",
+     "division_id": "ocd-division/country:us/state:wi/sldu:31"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "8714892f-0826-4e35-bd7f-ebdb9ed79ce5",
+   "name": "Spreitzer",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/3bd551f3-a086-4f32-9a6e-31d04d0529ce",
+    "name": "Mark Spreitzer",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "15",
+     "division_id": "ocd-division/country:us/state:wi/sldu:15"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "aa0de143-9ef8-4f38-95df-cc12ec246473",
+   "name": "Wall",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/5d4675a4-34f3-47ea-8821-69669a2a8d05",
+    "name": "Jamie Wall",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "30",
+     "division_id": "ocd-division/country:us/state:wi/sldu:30"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "e19bb522-4024-4905-bba7-846ad17dc666",
+   "name": "Wirch",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/dc69e926-a090-4561-bb0f-2f81ec0dc977",
+    "name": "Bob Wirch",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Senator",
+     "org_classification": "upper",
+     "district": "22",
+     "division_id": "ocd-division/country:us/state:wi/sldu:22"
+    }
+   },
+   "primary": true,
+   "classification": "primary"
+  },
+  {
+   "id": "b2ca4d25-2f58-435d-8bfe-f0e327e3d9e4",
+   "name": "Subeck",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/eed49381-7c5b-4890-bba3-d63b8681463d",
+    "name": "Lisa Subeck",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "79",
+     "division_id": "ocd-division/country:us/state:wi/sldl:79"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "c609cadf-3117-44e4-9742-69b1e7a7ba38",
+   "name": "Spaude",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/3d4582f2-ed69-468c-ad02-33cbd612199d",
+    "name": "Ryan Spaude",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "89",
+     "division_id": "ocd-division/country:us/state:wi/sldl:89"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "981e5023-2440-4013-a8ce-3615f28d051e",
+   "name": "Johnson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/17b43cb0-9999-42ee-a5b4-c68aebc129b6",
+    "name": "Tara Johnson",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "96",
+     "division_id": "ocd-division/country:us/state:wi/sldl:96"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "c6bd2255-1906-438e-bbeb-bded3f481249",
+   "name": "Anderson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/d670cb97-7d46-4d57-95ec-1a3654a6fe0c",
+    "name": "Clint Anderson",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "45",
+     "division_id": "ocd-division/country:us/state:wi/sldl:45"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "2ffa8f16-0d97-4ba5-9636-3c661606638b",
+   "name": "Andraca",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/bcca1ebf-1a4c-4624-97a6-dbfd3e255191",
+    "name": "Deb Andraca",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "23",
+     "division_id": "ocd-division/country:us/state:wi/sldl:23"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "881a84df-7447-4a1a-8287-fe1aa928a1d0",
+   "name": "Arney",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/74ee2a17-e955-441b-9dca-32feb5fba9b0",
+    "name": "Margaret Arney",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "18",
+     "division_id": "ocd-division/country:us/state:wi/sldl:18"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "d1e651d4-79af-4e7f-9412-044a860fcfe8",
+   "name": "Bare",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/1b0b0777-af08-40f2-a45b-3c2431b37722",
+    "name": "Mike Bare",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "80",
+     "division_id": "ocd-division/country:us/state:wi/sldl:80"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "45dd2def-64be-4bb3-ad89-eec11d5eca32",
+   "name": "Billings",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/7da63875-0a3c-4b03-aaa8-fe48c718eb45",
+    "name": "Jill Billings",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "95",
+     "division_id": "ocd-division/country:us/state:wi/sldl:95"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "fb8ae60b-5ef5-42fa-90e5-f3e1d2cdafed",
+   "name": "Brown",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/f8f3683e-3615-4a4b-bafe-d4d042f291d0",
+    "name": "Brienne Brown",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "43",
+     "division_id": "ocd-division/country:us/state:wi/sldl:43"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "c18fe7b7-68be-45d4-9257-22c6aa31df98",
+   "name": "Cruz",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/e47f88fc-e402-4b8d-a253-ee77ea95847d",
+    "name": "Angelina Cruz",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "62",
+     "division_id": "ocd-division/country:us/state:wi/sldl:62"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "34465f45-36f6-4e19-8676-fa2e0624ba57",
+   "name": "DeSanto",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/521bd1d9-d819-4637-88be-f496966b7617",
+    "name": "Karen DeSanto",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "40",
+     "division_id": "ocd-division/country:us/state:wi/sldl:40"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "7318d76d-17af-43b4-884d-ecb79e911596",
+   "name": "Doyle",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/b3064a65-976e-4324-a66d-dfd44a0f0e3e",
+    "name": "Steve Doyle",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "94",
+     "division_id": "ocd-division/country:us/state:wi/sldl:94"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "34c86bd7-4294-4527-89c1-438aa34b0591",
+   "name": "Emerson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/71d596fa-95f2-4411-9b7c-9e250380b701",
+    "name": "Jodi Emerson",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "91",
+     "division_id": "ocd-division/country:us/state:wi/sldl:91"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "a59cb1de-2e6c-4f3b-a29a-f793092c6499",
+   "name": "Fitzgerald",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/fd8d6d12-9d66-4926-92b4-61c463cae027",
+    "name": "Joan Fitzgerald",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "46",
+     "division_id": "ocd-division/country:us/state:wi/sldl:46"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "cc2f5a3a-aa1b-41f3-b102-1e2427b00e2d",
+   "name": "Goodwin",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/ccf7588a-e4da-4093-a532-8043b2534a06",
+    "name": "Russell Goodwin",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "12",
+     "division_id": "ocd-division/country:us/state:wi/sldl:12"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "a4fe5c10-d8b2-4c2a-96cb-0f8ac05454b8",
+   "name": "Haywood",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/ac00fa62-2863-4ce4-97fb-57c094eaa158",
+    "name": "Kalan Haywood",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "16",
+     "division_id": "ocd-division/country:us/state:wi/sldl:16"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "d59029f9-af24-447c-b745-01f437184637",
+   "name": "Hong",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/17879a06-e9fc-4e11-88bf-3c684c460c07",
+    "name": "Francesca Hong",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "76",
+     "division_id": "ocd-division/country:us/state:wi/sldl:76"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "8fcce49a-16b1-490b-943c-4289624c5fcd",
+   "name": "Hysell",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/9dc4ee36-43d6-4392-b0f8-2d6b7d4121f3",
+    "name": "Andrew Hysell",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "48",
+     "division_id": "ocd-division/country:us/state:wi/sldl:48"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "7afde190-8f39-4fda-b8d4-5b9bc4d3a883",
+   "name": "J. Jacobson",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/a38a3643-e446-419c-b255-97d88f880634",
+    "name": "Jenna Jacobson",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "50",
+     "division_id": "ocd-division/country:us/state:wi/sldl:50"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "f249295b-3add-40aa-b44f-18685c57bb8d",
+   "name": "Joers",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/1638f0f9-1d5a-4790-aee2-63cad736b137",
+    "name": "Alex Joers",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "81",
+     "division_id": "ocd-division/country:us/state:wi/sldl:81"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "c3173345-fe77-4e4d-a3cd-1fd0cc09f6be",
+   "name": "Kirsch",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/032a80c3-81a6-42a3-9fa7-f210f2407aa0",
+    "name": "Karen Kirsch",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "7",
+     "division_id": "ocd-division/country:us/state:wi/sldl:7"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "e0528175-2a46-46af-99d9-7462f630aa3b",
+   "name": "Madison",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/d9f84b91-88ac-4abc-8d47-0672e2de5970",
+    "name": "Darrin Madison",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "10",
+     "division_id": "ocd-division/country:us/state:wi/sldl:10"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "eedcc30a-2027-47b0-8135-c1e5479975a4",
+   "name": "Mayadev",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/8b54c039-be1b-4320-89f8-415ac1afa698",
+    "name": "Renuka Mayadev",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "77",
+     "division_id": "ocd-division/country:us/state:wi/sldl:77"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "058f8451-52be-4108-bdf1-ac19efe2c261",
+   "name": "McCarville",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/0af151f7-2d0c-48d1-8560-f17d8bacc5a2",
+    "name": "Maureen McCarville",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "42",
+     "division_id": "ocd-division/country:us/state:wi/sldl:42"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "b71f3435-6189-4819-aa0a-19a95df42de8",
+   "name": "McGuire",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/c66ed13a-e5a7-49e0-9cce-02d677c5da15",
+    "name": "Tip McGuire",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "64",
+     "division_id": "ocd-division/country:us/state:wi/sldl:64"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "605c7348-8857-44f9-b9b9-255b7a7d2c41",
+   "name": "Miresse",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/b4fedde3-c1a5-4cb5-976d-05f4c541e382",
+    "name": "Vinnie Miresse",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "71",
+     "division_id": "ocd-division/country:us/state:wi/sldl:71"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "d9568287-8000-4017-bf9d-6b594a7c2345",
+   "name": "Moore Omokunde",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/bf0fa47b-889e-49fb-8fab-059452acdbf9",
+    "name": "Supreme Moore Omokunde",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "17",
+     "division_id": "ocd-division/country:us/state:wi/sldl:17"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "81afe262-d9ca-4df4-a04b-546f001fbc5f",
+   "name": "Neubauer",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/62f218bf-b308-4240-84b3-4be181466b42",
+    "name": "Greta Neubauer",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "66",
+     "division_id": "ocd-division/country:us/state:wi/sldl:66"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "4f5f6d65-0c0f-4337-acbb-4de3194b9b7a",
+   "name": "Ortiz-Velez",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/710a050b-1721-4e81-bc01-ad3193836e4d",
+    "name": "Sylvia Ortiz-Velez",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "8",
+     "division_id": "ocd-division/country:us/state:wi/sldl:8"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "32672fc2-f347-465c-bc41-31784f77bebf",
+   "name": "Palmeri",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/aef40b88-72b7-4001-b336-9210a55a2bde",
+    "name": "Lori Palmeri",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "54",
+     "division_id": "ocd-division/country:us/state:wi/sldl:54"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "8adb7a18-919a-418d-bd49-9b74a34c6b7f",
+   "name": "Phelps",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/ad79773d-d349-4adf-9e3c-00d2b38a90b2",
+    "name": "Christian Phelps",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "93",
+     "division_id": "ocd-division/country:us/state:wi/sldl:93"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "bebed250-f9fe-497e-b16a-23dc0ef50ff9",
+   "name": "Prado",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/898a7833-5441-4ef4-89f1-f25106589133",
+    "name": "Priscilla Prado",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "9",
+     "division_id": "ocd-division/country:us/state:wi/sldl:9"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "293ecd1d-b068-4faa-879d-3a9eb8507421",
+   "name": "Rivera-Wagner",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/998f8ecc-8772-44f4-a81d-622f567c0142",
+    "name": "Amaad Rivera-Wagner",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "90",
+     "division_id": "ocd-division/country:us/state:wi/sldl:90"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "c92601cb-5ee0-49fa-bebe-49a6a479203d",
+   "name": "Roe",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/92eb51fb-7865-4b2f-8ea1-c56b5f287b5c",
+    "name": "Ann Roe",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "44",
+     "division_id": "ocd-division/country:us/state:wi/sldl:44"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "41d1f793-373b-45f3-a61f-79df99e92351",
+   "name": "Sinicki",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/2da8406a-4a68-4167-887d-22fe1b872940",
+    "name": "Christine Sinicki",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "20",
+     "division_id": "ocd-division/country:us/state:wi/sldl:20"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "4a104677-58cc-4a22-9486-e5567b1e7a78",
+   "name": "Snodgrass",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/54a3a633-bff9-47f1-9951-ae3a82d012a8",
+    "name": "Lee Snodgrass",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "52",
+     "division_id": "ocd-division/country:us/state:wi/sldl:52"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "b4149760-3368-4efc-a441-f067fa04e63d",
+   "name": "Stroud",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/68856392-7181-4a63-bcc0-2c414a67045e",
+    "name": "Angela Stroud",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "73",
+     "division_id": "ocd-division/country:us/state:wi/sldl:73"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "4a5aafbe-f24d-46c9-bcec-1fc3076d546c",
+   "name": "Stubbs",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/5d04e8d6-f9aa-4c1e-b1d4-102a0caff933",
+    "name": "Shelia Stubbs",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "78",
+     "division_id": "ocd-division/country:us/state:wi/sldl:78"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "26bbf7e7-571e-4b32-97ae-3e2cfda8de70",
+   "name": "Taylor",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/a3db3b70-1e27-44a4-a5ae-025450ae4d3d",
+    "name": "Sequanna Taylor",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "11",
+     "division_id": "ocd-division/country:us/state:wi/sldl:11"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "e68298d4-7de9-405b-b0fe-78a19b46fa75",
+   "name": "Tenorio",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/fc8fe4ef-dfff-465c-92db-a369ac888afe",
+    "name": "Angelito Tenorio",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "14",
+     "division_id": "ocd-division/country:us/state:wi/sldl:14"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "bfa8342f-b53f-47f4-8b5c-e3831d9031f5",
+   "name": "Udell",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/7743646d-bb5a-4771-9c2b-df3a8271609c",
+    "name": "Randy Udell",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "47",
+     "division_id": "ocd-division/country:us/state:wi/sldl:47"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  },
+  {
+   "id": "ac6dd19d-5b63-44c5-8bc6-694caa5afb1d",
+   "name": "Vining",
+   "entity_type": "person",
+   "person": {
+    "id": "ocd-person/5faa0c8c-6ceb-4629-819b-b13779b93754",
+    "name": "Robyn Vining",
+    "party": "Democratic",
+    "current_role": {
+     "title": "Representative",
+     "org_classification": "lower",
+     "district": "13",
+     "division_id": "ocd-division/country:us/state:wi/sldl:13"
+    }
+   },
+   "primary": false,
+   "classification": "cosponsor"
+  }
+ ],
+ "actions": [
+  {
+   "id": "29c8a5a7-023f-4027-bdc4-7f32c9d592d5",
+   "organization": {
+    "id": "ocd-organization/c8a757e6-378e-468c-a526-e81ca083124b",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Introduced by Senators Pfaff, Hesselbein, Drake, Carpenter, Dassler-Alfheim, Habush Sinykin, L. Johnson, Keyeski, Ratcliff, Roys, Smith, Spreitzer, Wall and Wirch; \ncosponsored by Representatives Subeck, Spaude, Johnson, Anderson, Andraca, Arney, Bare, Billings, Brown, Cruz, DeSanto, Doyle, Emerson, Fitzgerald, Goodwin, Haywood, Hong, Hysell, J. Jacobson, Joers, Kirsch, Madison, Mayadev, McCarville, McGuire, Miresse, Moore Omokunde, Neubauer, Ortiz-Velez, Palmeri, Phelps, Prado, Rivera-Wagner, Roe, Sinicki, Snodgrass, Stroud, Stubbs, Taylor, Tenorio, Udell and Vining",
+   "date": "2025-02-21T06:00:00+00:00",
+   "classification": [
+    "introduction"
+   ],
+   "order": 0,
+   "related_entities": []
+  },
+  {
+   "id": "372bf000-3723-43f3-bc66-959d22a12833",
+   "organization": {
+    "id": "ocd-organization/c8a757e6-378e-468c-a526-e81ca083124b",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Read first time and referred to Committee on Health",
+   "date": "2025-02-21T06:00:00+00:00",
+   "classification": [
+    "reading-1",
+    "referral-committee"
+   ],
+   "order": 1,
+   "related_entities": [
+    {
+     "name": "Health",
+     "entity_type": "organization",
+     "organization": {
+      "id": "ocd-organization/d32a2cb3-30c0-4154-ab37-88aa3fadc21e",
+      "name": "Health",
+      "classification": "committee"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6bf11969-552c-45b3-8501-fd00da39be0e",
+   "organization": {
+    "id": "ocd-organization/c8a757e6-378e-468c-a526-e81ca083124b",
+    "name": "Senate",
+    "classification": "upper"
+   },
+   "description": "Failed to pass pursuant to Senate Joint Resolution 1",
+   "date": "2026-03-23T05:00:00+00:00",
+   "classification": [
+    "failure"
+   ],
+   "order": 2,
+   "related_entities": []
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb50",
+   "note": ""
+  }
+ ],
+ "versions": [
+  {
+   "id": "507478b1-8eef-49f9-a4ef-b2d7de71a77b",
+   "note": "Bill Text",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB50.pdf",
+     "media_type": "application/pdf"
+    },
+    {
+     "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB50",
+     "media_type": "text/html"
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "1a6239d7-d938-4d91-9aa6-59c8cd0c6478",
+   "note": "SB50 ROCP for Committee on Health",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://docs.legis.wisconsin.gov/2025/related/records/senate/health/1995085",
+     "media_type": "text/html"
+    }
+   ]
+  },
+  {
+   "id": "092a5c65-d094-49a7-9c18-5e29a76b54ba",
+   "note": "Wisconsin Ethics Commission information",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://lobbying.wi.gov/What/BillInformation/2025REG/BillKey/REGSB50",
+     "media_type": "text/html"
+    }
+   ]
+  },
+  {
+   "id": "31395958-60d5-4062-83f3-8b2223522ab8",
+   "note": "2025 Assembly Bill 62",
+   "date": "",
+   "classification": "",
+   "links": [
+    {
+     "url": "https://docs.legis.wisconsin.gov/2025/proposals/ab62",
+     "media_type": "text/html"
+    }
+   ]
+  }
+ ]
+}
