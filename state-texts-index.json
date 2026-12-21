@@ -1496,7 +1496,7 @@
   "result": "could not fetch",
   "tried": [
    {
-    "answer": 404,
+    "answer": 503,
     "url": "https://malegislature.gov/Bills/194/HD1139.pdf"
    }
   ]
