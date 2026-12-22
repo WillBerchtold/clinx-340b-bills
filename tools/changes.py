@@ -8,7 +8,9 @@ that are new, bills that moved to another stage, bills with a newer text, new fe
 new dates on the calendar. It also writes `needs-reading.csv`, the list of what Claude still has
 to read: a bill nobody has read, a bill whose text is newer than the one that was read, a bill
 that became law after it was read (so its sentence is in the wrong tense), and a federal notice
-nobody has read. A notice is listed there under its own name (fr-...), with FED as its place.
+nobody has read. A notice is listed there under its own name (fr-...), with FED as its place. A text
+the job may not fetch because of the site's robots.txt is listed there for a person to open, with the
+reason, also where the bill is not in the tables yet.
 
 It stops with an error, and nothing is published, when the new tables look broken: far fewer
 bills, notices or dates than before, or a place that had bills and now has none. A legislature
@@ -18,11 +20,13 @@ does not lose its bills overnight; a fetch that failed does.
 from __future__ import annotations
 
 import csv
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from build import READ_FILES  # noqa: E402
+from fetch_state_texts import web_address  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 MOST_LOST = 0.05  # a refresh may list up to this share fewer bills, or dates, than the day before
@@ -35,23 +39,36 @@ def rows_of(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def needs_reading(bills: list[dict[str, str]], notices: list[dict[str, str]]) -> list[dict[str, str]]:
-    """The bills and federal notices Claude still has to read, each with the reason."""
+def needs_reading(bills: list[dict[str, str]], notices: list[dict[str, str]], not_listed: list[dict[str, str]], texts: dict[str, dict]) -> list[dict[str, str]]:
+    """The bills and federal notices still to be read, each with the reason.
+
+    `texts` is the record of what was read from each state bill's text. Its "left_unread" is a text the
+    site's robots.txt kept the job from fetching: a person opens that one.
+    """
     read: dict[str, dict[str, str]] = {}
     for path in (ROOT / "read" / name for name in READ_FILES):
         read.update({row["bill_id"]: row for row in rows_of(path)})
     todo = []
     for bill in bills:
         note = read.get(bill["bill_id"])
+        left = texts.get(bill["bill_id"], {}).get("left_unread")
+        version, link = bill["text_version"], bill["text_url"]
         if note is None:
-            why = "not read yet"
-        elif note.get("text_read") and bill["text_url"] and note["text_read"] != bill["text_url"]:
+            why = "not read yet" + (f"; a person opens its text: {left['why']}" if left else "")
+        elif left and note.get("text_read") != web_address(left["url"]):
+            why = f"a newer text has been posted since it was read; a person opens it: {left['why']}"
+            version, link = left["version"], web_address(left["url"])
+        elif not left and note.get("text_read") and bill["text_url"] and note["text_read"] != bill["text_url"]:
             why = "a newer text has been posted since it was read"
         elif note.get("stage_read") and bill["stage"] == "Became law" and note["stage_read"] != "Became law":
             why = "became law since it was read"
         else:
             continue
-        todo.append({"bill_id": bill["bill_id"], "jurisdiction": bill["jurisdiction"], "bill": bill["bill"], "why": why, "stage": bill["stage"], "text_version": bill["text_version"], "text_url": bill["text_url"]})
+        todo.append({"bill_id": bill["bill_id"], "jurisdiction": bill["jurisdiction"], "bill": bill["bill"], "why": why, "stage": bill["stage"], "text_version": version, "text_url": link})
+    for bill in not_listed:
+        left = texts.get(bill["bill_id"], {}).get("left_unread")
+        if left and bill["reason"] in ("site refused", "could not fetch", "not named"):
+            todo.append({"bill_id": bill["bill_id"], "jurisdiction": bill["jurisdiction"], "bill": bill["bill"], "why": f"found but not listed yet; a person opens its text: {left['why']}", "stage": "", "text_version": left["version"], "text_url": web_address(left["url"])})
     for notice in notices:
         if not notice["role"]:
             todo.append({"bill_id": notice["notice_id"], "jurisdiction": "FED", "bill": notice["citation"], "why": "not read yet", "stage": notice["type"], "text_version": "", "text_url": notice["notice_url"]})
@@ -90,7 +107,9 @@ def main() -> None:
     new_events = [row for row in events if row["event_id"] not in old_events]
     lost_events = [row for name, row in sorted(old_events.items()) if name not in {e["event_id"] for e in events}]
     new_notices = [row for row in notices if row["notice_id"] not in old_notices]
-    todo = needs_reading(bills, notices)
+    index = ROOT / "state-texts-index.json"
+    texts = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+    todo = needs_reading(bills, notices, rows_of(ROOT / "state-bills-not-listed.csv"), texts)
 
     with (ROOT / "needs-reading.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["bill_id", "jurisdiction", "bill", "why", "stage", "text_version", "text_url"], lineterminator="\n")

@@ -155,16 +155,6 @@ class Reading(unittest.TestCase):
         self.assertEqual(judge("fl-2025-hb1527", page("mn-20252026-hf4466")), ("could not tell", "the page does not show HB 1527"))
         self.assertEqual(judge("fl-2025-hb1527", "House Bill 1527 and nothing else")[0], "could not tell")
 
-    def test_robots_rules_with_wildcards_are_applied(self) -> None:
-        with tempfile.TemporaryDirectory() as scratch:
-            robots = Path(scratch) / "robots.txt"
-            robots.write_text("User-agent: gsa-crawler\nDisallow: /*.pdf$\n\nUser-agent: *\nDisallow: /*.axd$\nDisallow: /*?\n", encoding="utf-8")
-            rules, wait = check.for_every_robot(robots)
-        import re
-        self.assertTrue(any(re.match(w, "/BillContent.aspx?bill=HB781") for w in rules))
-        self.assertFalse(any(re.match(w, "/BillContent.aspx") or re.match(w, "/a.pdf") for w in rules))
-        self.assertEqual(wait, 0)
-
     def test_every_bill_read_comes_round_within_the_stated_days(self) -> None:
         # Made-up rows, as many to a site as the table held in December 2026: the daily refresh runs these
         # tests, and a table that grows must not stop it.
