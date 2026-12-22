@@ -142,7 +142,7 @@ class FederalAnswers(unittest.TestCase):
         self.assertEqual(row["names_program_in"], "title;text")
 
     def test_s4138_became_law(self) -> None:
-        bill = self.statuses[("S", 4138)]
+        bill = self.statuses[(119, "S", 4138)]
         self.assertEqual(federal.stage_of(bill)[:2], ("Became law", "2026-03-20"))
         self.assertEqual(bill.findtext("introducedDate"), "2026-03-18")
         self.assertEqual((bill.findtext("latestAction/actionDate"), bill.findtext("latestAction/text")), ("2026-03-20", "Became Public Law No: 119-80."))

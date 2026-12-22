@@ -60,7 +60,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `bill_id` | A stable name for the row, for example `us-119-hr5256` |
 | `jurisdiction` | `US` for Congress, or the state's two letters |
 | `session` | The Congress or legislative session |
-| `session_end` | The day that session ends or ended. A bill that has not become law by then goes no further |
+| `session_end` | The day that session ends or ended. A bill the legislature has not passed by then goes no further |
 | `bill` | The bill's number as the legislature writes it, for example `H.R. 5256` |
 | `title` | Its short title, as printed |
 | `official_title` | Its long title, as printed |
@@ -113,6 +113,14 @@ Every tool is run from this folder. `raw/` holds what was fetched and is not par
 **Congress.** `tools/fetch_federal.py` fetches the official bulk files from GovInfo (the
 Government Publishing Office; no key needed): a status file for every bill and the text of every
 version. `tools/federal.py` reads them and writes `federal-bills.csv`.
+
+The table starts with the 119th Congress. A Congress ends, and the next one begins, on 3 January of
+each odd year (the Twentieth Amendment), so from that day the tools ask for the next Congress's
+files too. The rows of a Congress that is over stay in the table, and its files are still asked
+for: a bill passed in the last days can become law after the Congress ends, and the official
+records are updated long afterward. GovInfo has no file for a kind of bill until it holds the first
+one, so in the first 60 days of a new session a missing or empty file is named in the run's log and
+does not stop it. After that, and for an older session at any time, it does.
 
 On 15 November 2026 it read 19,962 bills of the 119th Congress and listed 42 that name the
 program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
@@ -252,7 +260,7 @@ row per dated event:
   A hearing is kept only where its agenda names a listed bill. In November 2026, with most
   legislatures out of session, none does yet.
 - **Session days.** The day each legislature's session starts and ends, from Open States' list
-  of sessions, and the day this Congress ends.
+  of sessions, and the day each Congress in the table ends.
 - **Report days.** The day a law or a budget sets for a state agency's or a covered entity's
   report, kind `report due`. They are kept in `read/report-dates.csv` (`event_id`,
   `day`, `jurisdiction`, `what`, `body`, `official_words`, `link`, `read_on`): Claude reads the
