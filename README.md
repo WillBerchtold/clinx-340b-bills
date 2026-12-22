@@ -394,6 +394,7 @@ A legislature's page is made for people, not for programs, so a few plain rules 
 - **Line numbers** printed down the margin are dropped, so a passage reads as prose. A number is
   taken for a line number only when it carries on the count from the line before. A number the
   bill itself starts a line with, such as "30 days", stays.
+- **A non-breaking space** in a bill's title or in the name of a version is written as an ordinary space.
 - **The page's alphabet** is the one the page declares. Some older pages are not in today's usual
   one; reading them the wrong way would break a section sign or a dash.
 - **Other things on the page**, such as a menu or a summary above the bill, are cut where the page

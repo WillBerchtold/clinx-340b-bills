@@ -34,6 +34,11 @@ DIED = re.compile(r"\bfailed introduction\b|^\W*died in\b|^\W*withdrawn by autho
 SINE_DIE = re.compile(r"\bsine die\b", re.I)
 
 
+def plain_spaces(words: str) -> str:
+    """Return the words with each non-breaking space, and any space beside it, as one ordinary space."""
+    return re.sub(r" *\u00a0[ \u00a0]*", " ", words)
+
+
 def ends_bill(action: dict) -> bool:
     """Return whether this step, taken as the bill's last, ends it (see DIED above)."""
     kinds = action["classification"]
@@ -215,7 +220,7 @@ def main() -> None:
                 "session": sessions[(bill["jurisdiction"]["id"], bill["session"])][0],
                 "session_end": sessions[(bill["jurisdiction"]["id"], bill["session"])][1],
                 "bill": bill["identifier"],
-                "title": bill["title"],
+                "title": plain_spaces(bill["title"]),
                 "official_title": "",
                 "names_program_in": ";".join(where),
                 "text_mentions": str(text["mentions"]) if text["result"] in ("named", "not named") else "",
@@ -232,7 +237,7 @@ def main() -> None:
                 "law": "",
                 "same_as": "",
                 "bill_url": web_address(page_of(bill, text_url)),
-                "text_version": text.get("version", ""),
+                "text_version": plain_spaces(text.get("version", "")),
                 "text_date": text.get("date", ""),
                 "text_url": web_address(text_url),
                 "status_updated": bill["updated_at"][:10],
