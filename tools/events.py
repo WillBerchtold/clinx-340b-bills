@@ -38,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import CONGRESS, CONGRESS_ENDS, STEPS as CONGRESS_CODES, eastern_today, plain, read_statuses  # noqa: E402
-from fetch_state_texts import bill_id, state_bills, web_address  # noqa: E402
+from fetch_state_texts import bill_id, local_day, state_bills, web_address  # noqa: E402
 
 COLUMNS = ["event_id", "day", "time", "jurisdiction", "kind", "bill_id", "bill", "notice_id", "what", "body", "where", "link", "source", "retrieved"]
 # The place code of rows that come from federal agencies' notices (Congress is US).
@@ -221,12 +221,14 @@ def main() -> None:
             for number in sorted(numbers):
                 # A number is matched within the session the hearing falls in: the bill whose session has not ended before it.
                 for name in by_number.get((place, number), []):
-                    if listed[name]["session_end"] < start[:10] or (listed[name]["introduced_date"] or FIRST_DAY) > start[:10]:
+                    # The state's own day: an evening hearing, given in UTC, would otherwise land on the next one.
+                    day = local_day(start, place.lower())
+                    if listed[name]["session_end"] < day or (listed[name]["introduced_date"] or FIRST_DAY) > day:
                         continue
                     sources = event.get("sources") or []
                     rows.append({
                         "event_id": f"{name}-hearing-{event['id'].split('/')[-1][:8]}",
-                        "day": start[:10],
+                        "day": day,
                         "time": start[11:16] + " UTC" if len(start) > 10 and not event.get("all_day") else "",
                         "jurisdiction": place,
                         "kind": "hearing",
