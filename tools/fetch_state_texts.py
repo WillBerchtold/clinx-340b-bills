@@ -20,6 +20,7 @@ Add --again to fetch every bill again (a bill already checked is otherwise left 
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import html
 import json
@@ -205,6 +206,8 @@ def without_line_numbers(text: str) -> str:
 
 def words_of(data: bytes, kind: str, scratch: Path) -> str:
     """Return the plain words of a fetched page or PDF, on one line."""
+    if data[:2] == b"\x1f\x8b":  # a site may send a file gzipped without being asked to (South Dakota's PDFs)
+        data = gzip.decompress(data)
     if data[:5] == b"%PDF-":
         scratch.write_bytes(data)
         done = subprocess.run(["pdftotext", "-layout", str(scratch), "-"], capture_output=True, check=False)

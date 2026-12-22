@@ -395,9 +395,8 @@ A legislature's page is made for people, not for programs, so a few plain rules 
   chamber. These are blank.
 - For state bills: the stage and the session's end come from Open States' reading of the official
   record of steps. The latest step is in the legislature's own words.
-- Four state bills have not been read, so they carry no role, kinds or plain sentence: their
-  text could not be opened (California's site, a page drawn by a script) or does not show
-  enough to say what the bill does about 340B.
+- One state bill has not been read, so it carries no role, kinds or plain sentence:
+  California's site does not allow its text to be fetched.
 - Hearings in Congress are not on the calendar yet.
 - California's site does not allow the text check, so its bill is listed from its title and
   summary only.

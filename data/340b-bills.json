@@ -1049,9 +1049,11 @@
    "bill": "H.R. 11321",
    "title": "Health Care Extenders and Improvement Act",
    "official_title": "To provide for the extension of certain health care provisions, and for other purposes.",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "part",
+   "kinds": [
+    "medicaid"
+   ],
+   "summary": "In a wider health care bill, its pricing rules for Medicaid managed care drug contracts would cap the ingredient cost paid for a 340B drug bought by a covered entity at the national average drug acquisition cost benchmark. An exception for some providers, among them health centers and rural health clinics paid under Medicaid's own payment system for them, names the main pricing rule but not the 340B cap.",
    "names_program_in": [
     "text"
    ],
@@ -1585,9 +1587,11 @@
    "bill": "S. 5858",
    "title": "340B Rebate Model Delay Act",
    "official_title": "A bill to amend the Public Health Service Act to temporarily limit the use of rebates under the 340B Program.",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "other"
+   ],
+   "summary": "Would bar, from 1 January 2027 through 31 December 2028, agreements under which a covered entity, other than a state-run AIDS drug assistance program, pays more than the ceiling price when it buys a drug, and hold back the 340B Rebate Model Pilot Program, or any substantially similar program, for the same period.",
    "names_program_in": [
     "title",
     "text"
@@ -5495,9 +5499,11 @@
    "bill": "HB 643",
    "title": "Modifies the definition of covered entity for purposes of provisions prohibiting discrimination against covered entities participating in the 340B drug pricing program",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "payer-nondiscrimination"
+   ],
+   "summary": "Would widen the state law that bars insurers and pharmacy benefit managers from paying certain 340B covered entities and their contract pharmacies less for 340B drugs or setting different terms for them, so that it also protects rural hospitals and safety net hospitals, as the state defines them.",
    "names_program_in": [
     "title",
     "text"
@@ -5530,9 +5536,11 @@
    "bill": "SB 254",
    "title": "Enacts requirements for certain reporting regarding the federal 340B drug program",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "reporting"
+   ],
+   "summary": "Would require hospitals in 340B to report each year to the state health department on 340B drug costs, payments received, payments to contract pharmacies and use of savings, and have the department publish a combined report. Hospitals that do not report, or are found to have given fraudulent or materially inaccurate information, would lose the state income tax exemption for federally exempt corporations.",
    "names_program_in": [
     "title",
     "summary",
@@ -5566,9 +5574,11 @@
    "bill": "SB 480",
    "title": "Enacts requirements for certain reporting regarding the federal 340B drug program",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "reporting"
+   ],
+   "summary": "Would require hospitals in 340B to report each year to the state health department on 340B drug costs, payments received, payments to contract pharmacies and use of savings, and have the department publish a combined report. Hospitals that do not report, or are found to have given fraudulent or materially inaccurate information, would lose the state income tax exemption for federally exempt corporations.",
    "names_program_in": [
     "title",
     "summary",
@@ -6017,9 +6027,11 @@
    "bill": "HB 124",
    "title": "Revise state auditor administrative statutes",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "part",
+   "kinds": [
+    "payer-nondiscrimination"
+   ],
+   "summary": "In a wider bill on fines in state securities and insurance law, would double the top fines for insurers and pharmacy benefit managers that break the existing bar on contracts that pay 340B entities or their contract pharmacies below a set rate or charge only them added fees, to $10,000 per violation and $200,000 a year.",
    "names_program_in": [
     "text"
    ],
@@ -6051,9 +6063,11 @@
    "bill": "HB 177",
    "title": "Generally revise state auditor statutes",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "part",
+   "kinds": [
+    "payer-nondiscrimination"
+   ],
+   "summary": "In a wider bill on state securities and insurance laws, would let the insurance commissioner use any penalty or action the insurance code allows, including suspending or revoking a license, where the enforcement section of the pharmacy benefit manager law now names only a fine. That covers breaches of the existing bar on contracts that pay 340B entities or their contract pharmacies below a set rate or charge only them added fees.",
    "names_program_in": [
     "text"
    ],
@@ -6269,9 +6283,11 @@
    "bill": "SB 253",
    "title": "relative to participation in the federal 340B Drug Pricing Program.",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "contract-pharmacy"
+   ],
+   "summary": "Would bar drug makers and their distributors from denying or restricting delivery of 340B drugs to any location a covered entity authorizes, and from requiring claims data as a condition unless federal law requires it. A violation would fall under the state consumer protection law.",
    "names_program_in": [
     "title"
    ],
@@ -7952,9 +7968,11 @@
    "bill": "SB 154",
    "title": "prohibit pharmaceutical manufacturers from interfering in contracts between 340B entities and pharmacies and to provide a penalty therefor.",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "contract-pharmacy"
+   ],
+   "summary": "Bars drug makers from denying or restricting delivery of 340B drugs to a location that a 340B entity or pharmacy authorizes, and from requiring claims data as a condition unless federal law requires it. A violation is a deceptive act under state law, and a 340B entity or pharmacy may sue.",
    "names_program_in": [
     "title"
    ],
@@ -8246,9 +8264,12 @@
    "bill": "SB 476",
    "title": "Relating to discriminatory practices by a health benefit plan issuer, pharmacy benefit manager, and third-party payor and certain prescription drug manufacturers, distributors, and related persons with respect to certain entities participating in a federal drug discount program; providing a civil penalty.",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "contract-pharmacy",
+    "payer-nondiscrimination"
+   ],
+   "summary": "Would bar drug makers and distributors from limiting delivery of 340B drugs to covered entities and their contract pharmacies or demanding claims data, with civil penalties of up to $50,000 per violation. Would also bar insurers and pharmacy benefit managers, but not Medicaid, from paying covered entities less or setting different terms for them.",
    "names_program_in": [
     "text"
    ],
