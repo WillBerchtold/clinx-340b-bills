@@ -258,7 +258,8 @@ row per dated event:
   `day`, `jurisdiction`, `what`, `body`, `official_words`, `link`, `read_on`): Claude reads the
   day in the official source and copies its words into the row. The words are repeated in the
   calendar's `source` column. A yearly date is entered only when the saved law text itself states
-  the day. `tools/events.py` adds the file on every run and stops on a missing field or a name
+  the day. Where a law says "before" a day, the row stands on the day before it, the last one in
+  time, and says so. `tools/events.py` adds the file on every run and stops on a missing field or a name
   used twice.
 - **Federal notices.** For each document in the notices table that is about 340B or has a part
   on it: the day it was published, the day comments close and the day it takes effect, as the
