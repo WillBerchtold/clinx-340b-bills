@@ -321,6 +321,7 @@
    "official_title": "To amend title XVIII of the Social Security Act to improve risk adjustment under Medicare Advantage, and for other purposes.",
    "role": "part",
    "kinds": [
+    "reporting",
     "other"
    ],
    "summary": "One section would require a covered entity to give each patient a 340B drug at no more than the price the entity paid for it, and have the Secretary publish what is paid and received for those drugs.",
@@ -469,9 +470,10 @@
     "payer-nondiscrimination",
     "reporting",
     "medicaid",
+    "study",
     "other"
    ],
-   "summary": "A broad rewrite of the program. Its sections cover contract pharmacies, hospital eligibility and child sites, what patients pay, Medicaid duplicate discounts, reporting by covered entities, a claims data clearinghouse, fees, and equal treatment of covered entities by payers.",
+   "summary": "A broad rewrite of the program. Its sections cover a definition of patient, contract pharmacies, hospital eligibility and child sites, what patients pay, Medicaid duplicate discounts, reporting by covered entities, a claims data clearinghouse, fees, equal treatment of covered entities by payers, and yearly studies of the help patients get with costs. It would also override state and local laws on 340B, apart from state Medicaid rules the bill itself calls for.",
    "names_program_in": [
     "title",
     "text"
@@ -614,7 +616,7 @@
    "kinds": [
     "reporting"
    ],
-   "summary": "Among the things a Medicare Part D pharmacy benefit manager has to report is a list of the drugs under 340B for which it, or an affiliate, had an arrangement with a covered entity.",
+   "summary": "From 2028, among the things a Medicare Part D pharmacy benefit manager has to report is a list of the drugs under 340B for which it, or an affiliate, had an arrangement with a covered entity.",
    "names_program_in": [
     "text"
    ],
@@ -719,9 +721,10 @@
    "official_title": "To address the high costs of health care services, prescription drugs, and health insurance coverage in the United States, and for other purposes.",
    "role": "part",
    "kinds": [
-    "reporting"
+    "reporting",
+    "study"
    ],
-   "summary": "Two sections would add reporting for hospitals in 340B: yearly data on how they provide care for patients, to be published by the Department of Health and Human Services, and reports by disproportionate share hospitals on their low-income utilization rate.",
+   "summary": "Two sections would add reporting for hospitals in 340B: yearly data on how they provide care for patients, to be published by the Department of Health and Human Services, and reports by disproportionate share hospitals on their low-income utilization rate. It would also have the Comptroller General and the Inspector General report to Congress on these hospitals.",
    "names_program_in": [
     "text"
    ],
@@ -757,7 +760,7 @@
    "kinds": [
     "reporting"
    ],
-   "summary": "Would have high-revenue tax-exempt hospital organizations that are covered entities report 340B figures on their tax return: the people given 340B drugs by type of insurance, what was paid for those drugs above the ceiling price, and what it cost to take part.",
+   "summary": "Would have high-revenue tax-exempt hospital organizations that are covered entities report 340B figures on their tax return: the people given 340B drugs by type of insurance, what was paid for those drugs above the ceiling price, and what it cost to take part. This is the bill as introduced. The committee voted for a substitute text, which has not been read here.",
    "names_program_in": [
     "text"
    ],
@@ -794,10 +797,11 @@
     "contract-pharmacy",
     "payer-nondiscrimination",
     "reporting",
+    "medicaid",
     "study",
     "other"
    ],
-   "summary": "A broad rewrite of the program. Its sections cover a definition of patient, contract pharmacies, child sites, what patients pay, data reporting, program integrity, a data clearinghouse, a bar on discrimination by payers, and studies.",
+   "summary": "A broad rewrite of the program. Its sections cover a definition of patient, contract pharmacies, child sites, what patients pay, data reporting, program integrity, a data clearinghouse, Medicaid claims, a bar on discrimination by payers, and studies. For at least four years drug makers would have to give the 340B price at purchase and not by a later rebate, except for AIDS drug assistance programs that already use a rebate model.",
    "names_program_in": [
     "title",
     "text"
@@ -941,7 +945,7 @@
    "kinds": [
     "other"
    ],
-   "summary": "Would bar, through 31 December 2028, agreements under which a covered entity pays more than the ceiling price when it buys a drug, and hold back the 340B Rebate Model Pilot Program for the same period.",
+   "summary": "Would bar, through 31 December 2028, agreements under which a covered entity, other than a state-run AIDS drug assistance program, pays more than the ceiling price when it buys a drug, and hold back the 340B Rebate Model Pilot Program for the same period.",
    "names_program_in": [
     "title",
     "summary",
@@ -1014,9 +1018,10 @@
    "official_title": "To amend title XXVII of the Public Health Service Act to ensure the equitable treatment of covered entities and pharmacies participating in the 340B drug discount program, and for other purposes.",
    "role": "main",
    "kinds": [
-    "payer-nondiscrimination"
+    "payer-nondiscrimination",
+    "medicaid"
    ],
-   "summary": "Would bar health plans, insurers and pharmacy benefit managers from treating a covered entity or its pharmacy differently because it dispenses 340B drugs, for example by paying less for a 340B drug.",
+   "summary": "Would bar health plans, insurers and pharmacy benefit managers from treating a covered entity or its pharmacy differently because it dispenses 340B drugs, for example by paying less for a 340B drug. It would also end the 340B Rebate Model Pilot Program, and have a contractor check Medicaid claims for duplicate discounts.",
    "names_program_in": [
     "title",
     "text"
@@ -1514,10 +1519,11 @@
     "contract-pharmacy",
     "payer-nondiscrimination",
     "reporting",
+    "medicaid",
     "study",
     "other"
    ],
-   "summary": "A broad rewrite of the program. Its sections cover contract pharmacies, a definition of patient, an end to the rebate model pilot, transparency, program integrity, duplicate discounts, a data clearinghouse, financial help for patients, equal treatment by payers, a user fee, and studies.",
+   "summary": "A broad rewrite of the program. Its sections cover contract pharmacies, a definition of patient, an end to the rebate model pilot, child sites, transparency, program integrity, Medicaid duplicate discounts, a data clearinghouse, financial help for patients, equal treatment by payers, a user fee, and studies.",
    "names_program_in": [
     "title",
     "text"
@@ -2184,7 +2190,7 @@
    "kinds": [
     "study"
    ],
-   "summary": "In a wider bill on public assistance, would have the Medicaid agency hire a vendor to study the fiscal impact of 340B in Medicaid. Medicaid plans, pharmacy benefit managers and providers would have to supply data, with results due by June 30, 2027.",
+   "summary": "In a wider bill on public assistance, would have the Medicaid agency hire a vendor to study the fiscal impact of 340B in Medicaid. Medicaid plans, pharmacy benefit managers and providers would have to supply data, with results due by 30 June 2027.",
    "names_program_in": [
     "text"
    ],
@@ -2986,7 +2992,7 @@
     "reporting",
     "study"
    ],
-   "summary": "Orders the state insurance department to study how covered entities and drug makers take part in 340B and to report its findings by July 1, 2028. Covered entities and drug makers must supply the figures it asks for or face daily fines.",
+   "summary": "Orders the state insurance department to study how covered entities and drug makers take part in 340B and to report its findings by 1 July 2028. Covered entities and drug makers must supply the figures it asks for or face daily fines.",
    "names_program_in": [
     "title",
     "text"
@@ -3169,7 +3175,7 @@
     "payer-nondiscrimination",
     "medicaid"
    ],
-   "summary": "An amendment filed to this bill would amend the pharmacy benefit manager law. The amended sections carry a bar, for contracts after July 1, 2022, on terms that pay 340B entities or their pharmacies less or add fees because of 340B, and have Medicaid managed care plans pay 340B pharmacy claims.",
+   "summary": "An amendment filed to this bill would amend the pharmacy benefit manager law. The amended sections carry a bar, for contracts after 1 July 2022, on terms that pay 340B entities or their pharmacies less or add fees because of 340B, and have Medicaid managed care plans pay 340B pharmacy claims.",
    "names_program_in": [
     "earlier text"
    ],
@@ -3356,7 +3362,7 @@
     "payer-nondiscrimination",
     "medicaid"
    ],
-   "summary": "An amendment filed to this bill would amend the pharmacy benefit manager law. The amended sections carry a bar, for contracts after July 1, 2022, on terms that pay 340B entities or their pharmacies less or add fees because of 340B, and have Medicaid managed care plans pay 340B pharmacy claims.",
+   "summary": "An amendment filed to this bill would amend the pharmacy benefit manager law. The amended sections carry a bar, for contracts after 1 July 2022, on terms that pay 340B entities or their pharmacies less or add fees because of 340B, and have Medicaid managed care plans pay 340B pharmacy claims.",
    "names_program_in": [
     "earlier text"
    ],
@@ -4572,7 +4578,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "Would repeal the July 1, 2027 expiration of the state law on access to 340B drugs, which the bill describes as a ban on drug makers interfering with that access, so the law would stay in force.",
+   "summary": "Would repeal the 1 July 2027 expiration of the state law on access to 340B drugs, which the bill describes as a ban on drug makers interfering with that access, so the law would stay in force.",
    "names_program_in": [
     "title",
     "text"
@@ -4609,7 +4615,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "Would keep the state law that stops drug makers from restricting delivery of 340B drugs by repealing its July 1, 2027 expiration, and would make a violation an unfair or deceptive trade practice that the attorney general can enforce.",
+   "summary": "Would keep the state law that stops drug makers from restricting delivery of 340B drugs by repealing its 1 July 2027 expiration, and would make a violation an unfair or deceptive trade practice that the attorney general can enforce.",
    "names_program_in": [
     "title",
     "text"
@@ -4884,7 +4890,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "Would repeal the July 1, 2027 expiration of the state law on access to 340B drugs, which the bill describes as a ban on drug makers interfering with that access, so the law would stay in force.",
+   "summary": "Would repeal the 1 July 2027 expiration of the state law on access to 340B drugs, which the bill describes as a ban on drug makers interfering with that access, so the law would stay in force.",
    "names_program_in": [
     "title",
     "text"
@@ -4993,7 +4999,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "Would keep the state law that stops drug makers from restricting delivery of 340B drugs by repealing its July 1, 2027 expiration, and would make a violation an unfair or deceptive trade practice that the attorney general can enforce.",
+   "summary": "Would keep the state law that stops drug makers from restricting delivery of 340B drugs by repealing its 1 July 2027 expiration, and would make a violation an unfair or deceptive trade practice that the attorney general can enforce.",
    "names_program_in": [
     "title",
     "text"
@@ -5098,7 +5104,7 @@
    "kinds": [
     "contract-pharmacy"
    ],
-   "summary": "In a wider commerce and consumer protection bill, would have made a breach of the state law on access to 340B drugs an unfair or deceptive trade practice that the attorney general can enforce, and repealed that law's July 1, 2027 expiration. The Senate indefinitely postponed it and took up the House's version, HF 4188, which became law (2026 chapter 124) without either change, so the 340B law still expires on July 1, 2027.",
+   "summary": "In a wider commerce and consumer protection bill, would have made a breach of the state law on access to 340B drugs an unfair or deceptive trade practice that the attorney general can enforce, and repealed that law's 1 July 2027 expiration. The Senate indefinitely postponed it and took up the House's version, HF 4188, which became law (2026 chapter 124) without either change, so the 340B law still expires on 1 July 2027.",
    "names_program_in": [
     "text"
    ],
@@ -8046,7 +8052,7 @@
    "kinds": [
     "other"
    ],
-   "summary": "As of November 1, 2026, a non-governmental entity that gets in-kind funding from the state or a local government under the federal Public Health Service Act can qualify as a 340B entity only if it also receives a state or federal grant subject to audit. The comptroller may verify eligibility.",
+   "summary": "As of 1 November 2026, a non-governmental entity that gets in-kind funding from the state or a local government under the federal Public Health Service Act can qualify as a 340B entity only if it also receives a state or federal grant subject to audit. The comptroller may verify eligibility.",
    "names_program_in": [
     "title",
     "earlier text"
@@ -8121,7 +8127,7 @@
    "kinds": [
     "other"
    ],
-   "summary": "As of November 1, 2026, a non-governmental entity that gets in-kind funding from the state or a local government under the federal Public Health Service Act can qualify as a 340B entity only if it also receives a state or federal grant subject to audit. The comptroller may verify eligibility.",
+   "summary": "As of 1 November 2026, a non-governmental entity that gets in-kind funding from the state or a local government under the federal Public Health Service Act can qualify as a 340B entity only if it also receives a state or federal grant subject to audit. The comptroller may verify eligibility.",
    "names_program_in": [
     "title",
     "earlier text"
@@ -8666,7 +8672,7 @@
     "reporting",
     "medicaid"
    ],
-   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by October 15, 2023 on the costs and benefits of its ways of providing drugs.",
+   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by 15 October 2023 on the costs and benefits of its ways of providing drugs.",
    "names_program_in": [
     "text"
    ],
@@ -8703,7 +8709,7 @@
     "reporting",
     "medicaid"
    ],
-   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by October 15, 2023 on the costs and benefits of its ways of providing drugs.",
+   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by 15 October 2023 on the costs and benefits of its ways of providing drugs.",
    "names_program_in": [
     "text"
    ],
@@ -8777,7 +8783,7 @@
     "reporting",
     "medicaid"
    ],
-   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by October 15, 2023 on the costs and benefits of its ways of providing drugs.",
+   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by 15 October 2023 on the costs and benefits of its ways of providing drugs.",
    "names_program_in": [
     "text"
    ],
@@ -8814,7 +8820,7 @@
     "reporting",
     "medicaid"
    ],
-   "summary": "In a wider state budget law, a section funding fiscal years 2024 and 2025 has the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by October 15, 2023 on the costs and benefits of its ways of providing drugs.",
+   "summary": "In a wider state budget law, a section funding fiscal years 2024 and 2025 has the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by 15 October 2023 on the costs and benefits of its ways of providing drugs.",
    "names_program_in": [
     "text"
    ],
@@ -8851,7 +8857,7 @@
     "reporting",
     "medicaid"
    ],
-   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by October 15, 2023 on the costs and benefits of its ways of providing drugs.",
+   "summary": "In a wider state budget bill, a section funding fiscal years 2024 and 2025 would have the state Medicaid authority set a yearly reporting requirement for 340B covered entities that get Medicaid funds, and report by 15 October 2023 on the costs and benefits of its ways of providing drugs.",
    "names_program_in": [
     "text"
    ],
@@ -8925,7 +8931,7 @@
    "kinds": [
     "other"
    ],
-   "summary": "In the supplemental state operating budget, provides $608,000 for fiscal year 2027 to carry out a separate 340B drug pricing bill. The money lapses if that bill is not enacted by June 30, 2026.",
+   "summary": "In the supplemental state operating budget, provides $608,000 for fiscal year 2027 to carry out a separate 340B drug pricing bill. The money lapses if that bill is not enacted by 30 June 2026.",
    "names_program_in": [
     "text"
    ],

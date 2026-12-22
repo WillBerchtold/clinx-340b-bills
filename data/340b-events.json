@@ -21317,6 +21317,38 @@
    "retrieved": "2026-12-21"
   },
   {
+   "event_id": "id-report-due-2027-03-31-covered-entities",
+   "day": "2027-03-31",
+   "time": "",
+   "jurisdiction": "ID",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "Each 340B covered entity's yearly report to the Department of Health and Welfare, the State Controller's Office and the Attorney General, under Idaho Code 41-351. The law says before 1 April, so this is the last day",
+   "body": "340B covered entities",
+   "where": "",
+   "link": "https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH3/SECT41-351/",
+   "source": "the official source, read on 2026-12-22: \"Before April 1 of each year, a 340B covered entity shall report the following information to the state department of health and welfare, the state controller's office, and the attorney general\"",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "event_id": "in-report-due-2027-03-31-covered-entities",
+   "day": "2027-03-31",
+   "time": "",
+   "jurisdiction": "IN",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The yearly report of each hospital in 340B with a service address in Indiana to the state Department of Health, under IC 16-40-6-3. The law says before 1 April, so this is the last day",
+   "body": "Hospitals in 340B",
+   "where": "",
+   "link": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0118/SB0118.05.ENRH.pdf",
+   "source": "the official source, read on 2026-12-22: \"Before April 1 of each year, a 340B covered entity shall report the following information and transactions to the state department\"",
+   "retrieved": "2026-12-21"
+  },
+  {
    "event_id": "sd-ends-2027",
    "day": "2027-03-31",
    "time": "",
@@ -21378,6 +21410,22 @@
    "where": "",
    "link": "https://webserver.rilegislature.gov/PublicLaws/law25/law25288.htm",
    "source": "the official source, read on 2026-11-16: \"Annually on or before April 1, each 340B covered entity participating in the federal 340B drug pricing program established by 42 U.S.C. § 256b shall submit to the office of the governor, the speaker of the house of representatives, the president of the senate, and auditor general a report\"",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "event_id": "wa-report-due-2027-04-01-covered-entities",
+   "day": "2027-04-01",
+   "time": "",
+   "jurisdiction": "WA",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The yearly report of each federally qualified health center and hospital in 340B in Washington to the Health Care Authority, under Washington's 340B law of 2026 (E2SSB 5981)",
+   "body": "Federally qualified health centers and hospitals in 340B",
+   "where": "",
+   "link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5981-S2.PL.pdf",
+   "source": "the official source, read on 2026-12-22: \"Annually, on or before April 1st following the conclusion of the covered entity's fiscal year, a covered entity located in Washington that is a federally qualified health center as defined in 42 U.S.C. Sec. 1396d(l)(2)(B) or a hospital defined in 42 U.S.C. Sec. 256b(a)(4)(L) through (O) shall report the following information to the authority\"",
    "retrieved": "2026-12-21"
   },
   {
@@ -21765,6 +21813,38 @@
    "retrieved": "2026-12-21"
   },
   {
+   "event_id": "id-report-due-2027-11-14-state-controller",
+   "day": "2027-11-14",
+   "time": "",
+   "jurisdiction": "ID",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The State Controller's Office's yearly public report of the combined figures, under Idaho Code 41-351. The law says before 15 November, so this is the last day",
+   "body": "State Controller's Office",
+   "where": "",
+   "link": "https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH3/SECT41-351/",
+   "source": "the official source, read on 2026-12-22: \"Before November 15 of each year, the state controller's office shall prepare a report that aggregates the data submitted pursuant to subsection (2) of this section\"",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "event_id": "in-report-due-2027-11-14-department-of-health",
+   "day": "2027-11-14",
+   "time": "",
+   "jurisdiction": "IN",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The state Department of Health's yearly public report of the combined figures, under IC 16-40-6-3. The law says before 15 November, so this is the last day",
+   "body": "Department of Health",
+   "where": "",
+   "link": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0118/SB0118.05.ENRH.pdf",
+   "source": "the official source, read on 2026-12-22: \"Before November 15 of each year, the state department shall prepare a report that aggregates the data submitted\"",
+   "retrieved": "2026-12-21"
+  },
+  {
    "event_id": "mn-report-due-2027-11-15-commissioner",
    "day": "2027-11-15",
    "time": "",
@@ -21778,6 +21858,22 @@
    "where": "",
    "link": "https://www.revisor.mn.gov/statutes/cite/62J.461",
    "source": "the official source, read on 2026-11-16: \"By November 15, 2024, and by November 15 of each year thereafter, the commissioner shall submit to the chairs and ranking minority members of the legislative committees with jurisdiction over health care finance and policy, a report\"",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "event_id": "va-report-due-2027-12-01-dmas-medicaid-340b",
+   "day": "2027-12-01",
+   "time": "",
+   "jurisdiction": "VA",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The Department of Medical Assistance Services' yearly report on 340B in Medicaid, under Appropriation Act Item 291 UUUUU.2",
+   "body": "Department of Medical Assistance Services",
+   "where": "",
+   "link": "https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/1/291/",
+   "source": "the official source, read on 2026-12-22: \"quantify the aggregate value of 340B discounts received by covered entities on drugs dispensed to Medicaid enrollees and report such findings to the Director, Department of Planning and Budget and the Chairs of the House Appropriations and the Senate Finance and Appropriations Committees by December 1 of each year\"",
    "retrieved": "2026-12-21"
   },
   {
@@ -21810,6 +21906,22 @@
    "where": "",
    "link": "https://www.ilga.gov/Legislation/PublicActs/View/104-0758",
    "source": "the official source, read on 2026-11-16: \"By January 1, 2028, the Department of Healthcare and Family Services shall report to the General Assembly\"",
+   "retrieved": "2026-12-21"
+  },
+  {
+   "event_id": "wa-report-due-2028-01-01-health-care-authority",
+   "day": "2028-01-01",
+   "time": "",
+   "jurisdiction": "WA",
+   "kind": "report due",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "The Health Care Authority's yearly public report on drug prices, under chapter 43.71C RCW. It is the first that can hold the 340B reports due by 1 April 2027",
+   "body": "Health Care Authority",
+   "where": "",
+   "link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5981-S2.PL.pdf",
+   "source": "the official source, read on 2026-12-22: \"Beginning January 1, 2021, and by each January 1st thereafter, the authority must publish the report on its website.\"",
    "retrieved": "2026-12-21"
   },
   {

@@ -258,7 +258,8 @@ row per dated event:
   `day`, `jurisdiction`, `what`, `body`, `official_words`, `link`, `read_on`): Claude reads the
   day in the official source and copies its words into the row. The words are repeated in the
   calendar's `source` column. A yearly date is entered only when the saved law text itself states
-  the day. `tools/events.py` adds the file on every run and stops on a missing field or a name
+  the day. Where a law says "before" a day, the row stands on the day before it, the last one in
+  time, and says so. `tools/events.py` adds the file on every run and stops on a missing field or a name
   used twice.
 - **Federal notices.** For each document in the notices table that is about 340B or has a part
   on it: the day it was published, the day comments close and the day it takes effect, as the
@@ -270,7 +271,8 @@ row per dated event:
 The columns are `event_id`, `day`, `time`, `jurisdiction`, `kind`, `bill_id`, `bill`,
 `notice_id`, `what`, `body`, `where`, `link`, `source` and `retrieved`. A row names a bill, or a
 notice, or (for a session day) neither. The JSON file also says in plain words what
-each kind means. Nothing is guessed: a step with no date is left out. A date can move, so the
+each kind means. `day` is the state's own day, and a hearing's `time` is in UTC. Nothing is
+guessed: a step with no date is left out. A date can move, so the
 link on every row goes to the legislature's own page.
 
     python3 -I tools/fetch_events.py raw/events 30
