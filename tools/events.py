@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from federal import CONGRESS, CONGRESS_ENDS, STEPS as CONGRESS_CODES, eastern_today, plain, read_statuses  # noqa: E402
+from federal import STEPS as CONGRESS_CODES, congresses, eastern_today, opens, ordinal, plain, read_statuses  # noqa: E402
 from fetch_state_texts import bill_id, local_day, state_bills, web_address  # noqa: E402
 
 COLUMNS = ["event_id", "day", "time", "jurisdiction", "kind", "bill_id", "bill", "notice_id", "what", "body", "where", "link", "source", "retrieved"]
@@ -177,8 +177,8 @@ def main() -> None:
             })
 
     # 1b. Steps of listed bills in Congress.
-    for (kind, number), bill in sorted(read_statuses(congress_dir).items()):
-        name = f"us-{bill.findtext('congress')}-{kind.lower()}{number}"
+    for (congress, kind, number), bill in sorted(read_statuses(congress_dir).items()):
+        name = f"us-{congress}-{kind.lower()}{number}"
         if name not in listed:
             continue
         taken: set[tuple[str, str]] = set()
@@ -272,16 +272,17 @@ def main() -> None:
                             "source": "Open States' list of sessions",
                         })
 
-    # Congress: the day this Congress ends. Its start day is set by law each time, so it is not guessed here.
-    rows.append({
-        "event_id": f"us-ends-{CONGRESS}",
-        "day": CONGRESS_ENDS,
-        "jurisdiction": "US",
-        "kind": "session ends",
-        "what": f"{CONGRESS}th Congress",
-        "link": "https://www.congress.gov/",
-        "source": "the Constitution's Twentieth Amendment",
-    })
+    # Congress: the day each Congress ends. The day it first meets can be set by law, so it is not guessed here.
+    for congress in congresses(today):
+        rows.append({
+            "event_id": f"us-ends-{congress}",
+            "day": opens(congress + 1),
+            "jurisdiction": "US",
+            "kind": "session ends",
+            "what": f"{ordinal(congress)} Congress",
+            "link": "https://www.congress.gov/",
+            "source": "the Constitution's Twentieth Amendment",
+        })
 
     # 4. Federal notices: the days the Federal Register gives, and the days Claude read in the document.
     notices_file = out_dir / "340b-notices.json"

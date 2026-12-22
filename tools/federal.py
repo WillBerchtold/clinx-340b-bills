@@ -2,10 +2,10 @@
 
 In plain words: the Government Publishing Office publishes, free and without a key, one status file
 for every bill in Congress and the text of every version of every bill. This tool reads those files
-for one Congress, keeps each bill whose title, official summary or text names the 340B program (or
-cites its section of federal law, 42 U.S.C. 256b), and writes one row per bill: what it is called,
-who introduced it, how far it has got, its latest step in the official wording, and where the
-official page and text are. Nothing is typed by hand and nothing is estimated: a value the files do
+for each Congress since the 119th, keeps each bill whose title, official summary or text names the
+340B program (or cites its section of federal law, 42 U.S.C. 256b), and writes one row per bill:
+what it is called, who introduced it, how far it has got, its latest step in the official wording,
+and where the official page and text are. Nothing is typed by hand and nothing is estimated: a value the files do
 not hold is left blank.
 
 Run it:  python3 -I tools/federal.py raw/govinfo federal-bills.csv
@@ -20,13 +20,16 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime
+from datetime import date, datetime, timedelta
+from itertools import count, takewhile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-CONGRESS = 119
-# A Congress ends at noon on 3 January of the odd year (Twentieth Amendment); its unpassed bills end with it.
-CONGRESS_ENDS = "2027-01-03"
+# The first Congress in the table. Its rows, and those of every Congress after it, stay for good.
+FIRST_CONGRESS = 119
+# GovInfo has no file for a kind of bill until it holds the first one, and the Senate can take weeks to introduce
+# its first. For this many days after a session opens, a file of that session may be missing; then it must be there.
+MAY_BE_MISSING = 60
 
 # The program by name ("340B") or by its section of federal law ("42 U.S.C. 256b"). Narrower than the
 # laws table's test, which Claude checks by reading: "section 340(b)" of another act, or "section 5340(b)",
@@ -44,7 +47,27 @@ def eastern_today() -> str:
     return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 
 
-TEXT_FILE = re.compile(rf"BILLS-{CONGRESS}([a-z]+?)(\d+)([a-z][a-z0-9]*)\.xml$")
+def opens(congress: int, session: int = 1) -> str:
+    """Return the day a session opens: 3 January, the day the Congress before it ends (Twentieth Amendment)."""
+    return f"{1786 + 2 * congress + session}-01-03"
+
+
+def congresses(today: str) -> list[int]:
+    """Return every Congress from the first in the table to the one in office today."""
+    return list(takewhile(lambda congress: opens(congress) <= today, count(FIRST_CONGRESS)))
+
+
+def may_be_missing(congress: int, session: int, today: str) -> bool:
+    """Say whether the session is so new that GovInfo may not have its files yet."""
+    return date.fromisoformat(today) - date.fromisoformat(opens(congress, session)) < timedelta(days=MAY_BE_MISSING)
+
+
+def ordinal(number: int) -> str:
+    """Return 119th, 121st, 122nd, 123rd: how Congress and its site write a Congress's number."""
+    return f"{number}{'th' if number % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(number % 10, 'th')}"
+
+
+TEXT_FILE = re.compile(r"BILLS-(\d+)([a-z]+?)(\d+)([a-z][a-z0-9]*)\.xml$")
 
 # How Congress writes each kind of measure, and the word for it in the address of its official page.
 LABELS = {
@@ -69,7 +92,7 @@ PAGE_WORDS = {
 }
 
 # The Library of Congress marks each main step of a bill with a code. These are the codes found in
-# the files of this Congress, in the order a bill meets them. A code not listed here moves no stage.
+# the files of the 119th Congress, in the order a bill meets them. A code not listed here moves no stage.
 STEPS = {
     "1000": "introduced",
     "10000": "introduced",
@@ -129,7 +152,7 @@ COLUMNS = [
     "retrieved",
 ]
 
-Key = tuple[str, int]
+Key = tuple[int, str, int]  # the Congress, the kind of bill, its number
 
 
 def plain(xml: str) -> str:
@@ -155,7 +178,7 @@ def quote_of(text: str) -> str:
 def read_texts(raw: Path) -> dict[Key, dict[str, tuple[int, str]]]:
     """Return, for every bill: version code -> (times the text names the program, the first passage)."""
     out: dict[Key, dict[str, tuple[int, str]]] = {}
-    for archive in sorted(raw.glob(f"BILLS-{CONGRESS}-*.zip")):
+    for archive in sorted(raw.glob("BILLS-*.zip")):
         with zipfile.ZipFile(archive) as files:
             for name in files.namelist():
                 if not name.endswith(".xml"):
@@ -166,15 +189,15 @@ def read_texts(raw: Path) -> dict[Key, dict[str, tuple[int, str]]]:
                 xml = files.read(name).decode("utf-8")
                 # The words of the bill itself, not the catalogue block at the head of the file.
                 body = plain(xml.split("</metadata>", 1)[-1])
-                key = (parts.group(1).upper(), int(parts.group(2)))
-                out.setdefault(key, {})[parts.group(3)] = (len(NAMES_PROGRAM.findall(body)), quote_of(body))
+                key = (int(parts.group(1)), parts.group(2).upper(), int(parts.group(3)))
+                out.setdefault(key, {})[parts.group(4)] = (len(NAMES_PROGRAM.findall(body)), quote_of(body))
     return out
 
 
 def read_statuses(raw: Path) -> dict[Key, ET.Element]:
-    """Return the status record of every bill of this Congress."""
+    """Return the status record of every bill."""
     out: dict[Key, ET.Element] = {}
-    for archive in sorted(raw.glob(f"BILLSTATUS-{CONGRESS}-*.zip")):
+    for archive in sorted(raw.glob("BILLSTATUS-*.zip")):
         with zipfile.ZipFile(archive) as files:
             for name in files.namelist():
                 if not name.endswith(".xml"):
@@ -182,7 +205,7 @@ def read_statuses(raw: Path) -> dict[Key, ET.Element]:
                 bill = ET.fromstring(files.read(name)).find("bill")
                 if bill is None:
                     raise SystemExit(f"{name}: no bill inside")
-                out[(need(bill, "type"), int(need(bill, "number")))] = bill
+                out[(int(need(bill, "congress")), need(bill, "type"), int(need(bill, "number")))] = bill
     return out
 
 
@@ -225,7 +248,7 @@ def stage_of(bill: ET.Element) -> tuple[str, str, str]:
 
 def row_of(key: Key, bill: ET.Element, texts: dict[str, tuple[int, str]], today: str) -> dict[str, str]:
     """Return one bill's row."""
-    kind, number = key
+    congress, kind, number = key
     titles = [bill.findtext("title") or ""] + [t.findtext("title") or "" for t in bill.iterfind("titles/item")]
     official = next((t.findtext("title") or "" for t in bill.iterfind("titles/item") if (t.findtext("titleType") or "").startswith("Official Title")), "")
     summaries = [plain(s.findtext("text") or "") for s in bill.iterfind("summaries/summary")]
@@ -245,9 +268,9 @@ def row_of(key: Key, bill: ET.Element, texts: dict[str, tuple[int, str]], today:
     for version in versions:
         url = next((f.findtext("url") or "" for f in version.iterfind("formats/item") if (f.findtext("url") or "").endswith(".xml")), "")
         code = TEXT_FILE.search(url)
-        if not code or code.group(3) not in texts:
+        if not code or code.group(4) not in texts:
             continue
-        found = texts[code.group(3)]
+        found = texts[code.group(4)]
         if text_version == "":
             text_version, text_date, text_url = version.findtext("type") or "", (version.findtext("date") or "")[:10], url.replace(".xml", ".htm").replace("/xml/", "/html/")
             mentions, quote = found
@@ -259,25 +282,30 @@ def row_of(key: Key, bill: ET.Element, texts: dict[str, tuple[int, str]], today:
             quote = found[1]
             where.append("earlier text")
             break
+    if not where:
+        # GovInfo can hold a text days before the bill's status file lists it. The text in hand names the program.
+        mentions, quote = next(found for found in texts.values() if found[0])
+        where.append("text")
     if quote == "":
         quote = next((quote_of(t) for t in titles + summaries if NAMES_PROGRAM.search(t)), "")
 
-    page = f"https://www.congress.gov/bill/{CONGRESS}th-congress/{PAGE_WORDS[kind]}/{number}"
+    page = f"https://www.congress.gov/bill/{ordinal(congress)}-congress/{PAGE_WORDS[kind]}/{number}"
     if (bill.findtext("legislationUrl") or page) != page:
         raise SystemExit(f"{kind} {number}: the official page is not at the address this tool expects")
     sponsor = bill.find("sponsors/item")
     stage, stage_date, failed = stage_of(bill)
-    same = [f"{LABELS[need(r, 'type')]} {need(r, 'number')}" for r in bill.iterfind("relatedBills/item") if any((d.findtext("type") or "") == "Identical bill" for d in r.iterfind("relationshipDetails/item"))]
+    # An identical bill of another Congress is left out: its number alone would name a bill of this one.
+    same = [f"{LABELS[need(r, 'type')]} {need(r, 'number')}" for r in bill.iterfind("relatedBills/item") if need(r, "congress") == str(congress) and any((d.findtext("type") or "") == "Identical bill" for d in r.iterfind("relationshipDetails/item"))]
     return {
-        "bill_id": f"us-{CONGRESS}-{kind.lower()}{number}",
+        "bill_id": f"us-{congress}-{kind.lower()}{number}",
         "jurisdiction": "US",
-        "session": f"{CONGRESS}th Congress",
-        "session_end": CONGRESS_ENDS,
+        "session": f"{ordinal(congress)} Congress",
+        "session_end": opens(congress + 1),
         "bill": f"{LABELS[kind]} {number}",
         "title": need(bill, "title"),
         "official_title": official,
         "names_program_in": ";".join(where),
-        "text_mentions": str(mentions) if text_version else "",
+        "text_mentions": str(mentions) if text_version or mentions else "",
         "quote": quote,
         "introduced_date": need(bill, "introducedDate"),
         "sponsor": (sponsor.findtext("fullName") or "") if sponsor is not None else "",
@@ -309,12 +337,15 @@ def main() -> None:
         words += [plain(s.findtext("text") or "") for s in bill.iterfind("summaries/summary")]
         if any(NAMES_PROGRAM.search(w) for w in words):
             keys.add(key)
-    missing = sorted(k for k in keys if k not in statuses)
-    if missing:
-        raise SystemExit(f"Texts with no status file: {missing}")
     today = eastern_today()
+    missing = sorted(k for k in keys if k not in statuses)
+    if any(not may_be_missing(k[0], 1, today) for k in missing):
+        raise SystemExit(f"Texts with no status file: {missing}")
+    if missing:
+        print(f"Not listed until GovInfo has their status files: {missing}")
+        keys.difference_update(missing)
     order = list(LABELS)
-    rows = [row_of(k, statuses[k], texts.get(k, {}), today) for k in sorted(keys, key=lambda k: (order.index(k[0]), k[1]))]
+    rows = [row_of(k, statuses[k], texts.get(k, {}), today) for k in sorted(keys, key=lambda k: (k[0], order.index(k[1]), k[2]))]
     with out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()

@@ -79,6 +79,10 @@ class LocalServer(unittest.TestCase):
         web.WAITS = (0.05, 0.05)
         fetch_notices.API, fetch_notices.PAUSE = f"{self.base}/api/v1/documents.json", 0
         fetch_federal.BULK, fetch_federal.PAUSE = f"{self.base}/bulkdata", 0
+        # Which files are asked for follows from the day, so the day is fixed: only the 119th Congress is there.
+        day = mock.patch.object(fetch_federal, "eastern_today", lambda: "2026-12-22")
+        day.start()
+        self.addCleanup(day.stop)
 
     def tearDown(self) -> None:
         web.WAITS, fetch_notices.API, fetch_notices.PAUSE, fetch_federal.BULK, fetch_federal.PAUSE = self.saved
