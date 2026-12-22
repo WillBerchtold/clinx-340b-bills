@@ -155,7 +155,7 @@ class NextCongress(unittest.TestCase):
         # An identical bill is named only when it is of the same Congress.
         self.assertEqual((rows["us-119-hr1"]["same_as"], new["same_as"]), ("S. 5", "S. 7"))
         # A text its status file does not list yet still counts; a text with no status file waits.
-        self.assertEqual([rows["us-120-hr2"][column] for column in ("names_program_in", "text_mentions", "text_url")], ["text", "1", ""])
+        self.assertEqual([rows["us-120-hr2"][column] for column in ("names_program_in", "text_mentions", "text_url")], ["text", "1", "https://www.govinfo.gov/content/pkg/BILLS-120hr2ih/html/BILLS-120hr2ih.htm"])
         self.assertIn("Not listed until GovInfo has their status files: [(120, 'HR', 3)]", said)
         for name in ("BILLSTATUS-120-s.zip", "BILLSTATUS-120-hres.zip"):
             self.assertIn(f"NOT THERE YET {name}: GovInfo answered with an empty file", said)

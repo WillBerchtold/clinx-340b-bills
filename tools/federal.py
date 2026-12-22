@@ -68,6 +68,16 @@ def ordinal(number: int) -> str:
 
 
 TEXT_FILE = re.compile(r"BILLS-(\d+)([a-z]+?)(\d+)([a-z][a-z0-9]*)\.xml$")
+# What GovInfo calls the texts that can appear before the status file lists them.
+UNLISTED_TEXTS = {
+    "ih": "Introduced in House",
+    "is": "Introduced in Senate",
+    "eah": "Engrossed Amendment House",
+    "eas": "Engrossed Amendment Senate",
+    "eh": "Engrossed in House",
+    "es": "Engrossed in Senate",
+    "enr": "Enrolled Bill",
+}
 
 # How Congress writes each kind of measure, and the word for it in the address of its official page.
 LABELS = {
@@ -284,7 +294,12 @@ def row_of(key: Key, bill: ET.Element, texts: dict[str, tuple[int, str]], today:
             break
     if not where:
         # GovInfo can hold a text days before the bill's status file lists it. The text in hand names the program.
-        mentions, quote = next(found for found in texts.values() if found[0])
+        # The row links that text, so the quote and the link are of the same document. The status file gives no date for it.
+        code, (mentions, quote) = next((code, found) for code, found in texts.items() if found[0])
+        text_version = UNLISTED_TEXTS.get(code, "A text the status file does not list yet")
+        text_date = ""
+        name = f"BILLS-{congress}{kind.lower()}{number}{code}"
+        text_url = f"https://www.govinfo.gov/content/pkg/{name}/html/{name}.htm"
         where.append("text")
     if quote == "":
         quote = next((quote_of(t) for t in titles + summaries if NAMES_PROGRAM.search(t)), "")
