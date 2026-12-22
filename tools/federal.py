@@ -68,6 +68,16 @@ def ordinal(number: int) -> str:
 
 
 TEXT_FILE = re.compile(r"BILLS-(\d+)([a-z]+?)(\d+)([a-z][a-z0-9]*)\.xml$")
+# What GovInfo calls the texts that can appear before the status file lists them.
+UNLISTED_TEXTS = {
+    "ih": "Introduced in House",
+    "is": "Introduced in Senate",
+    "eah": "Engrossed Amendment House",
+    "eas": "Engrossed Amendment Senate",
+    "eh": "Engrossed in House",
+    "es": "Engrossed in Senate",
+    "enr": "Enrolled Bill",
+}
 
 # How Congress writes each kind of measure, and the word for it in the address of its official page.
 LABELS = {
@@ -110,6 +120,9 @@ STEPS = {
     "36000": "law",
     "41000": "law",
 }
+# One chamber agreeing to the changes the other made. Both have passed the same words from the day of the last such vote
+# that made no change of its own.
+AGREED = {"19500", "20500"}
 RANK = ["introduced", "reported", "passed-one", "passed-both", "to-president", "vetoed", "law"]
 STAGE_WORDS = {
     "introduced": "Introduced",
@@ -220,22 +233,25 @@ def need(node: ET.Element, path: str) -> str:
 def stage_of(bill: ET.Element) -> tuple[str, str, str]:
     """Return (stage, the day it was reached, a failed vote if any), from the Library of Congress codes."""
     reached: dict[str, str] = {}
-    failed = ""
+    failed = agreed = ""
     for action in bill.iterfind("actions/item"):
         if action.findtext("sourceSystem/name") != "Library of Congress":
             continue
-        step = STEPS.get(action.findtext("actionCode") or "")
+        code, words = action.findtext("actionCode") or "", action.findtext("text") or ""
+        step = STEPS.get(code)
         day = action.findtext("actionDate") or ""
+        if code in AGREED and not re.search(r"\bwith (an )?amendments?\b", words):
+            agreed = max(agreed, day)
         if step is None:
             continue
         if step.startswith("failed"):
-            failed = f"{day} {plain(action.findtext('text') or '')}"
+            failed = f"{day} {plain(words)}"
             continue
         if step not in reached or day < reached[step]:
             reached[step] = day
     house, senate = reached.get("passed-house"), reached.get("passed-senate")
     if house and senate:
-        reached["passed-both"] = max(house, senate)
+        reached["passed-both"] = max(house, senate, agreed)
     if house or senate:
         reached["passed-one"] = min(d for d in (house, senate) if d)
     best = max((s for s in reached if s in RANK), key=RANK.index, default="")
@@ -284,7 +300,12 @@ def row_of(key: Key, bill: ET.Element, texts: dict[str, tuple[int, str]], today:
             break
     if not where:
         # GovInfo can hold a text days before the bill's status file lists it. The text in hand names the program.
-        mentions, quote = next(found for found in texts.values() if found[0])
+        # The row links that text, so the quote and the link are of the same document. The status file gives no date for it.
+        code, (mentions, quote) = next((code, found) for code, found in texts.items() if found[0])
+        text_version = UNLISTED_TEXTS.get(code, "A text the status file does not list yet")
+        text_date = ""
+        name = f"BILLS-{congress}{kind.lower()}{number}{code}"
+        text_url = f"https://www.govinfo.gov/content/pkg/{name}/html/{name}.htm"
         where.append("text")
     if quote == "":
         quote = next((quote_of(t) for t in titles + summaries if NAMES_PROGRAM.search(t)), "")

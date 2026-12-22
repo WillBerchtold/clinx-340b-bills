@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build import apply_outcomes, check_outcomes_code  # noqa: E402
 from fetch_state_texts import local_day, state_bills  # noqa: E402
-from state import carried_over, introduced_on, stage_of  # noqa: E402
+from state import carried_over, introduced_on, plain_spaces, stage_of  # noqa: E402
 
 
 def rows_of(path: Path) -> list[dict[str, str]]:
@@ -247,6 +247,12 @@ class TheTables(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.state = rows_of(ROOT / "state-bills.csv")
         cls.bills = {b["bill_id"]: b for b in json.loads((ROOT / "data" / "340b-bills.json").read_text(encoding="utf-8"))["bills"]}
+
+    def test_titles_and_versions_hold_no_non_breaking_space(self) -> None:
+        self.assertEqual(plain_spaces("5634\u00a0 SUB A\u00a0as amended"), "5634 SUB A as amended")
+        self.assertEqual(plain_spaces("Approved;  SJ 6"), "Approved;  SJ 6")
+        for row in self.state:
+            self.assertNotIn("\u00a0", row["title"] + row["text_version"], row["bill_id"])
 
     def test_each_bill_listed_once(self) -> None:
         seen: dict[tuple[str, str, str], str] = {}
