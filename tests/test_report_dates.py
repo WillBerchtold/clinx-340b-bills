@@ -35,7 +35,7 @@ class ReportDates(unittest.TestCase):
             due = date.fromisoformat(row["day"])
             named = date(due.year, MONTHS.index(found["month"]) + 1, int(found["day"]))
             self.assertEqual(due, named - timedelta(days=1), row["event_id"])
-            self.assertIn(f"The law says before {found['month']} {found['day']}, so this is the last day", row["what"])
+            self.assertIn(f"The law says before {found['day']} {found['month']}, so this is the last day", row["what"])
             checked += 1
         self.assertGreaterEqual(checked, 4)  # Idaho and Indiana, the filers' report and the state's
 
