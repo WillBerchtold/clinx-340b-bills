@@ -120,6 +120,9 @@ STEPS = {
     "36000": "law",
     "41000": "law",
 }
+# One chamber agreeing to the changes the other made. Both have passed the same words from the day of the last such vote
+# that made no change of its own.
+AGREED = {"19500", "20500"}
 RANK = ["introduced", "reported", "passed-one", "passed-both", "to-president", "vetoed", "law"]
 STAGE_WORDS = {
     "introduced": "Introduced",
@@ -230,22 +233,25 @@ def need(node: ET.Element, path: str) -> str:
 def stage_of(bill: ET.Element) -> tuple[str, str, str]:
     """Return (stage, the day it was reached, a failed vote if any), from the Library of Congress codes."""
     reached: dict[str, str] = {}
-    failed = ""
+    failed = agreed = ""
     for action in bill.iterfind("actions/item"):
         if action.findtext("sourceSystem/name") != "Library of Congress":
             continue
-        step = STEPS.get(action.findtext("actionCode") or "")
+        code, words = action.findtext("actionCode") or "", action.findtext("text") or ""
+        step = STEPS.get(code)
         day = action.findtext("actionDate") or ""
+        if code in AGREED and not re.search(r"\bwith (an )?amendments?\b", words):
+            agreed = max(agreed, day)
         if step is None:
             continue
         if step.startswith("failed"):
-            failed = f"{day} {plain(action.findtext('text') or '')}"
+            failed = f"{day} {plain(words)}"
             continue
         if step not in reached or day < reached[step]:
             reached[step] = day
     house, senate = reached.get("passed-house"), reached.get("passed-senate")
     if house and senate:
-        reached["passed-both"] = max(house, senate)
+        reached["passed-both"] = max(house, senate, agreed)
     if house or senate:
         reached["passed-one"] = min(d for d in (house, senate) if d)
     best = max((s for s in reached if s in RANK), key=RANK.index, default="")

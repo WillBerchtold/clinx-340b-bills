@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -146,6 +147,22 @@ class FederalAnswers(unittest.TestCase):
         self.assertEqual(federal.stage_of(bill)[:2], ("Became law", "2026-03-20"))
         self.assertEqual(bill.findtext("introducedDate"), "2026-03-18")
         self.assertEqual((bill.findtext("latestAction/actionDate"), bill.findtext("latestAction/text")), ("2026-03-20", "Became Public Law No: 119-80."))
+
+    def test_both_chambers_have_passed_the_same_words_from_the_last_agreement(self) -> None:
+        def bill(*steps: tuple[str, str, str]) -> ET.Element:
+            items = "".join(
+                f"<item><actionCode>{code}</actionCode><actionDate>{day}</actionDate><text>{text}</text>"
+                "<sourceSystem><name>Library of Congress</name></sourceSystem></item>"
+                for day, code, text in steps
+            )
+            return ET.fromstring(f"<bill><actions>{items}</actions></bill>")
+
+        votes = (("2025-12-09", "8000", "Passed/agreed to in House"), ("2026-12-10", "17000", "Passed Senate with amendments"))
+        changed = ("2026-12-14", "19500", "House agreed to Senate amendments with amendments pursuant to H. Res. 1697")
+        agreed = ("2026-12-20", "20500", "Senate agreed to the House amendments to Senate amendments 1 and 3 by Voice Vote.")
+        self.assertEqual(federal.stage_of(bill(*votes))[:2], ("Passed both chambers", "2026-12-10"))
+        self.assertEqual(federal.stage_of(bill(*votes, changed))[:2], ("Passed both chambers", "2026-12-10"))
+        self.assertEqual(federal.stage_of(bill(*votes, changed, agreed))[:2], ("Passed both chambers", "2026-12-20"))
 
 
 if __name__ == "__main__":
