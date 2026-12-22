@@ -35,6 +35,9 @@ class Plan(BaseHTTPRequestHandler):
     """Answer each request with the next step of the server's plan; when the plan runs out, send the file."""
 
     def do_GET(self) -> None:  # noqa: N802
+        if self.path == "/robots.txt":  # this server has none; tests/test_robots.py tests what one does
+            self.send_error(404)
+            return
         self.server.asked.append((self.path, dict(self.headers)))
         step = self.server.plan.pop(0) if self.server.plan else "ok"
         if step == "drop":
@@ -253,6 +256,8 @@ class IllinoisTexts(unittest.TestCase):
         asked = []
 
         def get(url: str, saved: Path, **_: object) -> tuple[int, str]:
+            if url.endswith("/robots.txt"):
+                return 404, ""
             asked.append(url)
             code = answers.get(url.rsplit("/", 1)[1], 200)
             if code == 200:
