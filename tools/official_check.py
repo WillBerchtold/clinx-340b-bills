@@ -28,11 +28,11 @@ import html
 import re
 import sys
 import time
-import urllib.robotparser
 from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import robots  # noqa: E402
 import web  # noqa: E402
 from federal import eastern_today  # noqa: E402
 
@@ -197,54 +197,22 @@ def host(row: dict) -> str:
     return urlsplit(address(row)).netloc
 
 
-def for_every_robot(saved: Path | None) -> tuple[list[str], float]:
-    """What the standard robots reader can miss in the rules for every robot: rules with "*" or "$",
-    turned into patterns (a page matching one is not read), and the seconds to wait between pages,
-    which older Pythons do not see in a second "User-agent: *" part (Illinois)."""
-    out, wait, agents, after_agent = [], 0.0, set(), False
-    for line in saved.read_text(errors="replace").splitlines() if saved else []:
-        key, _, value = line.split("#")[0].partition(":")
-        key, value = key.strip().lower(), value.strip()
-        if key == "user-agent":
-            agents = (agents if after_agent else set()) | {value.lower()}
-        elif key == "disallow" and "*" in agents and re.search(r"[*$]", value):
-            out.append(re.escape(value).replace(r"\*", ".*").replace(r"\$", "$"))
-        elif key == "crawl-delay" and "*" in agents and re.fullmatch(r"\d+(\.\d+)?", value):
-            wait = max(wait, float(value))
-        after_agent = key == "user-agent"
-    return out, wait
-
-
 class Site:
     """Asks each site politely: robots.txt first, a pause between pages, never again after a refusal."""
 
     def __init__(self, pages: Path):
-        self.pages, self.robots, self.next, self.refused = pages, {}, {}, {}
+        self.pages, self.robots, self.next, self.refused = pages, robots.Robots(pages), {}, {}
 
     def fetch(self, row: dict) -> tuple[str | None, str]:
         url, name = address(row), host(row)
         if name in self.refused:
             return None, self.refused[name]
-        if name not in self.robots:
-            status, said = web.get(f"https://{name}/robots.txt", self.pages / f"robots-{name}.txt", limit=30)
-            rules = urllib.robotparser.RobotFileParser()
-            if status in web.REFUSED or not status or status >= 500:
-                # No clear answer about robots is taken as a no, and the report says which it was.
-                self.refused[name] = (f"{name} refused this reader ({status})" if status in web.REFUSED
-                                      else f"{name} did not answer ({said or status})")
-                return None, self.refused[name]
-            if status == 200:
-                rules.parse((self.pages / f"robots-{name}.txt").read_text(errors="replace").splitlines())
-            else:
-                rules.allow_all = True  # no robots.txt (404): no rules
-            wild, wait = for_every_robot(self.pages / f"robots-{name}.txt" if status == 200 else None)
-            self.robots[name] = rules, wild, max(PAUSE, wait, float(rules.crawl_delay(web.AGENT) or 0))
-            self.next[name] = time.monotonic() + self.robots[name][2]
-        (rules, wild, pause), path = self.robots[name], urlsplit(url).path or "/"
-        if not rules.can_fetch(web.AGENT, url) or any(re.match(w, path) for w in wild):
-            self.refused[name] = f"{name}/robots.txt asks robots not to read this page"
-            return None, self.refused[name]
-        time.sleep(max(0.0, self.next[name] - time.monotonic()))
+        answer = self.robots.ask(url)
+        if answer.why_not:
+            self.refused[name] = answer.why_not
+            return None, answer.why_not
+        pause = max(PAUSE, answer.pause)
+        time.sleep(max(0.0, self.next.get(name, answer.asked + pause) - time.monotonic()))
         saved = self.pages / f"{row['bill_id']}.html"
         status, said = web.get(url, saved, limit=60)
         self.next[name] = time.monotonic() + pause

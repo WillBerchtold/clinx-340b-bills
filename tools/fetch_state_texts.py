@@ -14,6 +14,10 @@ so. It never tries another way in. Illinois asks programs to read its public fil
 of its site, so its texts are fetched there (see text_address). A bill whose text a site refused is
 asked for again after ASK_AGAIN_AFTER days; a reading already made is never lost to a refusal.
 
+Before a site's first text its robots.txt is asked for (see robots.py). A text it bars is not fetched.
+That counts as a refusal, and the text is kept under "left_unread" in the index, from which
+tools/changes.py lists it for a person to open.
+
 Run it:  python3 -I tools/fetch_state_texts.py raw/openstates raw/state-texts
 Add --again to fetch every bill again (a bill already checked is otherwise left alone).
 """
@@ -34,6 +38,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
+import robots  # noqa: E402
 import web  # noqa: E402
 from federal import eastern_today  # noqa: E402
 
@@ -52,7 +57,6 @@ def web_address(url: str) -> str:
 
 
 REPOSITORY = "ftp.ilga.gov"
-PAUSES = {REPOSITORY: 10.0}  # seconds between requests where a site's robots.txt asks for more than PAUSE
 
 
 def text_address(url: str) -> str:
@@ -367,6 +371,7 @@ def main() -> None:
     today = eastern_today()
     last: dict[str, float] = {}
     refused: dict[str, str] = {}
+    sites = robots.Robots(out)
     for name in sorted(bills):
         saved = out / f"{name}.txt"
         garbled = saved.exists() and "\ufffd" in saved.read_text(encoding="utf-8")  # read in the wrong alphabet: fetch again
@@ -383,12 +388,21 @@ def main() -> None:
             if host in refused:
                 entry = {"result": "site refused", "tried": tried, "why": refused[host], "refused_on": today}
                 break
-            wait = PAUSES.get(host, PAUSE) - (time.time() - last.get(host, 0.0))
+            answer = sites.ask(address)
+            if answer.why_not:
+                print(f"{name}: {url} is left unread: {answer.why_not}", flush=True)
+                entry = {"result": "site refused", "tried": tried, "why": answer.why_not, "refused_on": today}
+                if answer.no_answer:
+                    asked = ""  # its robots.txt did not come today: ask again tomorrow
+                    entry = {"result": "could not fetch", "tried": tried, "why": answer.why_not}
+                entry["left_unread"] = {"url": url, "version": note, "why": answer.why_not}
+                break
+            wait = max(PAUSE, answer.pause) - (time.monotonic() - last.get(host, answer.asked))
             if wait > 0:
                 time.sleep(wait)
             # The waits between tries inside web.get are no shorter than these, so the pause holds between tries too.
             code, words = web.get(address, out / "scratch.bin", limit=60)
-            last[host] = time.time()
+            last[host] = time.monotonic()
             if code in web.REFUSED:
                 tried.append({"url": url, "answer": code})
                 refused[host] = f"answered {code}"
@@ -428,6 +442,8 @@ def main() -> None:
         if name in index and index[name]["result"] in ("named", "not named") and entry["result"] not in ("named", "not named"):
             print(f"{name}: {entry['result']} this time; the earlier reading is kept", flush=True)
             index[name]["asked_newest"] = asked  # so the same link is not asked for again every day
+            if "left_unread" in entry:
+                index[name]["left_unread"] = entry["left_unread"]
             index_file.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
             continue
         entry["asked_newest"] = asked

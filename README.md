@@ -47,8 +47,11 @@ it, it is added to the laws table, and the bill's row links to the law.
    appears the day it is found, with its official title and status; its kinds and one plain
    sentence about what it would do are added once it has been read. Claude, Anthropic's AI model,
    does the reading, and what it adds is kept apart from what the record holds, in `read/`.
-6. **A site that refuses is left alone.** The tools ask each legislature's site slowly, one page
-   at a time. If a site answers that it does not allow this, the tools stop asking it for the
+6. **A site that refuses is left alone.** The tools read each legislature's robots.txt first and do
+   not fetch a page it bars. On 22 December 2026 those of Oklahoma, Tennessee and Texas bar their
+   bill texts, so a new text there is put on the list in `needs-reading.csv` for a person to open. The
+   tools ask each site slowly, one page at a time, and wait as long between pages as its robots.txt
+   asks, up to two minutes. If a site answers that it does not allow this, the tools stop asking it for the
    rest of the run and do not look for a way round; a bill text it refused is asked for again
    after 14 days. Its bills are listed meanwhile only where the title or summary names the
    program. A request that gets no answer, or a server error, is tried up to three times.
@@ -126,7 +129,7 @@ program. Two of the 42 became law. All 42 have been read (`read/federal.csv`).
    1 January 2025. Open States is only the finder. It needs a free key, which is kept in a private
    file outside this folder and is never written here.
 2. `tools/fetch_state_texts.py` then fetches each bill's newest text from the legislature's own
-   site and checks that the text names the program. It keeps the page as it came (`.src`) and its
+   site, unless the site's robots.txt bars it, and checks that the text names the program. It keeps the page as it came (`.src`) and its
    plain words (`.txt`). Illinois's site refuses programs and points them to its public file
    repository (ftp.ilga.gov), so its texts are fetched there. Run it again at any time: it skips what is settled. `--again` fetches
    everything afresh; `--reread` reads the kept pages again without fetching.
@@ -309,11 +312,12 @@ What a run leaves behind:
 
 - `raw/report.md`: the day's changes in words. New bills, bills that moved to another stage,
   bills with a newer text, new federal notices, new dates, dates that went away.
-- `needs-reading.csv`: the bills and federal notices Claude still has to read, each with the
+- `needs-reading.csv`: the bills and federal notices still to be read, each with the
   reason. (A notice is listed there under its own name, fr- and its number, with FED as its
   place and its link in the last column.) A bill nobody
   has read; a bill whose text is newer than the one that was read; a bill that became law after
-  it was read, so its sentence is in the wrong tense. The program never writes a bill's plain
+  it was read, so its sentence is in the wrong tense; a text the site's robots.txt kept the job from
+  fetching, for a person to open. The program never writes a bill's plain
   sentence. Until Claude has read a new bill it is listed with its title, stage and links, and
   no sentence.
 - `state-texts-index.json`: which bill texts have been read, where each was read and the passage
@@ -403,6 +407,8 @@ A legislature's page is made for people, not for programs, so a few plain rules 
 - California's site does not allow the text check, so its bill is listed from its title and
   summary only.
 - Hawaii and Oklahoma carry a bill over from one year to the next; such a bill is listed once (see "A bill carried over").
+- A new bill in Oklahoma, Tennessee or Texas that names the program only in its text is not listed:
+  the job may not read the text, so the bill waits in `needs-reading.csv` for a person.
 - A few passages keep what the page prints between lines, such as a page footer.
 
 ## What is not built yet
