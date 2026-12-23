@@ -282,7 +282,8 @@ row per dated event:
 The columns are `event_id`, `day`, `time`, `jurisdiction`, `kind`, `bill_id`, `bill`,
 `notice_id`, `what`, `body`, `where`, `link`, `source` and `retrieved`. A row names a bill, or a
 notice, or (for a session day) neither. The JSON file also says in plain words what
-each kind means. `day` is the state's own day, and a hearing's `time` is in UTC. Nothing is
+each kind means. `day` is the state's own day, and a hearing's `time` is in UTC. A step to or by
+the governor carries the day its own words give, where the legislature logged it under another day. Nothing is
 guessed: a step with no date is left out. A date can move, so the
 link on every row goes to the legislature's own page.
 
