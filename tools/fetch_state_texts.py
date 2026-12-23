@@ -113,6 +113,27 @@ def local_day(stamp: str, state: str) -> str:
     return moment.astimezone(ZoneInfo(ZONES[state])).date().isoformat()
 
 
+# "Signed by Governor on June 8, 2026", "presented to Governor on Monday, March 30, 2026", "Signed by Governor 04/02".
+GOVERNOR_DAY = re.compile(r"\b(?:to|by) (?:the )?Governor\b(?:.*? on (?:\w+day, )?([A-Z][a-z]+ \d{1,2}, \d{4})| (\d{2}/\d{2})$)")
+
+
+def governor_day(words: str, logged: str) -> str:
+    """Return the day a step's own words give for reaching or leaving the governor, or the day it was logged.
+
+    Some legislatures log the step on another day than it happened: Vermont's H 611 of 2026 has
+    "Signed by Governor on June 8, 2026" logged under 29 May. A day more than 60 days from the log is
+    taken for something else, and the log's day stays.
+    """
+    said = GOVERNOR_DAY.search(" ".join(words.split()))
+    if not said:
+        return logged
+    try:
+        day = datetime.strptime(said[1], "%B %d, %Y").date() if said[1] else datetime.strptime(f"{said[2]}/{logged[:4]}", "%m/%d/%Y").date()
+    except ValueError:
+        return logged
+    return day.isoformat() if abs((day - datetime.fromisoformat(logged).date()).days) <= 60 else logged
+
+
 def state_bills(found_dir: Path):
     """Yield each state bill the finder saved, with every step's date (and its first and latest step's) as a local day."""
     for page in found_pages(found_dir):
@@ -126,6 +147,13 @@ def state_bills(found_dir: Path):
             for key in ("first_action_date", "latest_action_date"):
                 if bill.get(key):
                     bill[key] = local_day(bill[key], state)
+            moved = False
+            for action in bill.get("actions") or []:
+                if action.get("date"):
+                    day = governor_day(action.get("description") or "", action["date"])
+                    moved, action["date"] = moved or day != action["date"], day
+            if moved and bill.get("latest_action_date"):
+                bill["latest_action_date"] = max(action["date"] for action in bill["actions"] if action.get("date"))
             yield bill
 
 

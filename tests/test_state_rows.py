@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build import apply_outcomes, check_outcomes_code  # noqa: E402
-from fetch_state_texts import local_day, state_bills  # noqa: E402
+from fetch_state_texts import governor_day, local_day, state_bills  # noqa: E402
 from state import carried_over, introduced_on, plain_spaces, stage_of  # noqa: E402
 
 
@@ -53,6 +53,28 @@ class LocalDays(unittest.TestCase):
         self.assertEqual((bill["first_action_date"], bill["latest_action_date"]), ("2026-02-11", "2026-02-13"))
         self.assertEqual(introduced_on(bill), "2026-02-11")
         self.assertEqual(stage_of(bill)[:2], ("Did not pass", "2026-02-13"))
+
+    def test_a_governor_step_takes_the_day_its_words_give(self) -> None:
+        # Vermont H 611 (2026): both steps are logged under 29 May, and their words give 2 and 8 June.
+        actions = [
+            {"date": "2026-05-29", "classification": ["executive-receipt"], "organization": {"classification": "lower", "name": "House"}, "description": "Delivered to Governor on June 2, 2026"},
+            {"date": "2026-05-29", "classification": ["executive-signature"], "organization": {"classification": "executive", "name": "Governor"}, "description": "Signed by Governor on June 8, 2026"},
+        ]
+        [bill] = self.saved("vt", actions, "2026-01-08", "2026-05-29")
+        self.assertEqual([a["date"] for a in bill["actions"]], ["2026-06-02", "2026-06-08"])
+        self.assertEqual(bill["latest_action_date"], "2026-06-08")
+        for words, logged, day in (
+            ("Reported Signed by Governor on April 1, 2025 Session Law Chapter 246 Effective: 07/01/2025", "2025-04-02", "2025-04-01"),
+            ("Enrolled and presented to Governor on Monday, March 30, 2026", "2026-04-09", "2026-03-30"),
+            ("Approved by Governor except line item veto of Secs. 15(b) and (c); 181(a). on Wednesday, April 8, 2026", "2026-04-09", "2026-04-08"),
+            ("Signed by Governor 04/02", "2025-04-04", "2025-04-02"),
+        ):
+            self.assertEqual(governor_day(words, logged), day, words)
+
+    def test_a_day_that_is_not_the_governors_step_moves_nothing(self) -> None:
+        for words in ("Cavanaugh, M. MO58 Bracket until May 1, 2025 filed", "Governor's Action Deadline 11:59 p.m., June 29, 2026", "Signed by Governor",
+                      "Approved by Governor-Chapter 1 (effective 7/1/2026)", "Signed by Governor on Smarch 8, 2026", "Signed by Governor on June 8, 2024"):
+            self.assertEqual(governor_day(words, "2026-06-22"), "2026-06-22", words)
 
     def test_a_state_that_gives_days_keeps_them(self) -> None:
         # Hawaii gives each step as a day, with no time.
