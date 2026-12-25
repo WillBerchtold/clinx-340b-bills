@@ -1492,14 +1492,15 @@
   "version": "Bill Text"
  },
  "ma-194th-hd1139": {
-  "asked_newest": "https://malegislature.gov/Bills/194/HD1139.pdf",
+  "asked_newest": "",
+  "left_unread": {
+   "url": "https://malegislature.gov/Bills/194/HD1139.pdf",
+   "version": "Bill Text",
+   "why": "malegislature.gov did not answer (curl: (28) Connection timed out after 30001 milliseconds)"
+  },
   "result": "could not fetch",
-  "tried": [
-   {
-    "answer": 404,
-    "url": "https://malegislature.gov/Bills/194/HD1139.pdf"
-   }
-  ]
+  "tried": [],
+  "why": "malegislature.gov did not answer (curl: (28) Connection timed out after 30001 milliseconds)"
  },
  "ma-194th-hd2236": {
   "date": "",
