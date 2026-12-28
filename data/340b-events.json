@@ -20677,6 +20677,38 @@
    "retrieved": "2026-12-28"
   },
   {
+   "event_id": "mt-2027-hb124-step-9",
+   "day": "2026-12-28",
+   "time": "",
+   "jurisdiction": "MT",
+   "kind": "sent to committee",
+   "bill_id": "mt-2027-hb124",
+   "bill": "HB 124",
+   "notice_id": "",
+   "what": "(H) Referred to Committee - (H) Business and Labor",
+   "body": "House",
+   "where": "",
+   "link": "https://bills.legmt.gov/#/laws/bill/3/LC0603?open_tab=sum",
+   "source": "the bill's record of steps",
+   "retrieved": "2026-12-28"
+  },
+  {
+   "event_id": "mt-2027-hb177-step-9",
+   "day": "2026-12-28",
+   "time": "",
+   "jurisdiction": "MT",
+   "kind": "sent to committee",
+   "bill_id": "mt-2027-hb177",
+   "bill": "HB 177",
+   "notice_id": "",
+   "what": "(H) Referred to Committee - (H) Business and Labor",
+   "body": "House",
+   "where": "",
+   "link": "https://bills.legmt.gov/#/laws/bill/3/LC0602?open_tab=sum",
+   "source": "the bill's record of steps",
+   "retrieved": "2026-12-28"
+  },
+  {
    "event_id": "mi-ends-20252026",
    "day": "2026-12-31",
    "time": "",
