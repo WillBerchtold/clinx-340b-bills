@@ -12,7 +12,8 @@ one row per event:
 2. Hearings. What `fetch_events.py` saved from Open States' list of legislative events, kept only
    where the agenda names a bill that is in the table.
 3. Sessions. The day each legislature's session starts and ends, from Open States' list of
-   sessions, for sessions that start or end on or after 1 January 2025.
+   sessions, for sessions that start or end on or after 1 January 2025. Where the end was read on
+   an official page (`read/session-ends.csv`), that day and that page stand in its place.
 4. Federal notices. For each rule, proposed rule or notice in the notices table that is about
    340B or has a part on it: the day it was published, the day comments close and the day it takes
    effect, as the Federal Register gives them, and any other day Claude read in the document
@@ -39,6 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import STEPS as CONGRESS_CODES, congresses, eastern_today, opens, ordinal, plain, read_statuses  # noqa: E402
 from fetch_state_texts import bill_id, local_day, state_bills, web_address  # noqa: E402
+from session_ends import read_ends  # noqa: E402
 
 COLUMNS = ["event_id", "day", "time", "jurisdiction", "kind", "bill_id", "bill", "notice_id", "what", "body", "where", "link", "source", "retrieved"]
 # The place code of rows that come from federal agencies' notices (Congress is US).
@@ -141,6 +143,25 @@ def report_rows(path: Path = REPORT_DATES) -> list[dict[str, str]]:
 def state_of(jurisdiction_id: str) -> str:
     """ocd-jurisdiction/country:us/state:ri/government -> RI."""
     return jurisdiction_id.split("/state:")[1].split("/")[0].upper() if "/state:" in jurisdiction_id else ""
+
+
+def session_rows(code: str, link: str, session: dict, ends: dict[tuple[str, str], dict[str, str]]) -> list[dict[str, str]]:
+    """The calendar rows for a session's first and last day; a last day read on an official page replaces the finder's."""
+    read = ends.get((code, session["name"]))
+    rows = []
+    for kind, day in (("session starts", session.get("start_date") or ""), ("session ends", read["ends"] if read else session.get("end_date") or "")):
+        if len(day) == 10 and day >= FIRST_DAY:
+            official = kind == "session ends" and read
+            rows.append({
+                "event_id": f"{code.lower()}-{kind.split()[1]}-{''.join(c for c in session['identifier'].lower() if c.isalnum())}",
+                "day": day,
+                "jurisdiction": code,
+                "kind": kind,
+                "what": session["name"],
+                "link": read["source_url"] if official else link,
+                "source": "an official page, read by Claude" if official else "Open States' list of sessions",
+            })
+    return rows
 
 
 def main() -> None:
@@ -252,25 +273,17 @@ def main() -> None:
 
     # 3. The days sessions start and end.
     sessions_seen: set[str] = set()
+    ends = read_ends()
     for page in sorted(found_dir.glob("jurisdictions*.json")):
         for place in json.loads(page.read_text(encoding="utf-8"))["results"]:
             code = state_of(place["id"])
             if not code:
                 continue
             for session in place.get("legislative_sessions", []):
-                for kind, day in (("session starts", session.get("start_date") or ""), ("session ends", session.get("end_date") or "")):
-                    name = f"{code.lower()}-{kind.split()[1]}-{''.join(c for c in session['identifier'].lower() if c.isalnum())}"
-                    if len(day) == 10 and day >= FIRST_DAY and name not in sessions_seen:
-                        sessions_seen.add(name)
-                        rows.append({
-                            "event_id": name,
-                            "day": day,
-                            "jurisdiction": code,
-                            "kind": kind,
-                            "what": session["name"],
-                            "link": place.get("url") or "",
-                            "source": "Open States' list of sessions",
-                        })
+                for row in session_rows(code, place.get("url") or "", session, ends):
+                    if row["event_id"] not in sessions_seen:
+                        sessions_seen.add(row["event_id"])
+                        rows.append(row)
 
     # Congress: the day each Congress ends. The day it first meets can be set by law, so it is not guessed here.
     for congress in congresses(today):
