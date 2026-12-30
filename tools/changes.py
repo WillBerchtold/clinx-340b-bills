@@ -10,7 +10,8 @@ to read: a bill nobody has read, a bill whose text is newer than the one that wa
 that became law after it was read (so its sentence is in the wrong tense), and a federal notice
 nobody has read. A notice is listed there under its own name (fr-...), with FED as its place. A text
 the job may not fetch because of the site's robots.txt is listed there for a person to open, with the
-reason, also where the bill is not in the tables yet.
+reason, also where the bill is not in the tables yet. The report also names each session that is
+over only by Open States' word, whose last day is still to be checked on an official page.
 
 It stops with an error, and nothing is published, when the new tables look broken: far fewer
 bills, notices or dates than before, or a place that had bills and now has none. A legislature
@@ -27,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from build import READ_FILES  # noqa: E402
 from fetch_state_texts import web_address  # noqa: E402
+from session_ends import read_ends, to_check  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 MOST_LOST = 0.05  # a refresh may list up to this share fewer bills, or dates, than the day before
@@ -111,6 +113,8 @@ def main() -> None:
     texts = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
     todo = needs_reading(bills, notices, rows_of(ROOT / "state-bills-not-listed.csv"), texts)
 
+    sessions = to_check(bills, read_ends(), today)
+
     with (ROOT / "needs-reading.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["bill_id", "jurisdiction", "bill", "why", "stage", "text_version", "text_url"], lineterminator="\n")
         writer.writeheader()
@@ -131,13 +135,14 @@ def main() -> None:
         ("New dates", [f"{e['day']} {e['jurisdiction']} {e['kind']}: {e['bill']} {e['what'][:90]}".rstrip() for e in new_events]),
         ("Dates no longer on the calendar", [f"{e['day']} {e['jurisdiction']} {e['kind']}: {e['bill']} {e['what'][:90]}".rstrip() for e in lost_events]),
         ("To read", [f"{t['jurisdiction']} {t['bill']} ({t['bill_id']}): {t['why']}" for t in todo]),
+        ("Session ends to check", sessions),
     ):
         if items:
             lines += ["", f"## {title} ({len(items)})", ""] + [f"- {item}" for item in items[:60]]
             if len(items) > 60:
                 lines.append(f"- and {len(items) - 60} more")
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    summary = f"{len(added)} new bills, {len(moved)} moved on, {len(retexted)} with a newer text, {len(new_notices)} new federal notices, {len(new_events)} new dates, {len(todo)} to read"
+    summary = f"{len(added)} new bills, {len(moved)} moved on, {len(retexted)} with a newer text, {len(new_notices)} new federal notices, {len(new_events)} new dates, {len(todo)} to read" + (f", {len(sessions)} session ends to check" if sessions else "")
     (report.parent / "report-line.txt").write_text(("no changes" if quiet else summary) + "\n", encoding="utf-8")
     print(summary)
 

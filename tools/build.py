@@ -13,6 +13,9 @@ stage to "Did not pass" and the stage date to the day given, and leaves the rest
 the official record has it. It also says how far the bill got before it died (reached, with the
 page's words); the build checks it, and the tables do not carry it yet. See apply_outcomes() below.
 
+read/session-ends.csv gives the day a session ended, read on an official page, in place of the day
+Open States gives (tools/session_ends.py).
+
 Run it:  python3 -I tools/build.py
 """
 
@@ -26,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from federal import COLUMNS  # noqa: E402
+from session_ends import apply_ends, read_ends  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 READ_COLUMNS = ["role", "kinds", "summary"]
@@ -128,6 +132,7 @@ def check_outcomes_code() -> None:
 def main() -> None:
     check_outcomes_code()
     bills = rows_of(ROOT / "federal-bills.csv") + rows_of(ROOT / "state-bills.csv")
+    apply_ends(bills, read_ends())
     read: dict[str, dict[str, str]] = {}
     for path in (ROOT / "read" / name for name in READ_FILES):
         for row in rows_of(path):

@@ -63,7 +63,7 @@ it, it is added to the laws table, and the bill's row links to the law.
 | `bill_id` | A stable name for the row, for example `us-119-hr5256` |
 | `jurisdiction` | `US` for Congress, or the state's two letters |
 | `session` | The Congress or legislative session |
-| `session_end` | The day that session ends or ended. A bill the legislature has not passed by then goes no further |
+| `session_end` | The last day a bill of that session can pass, or could. A bill the legislature has not passed by then goes no further. The day is read on an official page where `read/session-ends.csv` has the session; otherwise it is Open States' |
 | `bill` | The bill's number as the legislature writes it, for example `H.R. 5256` |
 | `title` | Its short title, as printed |
 | `official_title` | Its long title, as printed |
@@ -189,6 +189,13 @@ keeps a passage that names the program in the text last fetched, which may be ne
 one read. A law is written in the present tense and a bill as what it would do. A row drawn
 from an amendment says so.
 
+**The day a session ends.** Open States' day is often wrong: a planned day that a legislature
+passed or never reached, or the end of formal sittings in a legislature that goes on sitting. A
+wrong day can show a live bill as finished. `read/session-ends.csv` (`jurisdiction`, `session`,
+`ends`, `basis`, `source_url`, `read_on`) holds the days Claude read on official pages, and
+`tools/session_ends.py` puts them in the bills table and on the calendar. On 29 December 2026, 40
+sessions were read. The refresh's report names each session that is over and has no row there.
+
 **One table.** `tools/build.py` joins Congress, the states and what has been read into
 `data/bills.csv` and `data/340b-bills.json`, and stops if a date, a link or a session's end is not
 in the expected form.
@@ -263,7 +270,8 @@ row per dated event:
   A hearing is kept only where its agenda names a listed bill. In November 2026, with most
   legislatures out of session, none does yet.
 - **Session days.** The day each legislature's session starts and ends, from Open States' list
-  of sessions, and the day each Congress in the table ends.
+  of sessions, and the day each Congress in the table ends. Where `read/session-ends.csv` has the
+  session, the last day and its link are the ones read on an official page.
 - **Report days.** The day a law or a budget sets for a state agency's or a covered entity's
   report, kind `report due`. They are kept in `read/report-dates.csv` (`event_id`,
   `day`, `jurisdiction`, `what`, `body`, `official_words`, `link`, `read_on`): Claude reads the
@@ -409,8 +417,8 @@ A legislature's page is made for people, not for programs, so a few plain rules 
 
 - For state bills: the committees, the law a bill became, and the identical bill in the other
   chamber. These are blank.
-- For state bills: the stage and the session's end come from Open States' reading of the official
-  record of steps. The latest step is in the legislature's own words.
+- For state bills: the stage comes from Open States' reading of the official record of steps, and so
+  does the session's end where `read/session-ends.csv` has no row for the session. The latest step is in the legislature's own words.
 - One state bill has not been read, so it carries no role, kinds or plain sentence:
   California's site does not allow its text to be fetched.
 - Hearings in Congress are not on the calendar yet.
