@@ -3293,57 +3293,60 @@
   "version": "S9434"
  },
  "oh-136-hb276": {
+  "asked_newest": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/pdf/",
   "date": "",
-  "mentions": 21,
+  "mentions": 19,
   "newest": true,
-  "quote": "\u2026 3902.72 (3902.75); and to enact new section 3902.72 of the Revised Code to prohibit drug manufacturers from taking certain actions regarding reimbursements made to 340B covered entities. BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF OHIO: Section 1. That sections 3902.50 and 3902.70 be amended; section 3902.72 (3902.75) be \u2026",
+  "quote": "\u2026 3 (3902.75); and to enact new section 3902.72 of 4 the Revised Code to prohibit drug manufacturers 5 from taking certain actions regarding 6 reimbursements made to 340B covered entities. 7 BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF OHIO: Section 1. That sections 3902.50 and 3902.70 be amended; 8 section 3902.72 (3902.75) be \u2026",
   "result": "named",
-  "sha256": "852d5cafb465e6601f1a30abb28ba9f45c97a5caab6d665c12792aa74529f64c",
+  "sha256": "e7adcd91a835487f9d7aacda5a1c02cc3e31ec7cda43ac419ae41aacfa2f1617",
   "tried": [
    {
     "answer": 200,
-    "mentions": 21,
-    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/html/",
-    "words": 1822
+    "mentions": 19,
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/pdf/",
+    "words": 2102
    }
   ],
-  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/html/",
+  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/pdf/",
   "version": "As Introduced"
  },
  "oh-136-hb780": {
+  "asked_newest": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/pdf/",
   "date": "",
-  "mentions": 8,
+  "mentions": 7,
   "newest": true,
-  "quote": "\u2026 any other component of pharmacist care that is included in the practice of pharmacy. Sec. 3902.70. As used in this section and section 3902.71 of the Revised Code: (A) \"340B covered entity\" means an entity described in section 340B(a)(4) of the \"Public Health Service Act,\" 42 U.S.C. 256b(a)(4) and includes any pharmacy under contract with \u2026",
+  "quote": "\u2026 of pharmacist care that is included in the 567 practice of pharmacy. 568 Sec. 3902.70. As used in this section and section 3902.71 569 of the Revised Code: 570 (A) \"340B covered entity\" means an entity described in 571 section 340B(a)(4) of the \"Public Health Service Act,\" 42 U.S.C. 572 256b(a)(4) and includes any pharmacy under \u2026",
   "result": "named",
-  "sha256": "39f616588b8bd313ba7fc8967f2bb19ac8b437b181d9dadd6a5fd2fd9f7a9fa5",
+  "sha256": "a71cf89101073a8e9d630e23e607ae55c3ac24b4658165fc9880aad91b17c8e7",
   "tried": [
    {
     "answer": 200,
-    "mentions": 8,
-    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/html/",
-    "words": 35728
+    "mentions": 7,
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/pdf/",
+    "words": 41010
    }
   ],
-  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/html/",
+  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/pdf/",
   "version": "As Introduced"
  },
  "oh-136-hb890": {
+  "asked_newest": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/pdf/",
   "date": "",
   "mentions": 4,
   "newest": true,
-  "quote": "\u2026 , 3901.856 , 3901.857 , and 3901.858 of the Revised Code be enacted to read as follows: Sec. 3901.85. As used in sections 3901.85 to 3901.858 of the Revised Code: (A) \"340B covered entity\" has the same meaning as in section 5167.01 of the Revised Code. (B) \"Biological product\" and \"biosimilar\" have the same meanings as in 42 U.S.C. 262. \u2026",
+  "quote": "\u2026 3901.857, and 3901.858 15 of the Revised Code be enacted to read as follows: 16 Sec. 3901.85. As used in sections 3901.85 to 3901.858 of 17 the Revised Code: 18 (A) \"340B covered entity\" has the same meaning as in 19 H. B. No. 890 Page 2 As Introduced section 5167.01 of the Revised Code. 20 (B) \"Biological product\" and \"biosimilar\" have \u2026",
   "result": "named",
-  "sha256": "386b7a4ffc93eca72503c6f15a926070bad47f274c5f874a97bd888d23d676bc",
+  "sha256": "d90dc818f32735731b9fbff5199ec5364d822cc014a640b102f2f4a9499447df",
   "tried": [
    {
     "answer": 200,
     "mentions": 4,
-    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/html/",
-    "words": 3658
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/pdf/",
+    "words": 4206
    }
   ],
-  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/html/",
+  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/pdf/",
   "version": "As Introduced"
  },
  "oh-136-hb96": {
@@ -3365,39 +3368,41 @@
   "version": "As Enrolled"
  },
  "oh-136-sb198": {
+  "asked_newest": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/pdf/",
   "date": "",
-  "mentions": 21,
+  "mentions": 19,
   "newest": true,
-  "quote": "\u2026 3902.72 (3902.75); and to enact new section 3902.72 of the Revised Code to prohibit drug manufacturers from taking certain actions regarding reimbursements made to 340B covered entities. BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF OHIO: Section 1. That sections 3902.50 and 3902.70 be amended; section 3902.72 (3902.75) be \u2026",
+  "quote": "\u2026 3 (3902.75); and to enact new section 3902.72 of 4 the Revised Code to prohibit drug manufacturers 5 from taking certain actions regarding 6 reimbursements made to 340B covered entities. 7 BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF OHIO: Section 1. That sections 3902.50 and 3902.70 be amended; 8 section 3902.72 (3902.75) be \u2026",
   "result": "named",
-  "sha256": "38408f39ab43baa97c800eb3ef40b4dc3bee23e84be5f30bdd419384c4314859",
+  "sha256": "77063c7cb67bf2233d39b5e008328fef9c1f4ef4f93a5d08301e88ec7c838956",
   "tried": [
    {
     "answer": 200,
-    "mentions": 21,
-    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/html/",
-    "words": 1821
+    "mentions": 19,
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/pdf/",
+    "words": 2101
    }
   ],
-  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/html/",
+  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb198/00_IN/pdf/",
   "version": "As Introduced"
  },
  "oh-136-sb386": {
+  "asked_newest": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/pdf/",
   "date": "",
-  "mentions": 8,
+  "mentions": 7,
   "newest": true,
-  "quote": "\u2026 any other component of pharmacist care that is included in the practice of pharmacy. Sec. 3902.70. As used in this section and section 3902.71 of the Revised Code: (A) \"340B covered entity\" means an entity described in section 340B(a)(4) of the \"Public Health Service Act,\" 42 U.S.C. 256b(a)(4) and includes any pharmacy under contract with \u2026",
+  "quote": "\u2026 of pharmacist care that is included in the 567 practice of pharmacy. 568 Sec. 3902.70. As used in this section and section 3902.71 569 of the Revised Code: 570 (A) \"340B covered entity\" means an entity described in 571 section 340B(a)(4) of the \"Public Health Service Act,\" 42 U.S.C. 572 256b(a)(4) and includes any pharmacy under \u2026",
   "result": "named",
-  "sha256": "1aca8d53aeacde58c8512545b4e72c4ad1e257076205002ed01d52d141b484b1",
+  "sha256": "a09fa8ede8b9ee1f1ca5194818da819425924966c9a4749359c8f057aa0d6d60",
   "tried": [
    {
     "answer": 200,
-    "mentions": 8,
-    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/html/",
-    "words": 35729
+    "mentions": 7,
+    "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/pdf/",
+    "words": 41011
    }
   ],
-  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/html/",
+  "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb386/00_IN/pdf/",
   "version": "As Introduced"
  },
  "ok-2025-hb2048": {
