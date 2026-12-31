@@ -1,6 +1,4 @@
 bill_id,jurisdiction,bill,why,stage,text_version,text_url
-us-119-hr2290,US,H.R. 2290,a newer text has been posted since it was read,Sent to the President,Enrolled Bill,https://www.govinfo.gov/content/pkg/BILLS-119hr2290enr/uslm/BILLS-119hr2290enr.htm
-us-119-hr9504,US,H.R. 9504,a newer text has been posted since it was read,Reported by committee,Reported in House,https://www.govinfo.gov/content/pkg/BILLS-119hr9504rh/html/BILLS-119hr9504rh.htm
 oh-136-hb276,OH,HB 276,a newer text has been posted since it was read,Introduced,As Introduced,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb276/00_IN/pdf/
 oh-136-hb780,OH,HB 780,a newer text has been posted since it was read,Introduced,As Introduced,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb780/00_IN/pdf/
 oh-136-hb890,OH,HB 890,a newer text has been posted since it was read,Introduced,As Introduced,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb890/00_IN/pdf/
