@@ -91,15 +91,15 @@
  },
  "ca-20252026-ab1460": {
   "asked_newest": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD",
-  "refused_on": "2026-12-17",
+  "left_unread": {
+   "url": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD",
+   "version": "06/27/25 - Amended Senate",
+   "why": "leginfo.legislature.ca.gov/robots.txt asks robots not to read this page"
+  },
+  "refused_on": "2026-12-31",
   "result": "site refused",
-  "tried": [
-   {
-    "answer": 403,
-    "url": "https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202520260AB1460&version=20250AB146097AMD"
-   }
-  ],
-  "why": "answered 403"
+  "tried": [],
+  "why": "leginfo.legislature.ca.gov/robots.txt asks robots not to read this page"
  },
  "co-2025a-sb25071": {
   "date": "",
