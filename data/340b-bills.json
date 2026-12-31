@@ -1848,9 +1848,11 @@
    "bill": "AB 1460",
    "title": "Prescription drug pricing.",
    "official_title": "",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "main",
+   "kinds": [
+    "contract-pharmacy"
+   ],
+   "summary": "Would bar drug makers from restricting or putting conditions on 340B drugs that a community clinic, a public clinic or a rural health clinic buys and dispenses through a contract pharmacy. Hospitals are not covered. The clinics would need a yearly outside audit of their contract pharmacies.",
    "names_program_in": [
     "summary"
    ],
