@@ -1666,9 +1666,11 @@
    "bill": "S. 5911",
    "title": "Health Care Extenders and Improvement Act",
    "official_title": "A bill to provide for health care extenders and other health care improvements, and for other purposes.",
-   "role": "",
-   "kinds": [],
-   "summary": "",
+   "role": "part",
+   "kinds": [
+    "medicaid"
+   ],
+   "summary": "In a wider health care bill, its pricing rules for Medicaid managed care drug contracts would cap the ingredient cost paid for a 340B drug bought by a covered entity at the national average drug acquisition cost benchmark. An exception for some providers, among them health centers and rural health clinics paid under Medicaid's own payment system for them, names the main pricing rule but not the 340B cap.",
    "names_program_in": [
     "text"
    ],
