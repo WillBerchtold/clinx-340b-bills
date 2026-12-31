@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +40,11 @@ def rows_of(path: Path) -> list[dict[str, str]]:
         return []
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def same_text(read: str, now: str) -> bool:
+    """Whether two addresses are one text: Ohio serves each version both as a page and as a PDF."""
+    return re.sub(r"/(html|pdf)/?$", "", read) == re.sub(r"/(html|pdf)/?$", "", now)
 
 
 def needs_reading(bills: list[dict[str, str]], notices: list[dict[str, str]], not_listed: list[dict[str, str]], texts: dict[str, dict]) -> list[dict[str, str]]:
@@ -60,7 +66,7 @@ def needs_reading(bills: list[dict[str, str]], notices: list[dict[str, str]], no
         elif left and note.get("text_read") != web_address(left["url"]):
             why = f"a newer text has been posted since it was read; a person opens it: {left['why']}"
             version, link = left["version"], web_address(left["url"])
-        elif not left and note.get("text_read") and bill["text_url"] and note["text_read"] != bill["text_url"]:
+        elif not left and note.get("text_read") and bill["text_url"] and not same_text(note["text_read"], bill["text_url"]):
             why = "a newer text has been posted since it was read"
         elif note.get("stage_read") and bill["stage"] == "Became law" and note["stage_read"] != "Became law":
             why = "became law since it was read"
