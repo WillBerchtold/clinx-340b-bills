@@ -255,7 +255,7 @@
    "kinds": [
     "medicaid"
    ],
-   "summary": "In its rules for what Medicaid managed care plans pay pharmacies, would keep the payment for the ingredient cost of a 340B drug at or below that drug's price in the national survey of pharmacy costs (NADAC). The rules would apply to plan contracts that start 18 months or more after the bill becomes law. An exception for some providers, health centers among them, covers the main pricing rule but not this limit.",
+   "summary": "In its rules for what Medicaid managed care plans pay pharmacies, would keep the payment for the ingredient cost of a 340B drug at or below that drug's price in the national survey of pharmacy costs (NADAC). The rules would apply to plan contracts that start 18 months or more after the bill becomes law. An exception for some providers, health centers among them, is written for the main pricing rule and does not mention this limit.",
    "names_program_in": [
     "text"
    ],
@@ -796,7 +796,7 @@
    "kinds": [
     "reporting"
    ],
-   "summary": "Would have high-revenue tax-exempt hospital organizations that are covered entities report 340B figures on their tax return: the people given 340B drugs by type of insurance, what was paid for those drugs above the ceiling price, and what it cost to take part.",
+   "summary": "Would have high-revenue tax-exempt hospital organizations that are covered entities report 340B figures on their tax return: the people given 340B drugs by type of insurance, what was paid for those drugs above the ceiling price (or above what the hospital paid for them, if that was less), and what it cost to take part.",
    "names_program_in": [
     "text"
    ],
@@ -1850,9 +1850,10 @@
    "official_title": "",
    "role": "main",
    "kinds": [
-    "contract-pharmacy"
+    "contract-pharmacy",
+    "reporting"
    ],
-   "summary": "Would bar drug makers from restricting or putting conditions on 340B drugs that a community clinic, a public clinic or a rural health clinic buys and dispenses through a contract pharmacy. Hospitals are not covered. The clinics would need a yearly outside audit of their contract pharmacies.",
+   "summary": "Would bar drug makers from restricting or putting conditions on 340B drugs that a community clinic, a public clinic or a rural health clinic buys and dispenses through a contract pharmacy. Hospitals are not covered. Each year the clinics would need an outside audit of their contract pharmacies and would have to report to HRSA, the federal agency that runs the program, how they use their 340B savings.",
    "names_program_in": [
     "summary"
    ],
