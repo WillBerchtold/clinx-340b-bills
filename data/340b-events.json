@@ -21237,6 +21237,22 @@
    "retrieved": "2027-01-01"
   },
   {
+   "event_id": "nc-starts-2027",
+   "day": "2027-01-13",
+   "time": "",
+   "jurisdiction": "NC",
+   "kind": "session starts",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "2027-2028 Session",
+   "body": "",
+   "where": "",
+   "link": "http://www.ncleg.net/",
+   "source": "Open States' list of sessions",
+   "retrieved": "2027-01-01"
+  },
+  {
    "event_id": "va-starts-2027",
    "day": "2027-01-13",
    "time": "",
@@ -21858,6 +21874,22 @@
    "where": "",
    "link": "https://codes.ohio.gov/ohio-revised-code/section-3701.88",
    "source": "the official source, read on 2026-11-16: \"Not later than July 1, 2026, and not later than the first day of July in each year thereafter, each 340B covered entity shall submit a report to the department of health.\"",
+   "retrieved": "2027-01-01"
+  },
+  {
+   "event_id": "nc-ends-2027",
+   "day": "2027-07-30",
+   "time": "",
+   "jurisdiction": "NC",
+   "kind": "session ends",
+   "bill_id": "",
+   "bill": "",
+   "notice_id": "",
+   "what": "2027-2028 Session",
+   "body": "",
+   "where": "",
+   "link": "http://www.ncleg.net/",
+   "source": "Open States' list of sessions",
    "retrieved": "2027-01-01"
   },
   {
